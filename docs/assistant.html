@@ -61,6 +61,7 @@
             <p>Ask a question in English, हिंदी or मराठी. Open the citations to read the lecture passage or watch it at the source.</p>
           </div>
         </div>
+        <p id="local-chat-notice" class="local-chat-notice" hidden>Live chat needs Ollama on the device opening this page. <a href="./library.html">Browse lectures and watch recordings</a>.</p>
         <h2 class="topic-heading">Try an example</h2>
         <div class="suggestions">
           <button type="button" class="suggestion" data-question="What is data science?"><strong>Data science</strong><span>What is data science?</span></button>
@@ -123,8 +124,8 @@
   </main>
 
   <dialog id="library-dialog" aria-labelledby="library-title"><div class="library-head">
-    <h2 id="library-title">Lecture library</h2><button id="close-library" type="button">Close</button></div>
-    <p id="library-stats">Loading lectures…</p><div class="filters"><label>Search lectures<input id="lecture-search" type="search" placeholder="Title, speaker, course" autofocus></label>
+    <h2 id="library-title">Lecture library</h2><button id="close-library" type="button" autofocus>Close</button></div>
+    <p id="library-stats">Loading lectures…</p><div class="filters"><label>Search lectures<input id="lecture-search" type="search" placeholder="Title, speaker, course"></label>
     <label>Subject<select id="filter-subject"></select></label>
     <label>Course<select id="filter-course"></select></label>
     <label>Sort<select id="lecture-sort"><option value="title">Title A–Z</option><option value="reverse">Title Z–A</option></select></label></div>

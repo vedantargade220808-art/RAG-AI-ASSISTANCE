@@ -5,6 +5,7 @@ export function deviceSetup(onReady) {
   const summary = document.querySelector("#setup-status");
   const refresh = document.querySelector("#refresh");
   const help = document.querySelector("#connection-help");
+  const notice = document.querySelector("#local-chat-notice");
   const note = document.querySelector("#download-note");
   const rows = new Map();
   let installed = null;
@@ -48,6 +49,7 @@ export function deviceSetup(onReady) {
       ready ? "Requirements already satisfied · 2/2" : installed ? count + "/2 installed" : "Connect Ollama";
     summary.classList.toggle("ready", ready);
     help.hidden = installed !== null || checking;
+    notice.hidden = help.hidden;
     refresh.disabled = checking || Boolean(downloading);
     for (const model of models) {
       const row = rows.get(model.tag);
@@ -74,7 +76,8 @@ export function deviceSetup(onReady) {
       installed = null;
     } finally {
       checking = false;
-      if (initial && models.some(m => !installed?.has(m.tag))) panel.open = true;
+      const compactScreen = matchMedia("(max-width: 760px), (max-height: 520px)").matches;
+      if (initial && !compactScreen && models.some(m => !installed?.has(m.tag))) panel.open = true;
       initial = false;
       render();
     }

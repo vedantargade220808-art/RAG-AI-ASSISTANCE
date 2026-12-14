@@ -262,12 +262,22 @@ a.lecture-title:hover { color: var(--royal); }
   .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .library-controls label:first-child { grid-column: 1/-1; }
 }
+@media (max-width: 740px), (pointer: coarse) {
+  .home-search input, .library-controls input, .library-controls select { font-size: 16px; }
+}
 @media (max-width: 430px) {
   .site-header { position: static; }
   .site-nav { gap: 0 13px; }
-  .site-nav a { min-height: 36px; font-size: 12px; }
+  .site-nav a { min-height: 44px; font-size: 12px; }
   .hero-image { border-radius: 12px; }
   .timeline, .lecture-row, .creator-panel { grid-template-columns: 1fr; }
   .lecture-row { gap: 6px; }
   .lecture-subject { text-align: left; }
+}
+@media (max-width: 360px) {
+  .site-header { column-gap: 8px; }
+  .site-header-cta { padding-inline: 8px; white-space: nowrap; }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  .site-header { position: static; }
 }

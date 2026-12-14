@@ -141,7 +141,7 @@ button { color: inherit; }
   .sidebar { padding-inline: 16px; }
   .suggestions { gap: 8px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
   body { display: flex; flex-direction: column; }
   .sidebar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 8px 12px; flex-shrink: 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .brand { gap: 8px; } .brand-mark { width: 33px; height: 33px; }
@@ -209,6 +209,34 @@ button { color: inherit; }
 .stop { color:#A33131; }
 .mic-status { max-width:980px; min-height:0; margin:4px auto 0; color:var(--muted); font-size:11px; }
 .mic-status:empty { display:none; }
+
+.local-chat-notice {
+  margin: 14px 0;
+  padding: 9px 12px;
+  border-left: 2px solid var(--accent);
+  background: #EDF1FB;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px), (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .topbar { flex-wrap: wrap; gap: 4px 12px; }
+  .topbar .site-links { flex: 0 0 100%; flex-wrap: wrap; overflow: visible; }
+  .sidebar .new-chat, .sidebar .history-toggle, .topbar .scope,
+  #composer .send, #speech-language, #composer .mic, #composer .stop,
+  .setup-actions button, #library-dialog button {
+    min-height: 44px;
+  }
+
+  #question, #chat-search, #lecture-search, .filters select { font-size: 16px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 600px) and (max-width: 1000px) {
+  body { display: grid; grid-template-columns: 142px minmax(0, 1fr); }
+  .sidebar { display: flex; align-items: stretch; gap: 8px; padding: 8px 10px; border-right: 1px solid var(--line); border-bottom: 0; }
+  .main { height: 100dvh; }
+}
 
 .source-credit { margin-top:8px; color:var(--muted); font-size:11px; }
 

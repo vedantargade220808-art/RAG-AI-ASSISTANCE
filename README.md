@@ -1,15 +1,15 @@
-# RAG AI Application
+# RAG AI Assistance
 
 **Vedantix AI** is a local lecture assistant by Vedant Argade. Ask a question in English, Hindi, or Marathi, get an explanation with timestamped citations, and jump straight to the relevant part of a lecture. The included library has **2,000 indexed lectures and talks** and **62,541 searchable passages**.
 
-[Run locally](#run-locally) · [How it works](#how-it-works) · [Push to GitHub](#push-to-github) · [Deploy to GitHub Pages](#deploy-to-github-pages)
+[Open the website](https://vedantargade220808-art.github.io/RAG-AI-ASSISTANCE/) · [Run locally](#run-locally) · [How it works](#how-it-works) · [Push to GitHub](#push-to-github) · [Deploy to GitHub Pages](#deploy-to-github-pages)
 
 ## Run locally
 
 To start from a fresh copy, clone the repository into `RAG AI Application`.
 
 ```sh
-git clone https://github.com/vedantargade220808-art/rag-ai-application.git "RAG AI Application"
+git clone https://github.com/vedantargade220808-art/RAG-AI-ASSISTANCE.git "RAG AI Application"
 cd "RAG AI Application"
 ```
 
@@ -94,7 +94,7 @@ The `.gitignore` file lists local-only working data and generated files. The `.i
 
 To publish your own copy for the first time, follow these steps. Once `main` tracks `origin/main`, use `git push` to publish later commits.
 
-1. Create an **empty** GitHub repository named `rag-ai-application` and copy its HTTPS URL. [GitHub's push guide](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+1. Create an **empty** GitHub repository and copy its HTTPS URL. [GitHub's push guide](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
 2. In `RAG AI Application`, run `git status` and review the files. The repository excludes the writable databases, raw transcript archive, full CSV and Parquet exports, and model weights. It includes the website data used by the browser.
 3. If you have uncommitted changes, stage them and commit them before pushing.
 
@@ -107,14 +107,14 @@ To publish your own copy for the first time, follow these steps. Once `main` tra
 4. Set `origin` to the URL from step 1 and push `main`. If `origin` is already set, check it with `git remote -v` and skip the `git remote add` command.
 
    ```sh
-   git remote add origin https://github.com/YOUR-USERNAME/rag-ai-application.git
+   git remote add origin https://github.com/YOUR-USERNAME/RAG-AI-ASSISTANCE.git
    git push -u origin main
    ```
 
 ## Deploy to GitHub Pages
 
 1. On GitHub open **Settings → Pages** and choose **Deploy from a branch**. Select **`main`** and **`/docs`**, then save. [Publishing source settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-2. Open the link GitHub shows after deployment. The home page and library load from GitHub Pages.
+2. Open the link GitHub shows after deployment on a computer or phone. The lecture library, search, and recordings work on both. Chat requires Ollama on the same device as the browser.
 3. To use chat on the hosted page, open Ollama and use **Device setup → Check again**. Allow local-network access if the browser asks. If the hosted origin needs to be allowed in Ollama, follow the exact instructions under **Connect a hosted site on macOS** or use Ollama's platform-specific settings. If the browser still blocks the connection, start the local preview. [Ollama origin settings](https://docs.ollama.com/faq#how-can-i-allow-additional-web-origins-to-access-ollama)
 
 ## Optional local tools
