@@ -1,5 +1,5 @@
 import { catalog } from "./library.js";
-import { activeModels, installedModels, models } from "./local-ai.js";
+import { serviceHealth, modelStatus, models } from "./local-ai.js";
 
 const numbers = new Intl.NumberFormat("en-US");
 const text = value => String(value ?? "").trim();
@@ -51,7 +51,7 @@ function knowledgeMetrics(target, { lectures, dimensions }, chunkTotal) {
     ["Embeddings represented in index", numbers.format(chunkTotal), "One indexed vector per transcript chunk."],
     ["Embedding dimensions", dimensions > 0 ? numbers.format(dimensions) : "Not available"],
     [runtimeLabel, durations.length ? hours.toFixed(1) : "Not available", runtimeNote],
-    ["Local vector database size", "Not available", "Stored on the project computer."],
+    ["Vector database size", "Not available", "Stored with the assistant service."],
   ];
   target.replaceChildren(...metrics.map(row => metric(...row)));
 }
@@ -173,19 +173,10 @@ async function renderModels() {
   const target = document.querySelector("#model-status-list");
   if (!target) return;
 
-  const [installed, active] = await Promise.allSettled([installedModels(), activeModels()]);
+  const health = await serviceHealth().catch(() => null);
   target.replaceChildren(...models.map(model => {
-    const running = active.status === "fulfilled" && active.value.has(model.tag);
-    const available = installed.status === "fulfilled" && installed.value.has(model.tag);
-    let status = "Status unavailable";
-    if (running) status = "Active in memory";
-    else if (installed.status === "fulfilled") status = available ? "Installed" : "Not installed";
-
-    let note = model.tag;
-    if (status === "Status unavailable") note += " · Open AI Assistant → Device setup to check Ollama.";
-    else if (active.status === "rejected" && available) note += " · Active status unavailable.";
-    else if (available && !running) note += " · Not currently loaded.";
-    return metric(model.name, status, note);
+    const status = modelStatus(health, model.tag);
+    return metric(model.name, status, model.tag);
   }));
 }
 

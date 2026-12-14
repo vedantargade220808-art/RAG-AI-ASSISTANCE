@@ -1,0 +1,6 @@
+[Unit]
+Description=Consistent backup of the Vedantix AI lecture index
+
+[Service]
+Type=oneshot
+ExecStart=/opt/vedantix/deploy/backup.sh

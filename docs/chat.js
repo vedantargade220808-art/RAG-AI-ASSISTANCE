@@ -1,6 +1,6 @@
 import { catalog, filtered, watchlist } from "./library.js";
 import { ask } from "./local-ai.js";
-import { deviceSetup } from "./device.js";
+import { assistantStatus } from "./device.js";
 
 const form = document.querySelector("#composer");
 const input = document.querySelector("#question");
@@ -280,7 +280,7 @@ function renderResult(content, result, question = "") {
     if (Number.isFinite(result.totalMs)) content.append(element("small","timings",
       "Retrieval "+(result.retrievalMs/1000).toFixed(2)+" s · Total "+(result.totalMs/1000).toFixed(2)+" s"));
   } else {
-    content.append(element("p", "answer unavailable", result.error || "The local model did not generate an answer. Please try again."));
+    content.append(element("p", "answer unavailable", result.error || "The assistant did not generate an answer. Please try again."));
     if (question) {
       const retry = element("button", "copy-answer", "Use question again");
       retry.type = "button";
@@ -288,7 +288,7 @@ function renderResult(content, result, question = "") {
         input.value = question;
         resizeInput();
         input.focus();
-        if (!ready) device.open();
+        if (!ready) service.open();
       });
       content.append(retry);
     }
@@ -416,7 +416,7 @@ function resizeInput() {
   input.style.height = Math.min(input.scrollHeight, 144) + "px";
 }
 
-const device = deviceSetup(value => {
+const service = assistantStatus(value => {
   ready = value;
   send.disabled = Boolean(activeRequest) || !ready;
 });
@@ -458,11 +458,11 @@ form.addEventListener("submit", async (event) => {
     const following = nearConversationEnd();
     renderResult(assistant, result, question);
     if (result.answer && !result.error) saveCompletedTurn(question, result);
-    if (result.error && !signal.aborted) device.check();
+    if (result.error && !signal.aborted) service.check();
     if (following) assistant.parentElement.scrollIntoView({ block: "start" });
   } catch (error) {
     renderResult(assistant, { error: signal.aborted ? "Generation stopped." : error.message }, question);
-    if (!signal.aborted) device.check();
+    if (!signal.aborted) service.check();
   } finally {
     const active = document.activeElement;
     activeRequest = null;
@@ -490,7 +490,7 @@ for (const suggestion of document.querySelectorAll(".suggestion")) {
     input.value = suggestion.dataset.question;
     resizeInput();
     input.focus({ preventScroll: true });
-    if (!ready) device.open();
+    if (!ready) service.open();
   });
 }
 

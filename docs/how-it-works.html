@@ -11,13 +11,13 @@
     <nav class="site-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./assistant.html">AI Assistant</a><a href="./library.html">Lecture Library</a><a href="./knowledge.html">Knowledge Base</a><a href="./how-it-works.html" aria-current="page">How It Works</a><a href="./about.html">About</a></nav><a class="site-header-cta" href="./assistant.html">Ask a question <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main-content" class="site-main" tabindex="-1">
-    <div class="page-intro"><div><p class="eyebrow">From lecture to answer</p><h1 class="display-title">How a question <em>gets answered.</em></h1></div><p>Vedantix AI combines a maintained lecture index, local vector search and a local language model. The pipeline separates retrieved evidence from general explanation and keeps recommendations distinct from citations.</p></div>
+    <div class="page-intro"><div><p class="eyebrow">From lecture to answer</p><h1 class="display-title">How a question <em>gets answered.</em></h1></div><p>Vedantix AI combines a maintained lecture index, vector search and the Qwen language model. The pipeline separates retrieved evidence from general explanation and keeps recommendations distinct from citations.</p></div>
     <section class="page-section"><p class="eyebrow">Technical architecture</p><h2>From source video to cited answer</h2>
       <div class="architecture" role="img" aria-label="Source videos and transcripts flow through chunking, BGE-M3 embeddings, Chroma search and Qwen answer generation with citations">
         <div class="arch-step"><b>01</b><strong>Sources</strong><span>Lecture metadata and authorized transcript sources</span></div>
         <div class="arch-step"><b>02</b><strong>Transcript index</strong><span>Timestamped chunks, embeddings and source credits</span></div>
         <div class="arch-step"><b>03</b><strong>Retrieval</strong><span>Question vector search, filters and lightweight reranking</span></div>
-        <div class="arch-step"><b>04</b><strong>Local model</strong><span>Qwen writes a helpful answer using relevant evidence</span></div>
+        <div class="arch-step"><b>04</b><strong>Answer model</strong><span>Qwen writes a helpful answer using relevant evidence</span></div>
         <div class="arch-step"><b>05</b><strong>Study</strong><span>Numbered citations open the original lecture position</span></div>
       </div>
     </section>
@@ -29,13 +29,13 @@
         <article><h3>Keep timestamped passages</h3><p>Group transcript segments into searchable chunks while retaining their source time ranges.</p></article>
         <article><h3>Embed with BGE-M3</h3><p>Generate a vector for each indexed transcript chunk; recommendations use a separate reference index.</p></article>
         <article><h3>Persist and export</h3><p>Preserve vectors in Chroma, progress/source records in SQLite, and the existing CSV, Parquet and public snapshot outputs.</p></article>
-        <article><h3>Publish the snapshot</h3><p>Export a compact catalogue and passage shards for the static site; load winning data on demand.</p></article>
+        <article><h3>Publish the snapshot</h3><p>Export a compact catalogue and passage snapshot for browsing and preserving the index.</p></article>
         <article><h3>Retrieve and rerank</h3><p>At question time, search candidates, apply filters, add lightweight lexical overlap, remove duplicates and keep the strongest passages.</p></article>
-        <article><h3>Answer with evidence</h3><p>Qwen via Ollama explains the question locally. Citations link to retrieved lecture timestamps; recommendations remain separate.</p></article>
+        <article><h3>Answer with evidence</h3><p>Qwen via Ollama explains the question using the retrieved context. Citations link to retrieved lecture timestamps; recommendations remain separate.</p></article>
       </div>
-      <p class="note">The public browser path uses the published catalogue and compact vectors. The local Python path uses the existing Chroma index and SQLite ledger. This page does not run an ingestion or re-embedding job.</p>
+      <p class="note">The browser displays the published catalogue and passes questions to the assistant API. The Python service uses the Chroma index and SQLite ledger. This page does not run an ingestion or re-embedding job.</p>
     </section>
-    <section class="page-section two-column"><div><p class="eyebrow">Technologies</p><h2>Tools in this project</h2><ul class="clean-list"><li>Python for import, retrieval and local services</li><li>ChromaDB and SQLite for vector and ledger storage</li><li>BGE-M3 for embeddings</li><li>Qwen 3.5 4B via Ollama for answer generation</li><li>HTML, CSS and JavaScript for the static interface</li><li>JSON, CSV and Parquet for preserved data and exports</li></ul></div><div><p class="eyebrow">Designed for an 8 GB Mac</p><h2>Running on your computer</h2><p>Existing model files are reused. The browser reads a compact published index and loads passage data on demand. Local answer context is bounded; browsing does not trigger rebuilds or dependency installations.</p><p class="note">Performance depends on available memory, Ollama state, model quantization and the working dataset. Model weights are not hosted by the static site.</p></div></section>
+    <section class="page-section two-column"><div><p class="eyebrow">Technologies</p><h2>Tools in this project</h2><ul class="clean-list"><li>Python for import, retrieval and local services</li><li>ChromaDB and SQLite for vector and ledger storage</li><li>BGE-M3 for embeddings</li><li>Qwen 3.5 4B via Ollama for answer generation</li><li>HTML, CSS and JavaScript for the static interface</li><li>JSON, CSV and Parquet for preserved data and exports</li></ul></div><div><p class="eyebrow">Designed for an 8 GB Mac</p><h2>Running on your computer</h2><p>An independent local installation uses the same Python service and can reuse existing Ollama model files. The assistant retrieves passages from Chroma and bounds answer context. Browsing does not trigger rebuilds or dependency installations.</p><p class="note">Performance depends on available memory, Ollama state, model quantization and the working dataset. The model weights remain with the installation running the assistant.</p></div></section>
     <footer class="site-footer"><span>Vedantix AI · Retrieval pipeline</span><a href="./knowledge.html">See current index metrics ↗</a></footer>
   </main>
 </body>

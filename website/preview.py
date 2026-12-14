@@ -1,11 +1,9 @@
-"""Serve the static Vedantix AI site on the loopback interface."""
+"""Serve Vedantix AI with its local RAG backend on the loopback interface."""
 
 import argparse
 import hashlib
 import webbrowser
-from functools import partial
 from http.client import HTTPConnection, HTTPException
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
@@ -13,12 +11,6 @@ PUBLIC = Path(__file__).resolve().parents[1] / "docs"
 HOST = "127.0.0.1"
 PREVIEW_HEADER = "X-Vedantix-Preview"
 SITE_ID = hashlib.sha256(str(PUBLIC).encode()).hexdigest()
-
-
-class PreviewHandler(SimpleHTTPRequestHandler):
-    def end_headers(self):
-        self.send_header(PREVIEW_HEADER, SITE_ID)
-        super().end_headers()
 
 
 def is_project_preview(port):
@@ -44,18 +36,28 @@ def main():
     if not (PUBLIC / "index.html").is_file():
         parser.exit(1, "The website is missing docs/index.html. Run this from a complete checkout.\n")
 
+    try:
+        from app import app
+        from werkzeug.serving import make_server
+    except ModuleNotFoundError as error:
+        parser.exit(1, f"Missing Python dependency ({error.name}). Install requirements-web.txt first.\n")
+
+    @app.after_request
+    def identify_preview(response):
+        response.headers[PREVIEW_HEADER] = SITE_ID
+        return response
+
     ports = (args.port,) if args.port is not None else (*range(8765, 8770), 0)
-    handler = partial(PreviewHandler, directory=str(PUBLIC))
     for port in ports:
+        if port and is_project_preview(port):
+            url = f"http://{HOST}:{port}/"
+            print(f"Vedantix AI is already running at {url}", flush=True)
+            if not args.no_browser:
+                webbrowser.open(url)
+            return
         try:
-            server = ThreadingHTTPServer((HOST, port), handler)
-        except OSError:
-            if port and is_project_preview(port):
-                url = f"http://{HOST}:{port}/"
-                print(f"Vedantix AI is already running at {url}", flush=True)
-                if not args.no_browser:
-                    webbrowser.open(url)
-                return
+            server = make_server(HOST, port, app, threaded=True)
+        except (OSError, SystemExit):
             continue
         with server:
             url = f"http://{HOST}:{server.server_port}/"

@@ -19,6 +19,8 @@ Thumbs.db
 /RAG Application/ans.txt
 /RAG Application/ingestion.log
 /RAG Application/.ingest.lock
+/RAG Application/.snapshot-restore.lock
+/RAG Application/.snapshot-*/
 *.sqlite3-wal
 *.sqlite3-shm
 *.tmp

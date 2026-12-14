@@ -1,50 +1,92 @@
 # RAG AI Assistance
 
-**Vedantix AI** is a local lecture assistant by Vedant Argade. Ask a question in English, Hindi, or Marathi, get an explanation with timestamped citations, and jump straight to the relevant part of a lecture. The included library has **2,000 indexed lectures and talks** and **62,541 searchable passages**.
+**Vedantix AI** is a lecture assistant by Vedant Argade. Ask a question in English, Hindi, or Marathi, get an explanation with timestamped citations, and jump straight to the relevant part of a lecture. The included library has **2,000 indexed lectures and talks** and **62,541 searchable passages**.
 
-[Open the website](https://vedantargade220808-art.github.io/RAG-AI-ASSISTANCE/) · [Run locally](#run-locally) · [How it works](#how-it-works) · [Push to GitHub](#push-to-github) · [Deploy to GitHub Pages](#deploy-to-github-pages)
+[Public website](#public-website) · [Run locally](#run-locally) · [How it works](#how-it-works) · [Cloud deployment](deploy/README.md)
+
+## Public website
+
+The full hosted assistant is awaiting deployment and public HTTPS verification. The live website link will appear here once verified.
+
+Once deployed, the hosted website will use the same Vedantix AI pages, lecture library and citations as the local application. Visitors will be able to use the assistant from a desktop or phone browser. The cloud server will run BGE-M3 embeddings, retrieve relevant passages from Chroma and generate the answer using Qwen 3.5 4B.
 
 ## Run locally
 
-To start from a fresh copy, clone the repository into `RAG AI Application`.
+A local copy runs independently using Python, Chroma and Ollama on your own computer. This option also gives you the source code to edit or extend the project.
 
-```sh
-git clone https://github.com/vedantargade220808-art/RAG-AI-ASSISTANCE.git "RAG AI Application"
-cd "RAG AI Application"
-```
+### Requirements
 
-1. **Start the website.** From the `RAG AI Application` folder, run the command below or double-click `Start Web.command` on macOS. Open the address printed in the terminal if the browser is closed. Windows users can substitute `py -3` for `python3`.
+- Python 3.12 with virtual environment support
+- [Ollama for your operating system](https://ollama.com/download)
+- Enough free disk space for the two model downloads (about 4.5 GB in total), the bundled lecture files and the local index
+- Sufficient RAM for inference and the Chroma index (16 GB is a practical starting point for a development computer)
+
+### Installation
+
+1. Clone the repository.
 
    ```sh
-   python3 website/preview.py
+   git clone https://github.com/vedantargade220808-art/RAG-AI-ASSISTANCE.git "RAG AI Application"
+   cd "RAG AI Application"
    ```
 
-   Python 3 is enough to browse the lecture library. Leave this terminal open while using the site. Press `Ctrl+C` to stop it.
+2. On macOS or Linux, create a virtual environment and install the website dependencies.
 
-2. **Set up chat.** Install and open Ollama on the same computer as your browser. Open **AI Assistant → Device setup** to check and download the two models, or run the following commands. The downloads use about 4.5 GB in total. [Download Ollama](https://ollama.com/download)
+   ```sh
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements-web.txt
+   ```
+
+   On Windows, from PowerShell:
+
+   ```powershell
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
+   ```
+
+3. Install and start Ollama on this computer, then download both models.
 
    ```sh
    ollama pull bge-m3:latest
    ollama pull qwen3.5:4b-q4_K_M
    ```
 
-3. **Try a question.** Ask `What is the difference between classification and clustering?` Open a citation to see the relevant video timestamp. Use the subject and course filters to narrow the sources, or open **Lecture Library** to search by title, speaker, or course.
+4. A fresh clone includes the compact lecture snapshot. Restore the Chroma collection and lecture ledger if they are absent.
+
+   ```sh
+   python library/restore_snapshot.py
+   ```
+
+   On Windows, use `.\.venv\Scripts\python.exe` in place of `python` in this and subsequent commands. Existing owners of a working `RAG Application/vector_db/` and matching `RAG Application/library.sqlite3` can keep their original index and skip snapshot restoration. The rebuilt index uses the bundled quantized vectors and preserves the lecture passages, metadata, IDs and timestamps. The original full transcript archive and unquantized vectors are available only from an original index and its corresponding source files. Keep those files if you intend to reprocess existing transcripts.
+
+5. On macOS, double-click the existing `Start Web.command` launcher. Alternatively, run:
+
+   ```sh
+   python website/preview.py
+   ```
+
+   Open the local address printed in the terminal if the browser is closed. Keep the terminal open while using the site. Press `Ctrl+C` to stop it.
+
+6. Try `What is the difference between classification and clustering?` Open a citation to see the relevant video timestamp. Use the subject and course filters to narrow sources, or open **Lecture Library** to search by title, speaker, or course.
 
 ## How it works
 
-1. **Embed.** BGE-M3 turns the question into a vector on your device.
-2. **Retrieve.** The browser applies your filters, finds relevant passages in the bundled lecture index, and selects up to five passages with their source and timestamp.
-3. **Answer.** Qwen 3.5 4B receives the question and the passages through local Ollama. It streams the answer back to the browser, where each numbered citation links to the source. Chat history stays in browser storage on that device.
+1. **Embed.** BGE-M3 turns the question into a vector through the application's configured Ollama client.
+2. **Retrieve.** Python applies the selected filters, queries the persistent Chroma index, and selects relevant passages with their original source and timestamp.
+3. **Answer.** Qwen 3.5 4B receives the question and selected passages through the same Ollama client. It streams the answer back to the browser, where numbered citations link to the sources. Chat history stays in browser storage on that device and recent context accompanies each new question.
 
-The project uses HTML, CSS, and JavaScript for the website, Python for ingestion and local tools, and Chroma for the writable local vector index. The website runs from the packaged index in `docs/data/`.
+The same Python API powers the website on a local computer and a cloud server. The project uses HTML, CSS, and JavaScript for the website, Python for ingestion, retrieval, and API handling, and Chroma for the persistent vector index.
 
 | Path | Purpose |
 | --- | --- |
-| `docs/` | Website, lecture catalog, compact search index, and source notices |
-| `website/` | Local website preview, optional Flask API, and Parquet viewer |
-| `library/` | Importers, retrieval, and index export |
-| `RAG Application/` | Numbered scripts for the video-to-answer pipeline and working data on the computer that built it |
-| `requirements.txt` | Dependencies for the optional Python tools |
+| `docs/` | Website, lecture catalog, compact search snapshot, and source notices |
+| `website/` | Flask website API, local preview, and Parquet viewer |
+| `library/` | Importers, retrieval, snapshot restoration, and index export |
+| `RAG Application/` | Numbered scripts for the video-to-answer pipeline and default local data directory |
+| `requirements-web.txt` | Dependencies for the website, API and snapshot restoration |
+| `requirements.txt` | Dependencies for the full local tools |
+| `deploy/` | Production service, reverse proxy, HTTPS and backup configuration |
 
 ### Where to edit
 
@@ -52,22 +94,22 @@ The project uses HTML, CSS, and JavaScript for the website, Python for ingestion
 | --- | --- |
 | `docs/index.html` | Home page and entry point for the website |
 | `docs/assistant.html` · `docs/chat.js` | Chat screen, question form, answers, citations, and browser history |
-| `docs/local-ai.js` · `docs/device.js` | Ollama connection, answer streaming, and model download controls |
+| `docs/local-ai.js` · `docs/device.js` | Same-origin chat and health API client and assistant connection status |
 | `docs/library.html` · `docs/knowledge.html` | Searchable lecture library and knowledge-base views |
-| `docs/library.js` · `docs/site-pages.js` | Browser retrieval and recommendations, plus page-level browsing and filtering |
+| `docs/library.js` · `docs/site-pages.js` | Lecture catalog, watchlist, and page-level browsing and filtering |
 | `docs/how-it-works.html` · `docs/about.html` | Pipeline guide and project information |
 | `docs/site.css` | Shared navigation, layout and public page styles |
-| `docs/assistant.css` | Chat layout, source cards and device setup styles |
-| `docs/data/catalog.json` · `docs/data/lectures/` | Lecture metadata and the passage and embedding files used by search |
+| `docs/assistant.css` | Chat layout and source cards |
+| `docs/data/catalog.json` · `docs/data/lectures/` | Lecture metadata and the passage and embedding files used to restore the search index |
 | `docs/data/recommendations.json` · `docs/data/reference-index.json` | Course and chapter metadata and the recommendation vector index |
 | `docs/data/topic-aliases.json` · `docs/data/transcripts/` | Multilingual topic synonyms and downloadable publisher-transcript adaptations |
-| `docs/.nojekyll` | Empty marker that tells GitHub Pages to serve the files as written |
 
 | Python file | What it does |
 | --- | --- |
-| `website/preview.py` · `Start Web.command` | Serve and open the static website locally |
-| `website/app.py` | Optional Flask API for querying the local Chroma database |
+| `website/preview.py` · `Start Web.command` | Serve and open the local Flask website |
+| `website/app.py` | Flask API for health, chat and the lecture website |
 | `website/export_index.py` | Publish the lecture catalog and search index from completed imports |
+| `library/restore_snapshot.py` | Restore the bundled lecture snapshot as a Chroma index and ledger on a fresh installation |
 | `library/export_vectors.py` · `website/vector_viewer.py` · `View Vector Database.command` | Export local Chroma rows to Parquet and open the viewer from a terminal or macOS Finder |
 | `library/ingest.py` · `library/import_captions.py` | Import lectures in batches or add authorized captions for an individual video |
 | `library/store.py` · `library/qa.py` | Manage local index files and retrieve passages for Python-based chat |
@@ -83,51 +125,29 @@ The numbered scripts in `RAG Application/` show the individual stages of the lea
 | `03_embed_chunks_dataframe.py` | Turns transcript passages into vectors and writes `embeddings.joblib` in the standalone pipeline |
 | `04_vector_database.py` | Loads the standalone embeddings into Chroma and verifies the index |
 | `05_embed_question.py` | Prints the BGE-M3 vector for a question |
-| `06_retrieve_top5.py` | Retrieves up to five passages and saves the prompt for step 08 |
+| `06_retrieve_top5.py` | Retrieves up to five passages and saves the prompt for step 08 in the standalone local pipeline |
 | `07_export_lecture_index.py` | Refreshes the website index and writes the master CSV |
-| `08_llm_response.py` | Uses the saved prompt to generate an answer with local Qwen |
+| `08_llm_response.py` | Uses the saved prompt to generate an answer with local Qwen in the standalone local pipeline |
 | `09_ask_question.py` | Runs retrieval and generation in a terminal chat |
 
-The `.gitignore` file lists local-only working data and generated files. The `.i8` files in `docs/data/` contain compact embeddings. The catalog and recommendation index reference the matching files by name. Per-lecture `.centers` files help regenerate the site index after an import.
+The `.gitignore` file lists local-only working data and generated files. The `.i8` files in `docs/data/` contain compact embeddings used to restore the included snapshot. The catalog and recommendation index reference the matching files by name. Per-lecture `.centers` files help regenerate the site index after an import.
 
-## Push to GitHub
+## Host your own public deployment
 
-To publish your own copy for the first time, follow these steps. Once `main` tracks `origin/main`, use `git push` to publish later commits.
+The [cloud deployment guide](deploy/README.md) covers a production Gunicorn service, an environment-configurable Ollama connection, Nginx with HTTPS, persistent index storage, request limits, logs, backups and verification. It includes current Oracle Always Free conditions and the required memory and performance checks on an eligible ARM64 server.
 
-1. Create an **empty** GitHub repository and copy its HTTPS URL. [GitHub's push guide](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
-2. In `RAG AI Application`, run `git status` and review the files. The repository excludes the writable databases, raw transcript archive, full CSV and Parquet exports, and model weights. It includes the website data used by the browser.
-3. If you have uncommitted changes, stage them and commit them before pushing.
-
-   ```sh
-   git add .
-   git diff --cached --stat
-   git commit -m "Prepare Vedantix AI for GitHub"
-   ```
-
-4. Set `origin` to the URL from step 1 and push `main`. If `origin` is already set, check it with `git remote -v` and skip the `git remote add` command.
-
-   ```sh
-   git remote add origin https://github.com/YOUR-USERNAME/RAG-AI-ASSISTANCE.git
-   git push -u origin main
-   ```
-
-## Deploy to GitHub Pages
-
-1. On GitHub open **Settings → Pages** and choose **Deploy from a branch**. Select **`main`** and **`/docs`**, then save. [Publishing source settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-2. Open the link GitHub shows after deployment on a computer or phone. The lecture library, search, and recordings work on both. Chat requires Ollama on the same device as the browser.
-3. To use chat on the hosted page, open Ollama and use **Device setup → Check again**. Allow local-network access if the browser asks. If the hosted origin needs to be allowed in Ollama, follow the exact instructions under **Connect a hosted site on macOS** or use Ollama's platform-specific settings. If the browser still blocks the connection, start the local preview. [Ollama origin settings](https://docs.ollama.com/faq#how-can-i-allow-additional-web-origins-to-access-ollama)
+To share changes to your own repository, use the normal Git workflow. The `.gitignore` excludes local writable databases, raw recordings, full exports and generated model data. Commit only the files you intend to publish.
 
 ## Optional local tools
 
-Install the Python dependencies in a virtual environment. These commands use a macOS or Linux shell.
+For additional ingestion and vector-viewer tools, install the full Python dependencies in the same virtual environment. These commands use a macOS or Linux shell.
 
 ```sh
-python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-- **Ask in the terminal.** Run `python "RAG Application/09_ask_question.py"` on the machine with the local Chroma database and lecture catalog database.
+- **Ask in the terminal.** Run `python "RAG Application/09_ask_question.py"` with the local Chroma database and lecture catalog database in place.
 - **Inspect the vectors.** With the local database in place, run `python library/export_vectors.py` to export it to Parquet and `python website/vector_viewer.py` to open the viewer. On macOS, `View Vector Database.command` opens the viewer and generates the export if needed.
 - **Update the index.** Run `python library/ingest.py --help` to see the available sources and options. Run `python library/import_captions.py --help` to add a video from the submitted list using publisher-authorized SRT or WebVTT captions. On a machine with a populated local catalog, `python website/export_index.py` refreshes the packaged website data. To transcribe local media, install FFmpeg and the optional `openai-whisper` and `torch` packages, then see the importer's `--media` and `--whisper-weights` options.
 

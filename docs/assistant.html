@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F6F3EA">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self' http://127.0.0.1:11434; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>AI Assistant · Vedantix AI</title>
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./assistant.css">
@@ -36,8 +36,8 @@
     </section>
     <section class="engine">
       <p class="sidebar-label">Answer engine</p>
-      <p class="engine-status">Qwen 3.5 4B <span class="local-tag">Local</span></p>
-      <p>BGE-M3 retrieves relevant lectures. Qwen generates the answer on your device.</p>
+      <p class="engine-status">Qwen 3.5 4B <span class="local-tag">RAG</span></p>
+      <p>BGE-M3 retrieves relevant lectures. Qwen generates an answer with the retrieved context.</p>
     </section>
     <footer class="sidebar-footer">License and attribution accompany each lecture.<br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">MIT OCW license</a></footer>
   </aside>
@@ -61,7 +61,7 @@
             <p>Ask a question in English, हिंदी or मराठी. Open the citations to read the lecture passage or watch it at the source.</p>
           </div>
         </div>
-        <p id="local-chat-notice" class="local-chat-notice" hidden>Live chat needs Ollama on the device opening this page. <a href="./library.html">Browse lectures and watch recordings</a>.</p>
+        <p id="local-chat-notice" class="local-chat-notice" hidden>Live chat is temporarily unavailable. <a href="./library.html">Browse lectures and watch recordings</a>.</p>
         <h2 class="topic-heading">Try an example</h2>
         <div class="suggestions">
           <button type="button" class="suggestion" data-question="What is data science?"><strong>Data science</strong><span>What is data science?</span></button>
@@ -82,7 +82,7 @@
     </section>
 
     <div class="composer-area">
-      <noscript>Enable JavaScript to connect to Ollama and ask a lecture question.</noscript>
+      <noscript>Enable JavaScript to ask a lecture question.</noscript>
       <div class="composer-scope" id="composer-scope" hidden>
         <span id="scope-label"></span><button type="button" id="clear-scope">Clear filters</button>
       </div>
@@ -102,22 +102,12 @@
       <p id="request-status" class="sr-only" role="status"></p>
       <p id="mic-status" class="mic-status" role="status" aria-live="polite"></p>
       <details id="setup" class="setup">
-        <summary><span>Device setup</span><span id="setup-status" role="status">Checking Ollama…</span></summary>
+        <summary><span>Assistant status</span><span id="setup-status" role="status">Checking availability…</span></summary>
         <div class="setup-body">
-          <p>Models run on this computer. Download each one once.</p>
+          <p>The assistant uses BGE-M3 for retrieval and Qwen for answer generation.</p>
           <div id="model-list"></div>
-          <p id="download-note" role="status"></p>
-          <div class="setup-actions"><button type="button" id="refresh">Check again</button>
-            <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Get Ollama</a>
-          </div>
-          <div id="connection-help" hidden>
-            <p>Open the Ollama desktop app, allow local network access if prompted, then select <strong>Check again</strong>.</p>
-            <details id="origin-help"><summary>Connect a hosted site on macOS</summary>
-              <p>Only for a site you trust: quit Ollama, allow this exact site origin, then reopen Ollama. This setting replaces any previous custom origins.</p>
-              <pre id="origin-command"></pre>
-              <p>If the browser blocks local access, open the project on this computer using <strong>Start Web.command</strong>.</p>
-            </details>
-          </div>
+          <p id="service-details" role="status"></p>
+          <div class="setup-actions"><button type="button" id="refresh">Check again</button></div>
         </div>
       </details>
     </div>

@@ -4,22 +4,22 @@ import hashlib
 import json
 import os
 import sqlite3
-from pathlib import Path
+from contextlib import closing
 
 import chromadb
 import numpy as np
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "RAG Application"
+from vedantix_config import DATA, ROOT
+
 PUBLIC = ROOT / "docs" / "data"
 FIELDS = "chunk_id lecture_id lecture_no lecture_title subject university professor course_name lecture_link start end text source_license".split()
 LEGACY = {"h0e2HAPTGF4":11,"esmzYhuFnds":12,"eg8DJYwdMyg":13,"K2SC-WPdT6k":14}
 VECTOR_DB = DATA / "vector_db"
 LEDGER_FILE = DATA / "library.sqlite3"
 MISSING_INDEX = (
-    "The local lecture index is unavailable. Use the browser assistant with the "
-    "included lecture snapshot, or restore the local Chroma database and ingestion ledger."
+    "The lecture index is unavailable. Restore the Chroma database and ingestion ledger "
+    "or prepare the index from the included lecture snapshot."
 )
 
 
@@ -35,8 +35,17 @@ def encode(obj, pretty=False):
     return json.dumps(obj, ensure_ascii=False, indent=2 if pretty else None, allow_nan=False).encode()
 
 def database(*, create=False):
-    if not create and not (VECTOR_DB / "chroma.sqlite3").is_file():
-        raise LocalIndexUnavailable(MISSING_INDEX)
+    if not create:
+        sqlite_file = VECTOR_DB / "chroma.sqlite3"
+        if not sqlite_file.is_file() or sqlite_file.stat().st_size == 0:
+            raise LocalIndexUnavailable(MISSING_INDEX)
+        # Confirm the named index exists before opening Chroma, which is a writable client.
+        try:
+            with closing(sqlite3.connect(sqlite_file.as_uri() + "?mode=ro", uri=True, timeout=5)) as check:
+                if not check.execute("SELECT 1 FROM collections WHERE name=?", ("lecture_chunks",)).fetchone():
+                    raise LocalIndexUnavailable(MISSING_INDEX)
+        except sqlite3.Error as exc:
+            raise LocalIndexUnavailable(MISSING_INDEX) from exc
 
     client = chromadb.PersistentClient(path=str(VECTOR_DB))
     if create:
@@ -50,14 +59,22 @@ def database(*, create=False):
     except chromadb.errors.NotFoundError as exc:
         raise LocalIndexUnavailable(MISSING_INDEX) from exc
 
-def ledger():
-    db = sqlite3.connect(LEDGER_FILE, timeout=30)
+def ledger(*, path=LEDGER_FILE):
+    db = sqlite3.connect(path, timeout=30)
     db.row_factory = sqlite3.Row
     db.execute("""CREATE TABLE IF NOT EXISTS lectures (
         id TEXT PRIMARY KEY, url TEXT UNIQUE, fingerprint TEXT UNIQUE, file TEXT NOT NULL,
         meta TEXT NOT NULL, chunks INTEGER NOT NULL, ready INTEGER DEFAULT 0)""")
     db.execute("CREATE INDEX IF NOT EXISTS ready_lectures ON lectures(ready,id)")
     db.execute("CREATE TABLE IF NOT EXISTS candidates(url TEXT PRIMARY KEY, meta TEXT NOT NULL, duration REAL)")
+    return db
+
+def read_ledger():
+    """Open the existing catalog without creating or mutating tables on chat requests."""
+    if not LEDGER_FILE.is_file():
+        raise LocalIndexUnavailable(MISSING_INDEX)
+    db = sqlite3.connect(LEDGER_FILE.as_uri() + "?mode=ro", uri=True, timeout=5)
+    db.row_factory = sqlite3.Row
     return db
 
 def take(db, meta, payload, file):

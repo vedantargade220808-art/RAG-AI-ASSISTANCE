@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F6F3EA">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:11434; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
   <title>Knowledge Base · Vedantix AI</title>
   <link rel="stylesheet" href="./site.css">
   <script type="module" src="./site-pages.js"></script>
@@ -38,16 +38,16 @@
     </div>
 
     <section class="page-section" aria-labelledby="models-title">
-      <h2 id="models-title">Ollama on this device</h2>
-      <p>Ollama reports which models are installed and which are currently loaded in memory. A model may unload after use.</p>
+      <h2 id="models-title">Answer engine status</h2>
+      <p>The assistant reports which models are available and currently loaded. A model may unload after use.</p>
       <div id="model-status-list" class="data-grid">
-        <p class="note">Checking Ollama…</p>
+        <p class="note">Checking availability…</p>
       </div>
     </section>
 
     <section class="page-section" aria-labelledby="snapshot-title">
       <h2 id="snapshot-title">What the website serves</h2>
-      <p>The site reads a versioned lecture snapshot under <code>docs/data/</code>. Each indexed transcript passage has one embedding. The site uses a separate index for recommended videos and chapters.</p>
+      <p>The site serves a versioned lecture catalogue under <code>docs/data/</code>. The assistant searches the Chroma index, which contains one embedding per indexed transcript passage and a separate collection for recommended videos and chapters.</p>
     </section>
 
     <footer class="site-footer">

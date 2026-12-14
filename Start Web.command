@@ -15,7 +15,7 @@ if [[ -z "$PYTHON" ]]; then
   exit 1
 fi
 
-# The site opens immediately. Device setup checks Ollama and its model downloads.
+# The site opens on loopback and uses the locally installed Ollama models.
 if ! curl --max-time 1 -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
   open -gja Ollama >/dev/null 2>&1 || true
 fi
