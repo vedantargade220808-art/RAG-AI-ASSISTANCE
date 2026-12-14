@@ -1,5 +1,6 @@
 """Cloudflare Workers AI REST client. Credentials remain on the service."""
 import json
+import logging
 import math
 import os
 from time import perf_counter
@@ -7,6 +8,8 @@ from time import perf_counter
 import httpx
 from rag_common import SYSTEM_PROMPT
 from vedantix_config import integer
+
+logger = logging.getLogger(__name__)
 
 ACCOUNT_ID = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '')
 TOKEN = os.environ.get('CLOUDFLARE_API_TOKEN', '')
@@ -134,11 +137,16 @@ def stream_generate(question, sources, videos=(), *, history=(), deadline=None):
     body = {'model': MODEL, 'messages': messages_for(question, sources, history), 'max_completion_tokens': MAX_OUTPUT_TOKENS, 'stream': True, 'temperature': .2}
     if MODEL == '@cf/qwen/qwen3.8-27b':
         body['reasoning_effort'] = 'low'
+    elif MODEL == '@cf/google/gemma-4-26b-a4b-it':
+        body['chat_template_kwargs'] = {'enable_thinking': False}
     with httpx.Client(timeout=httpx.Timeout(60, connect=5)) as client, client.stream('POST', endpoint('chat/completions'), headers=headers(), json=body) as response:
         check(response)
         if 'text/event-stream' not in response.headers.get('content-type', ''):
             raise CloudUnavailable('Unexpected AI response format')
         done = False
+        answer_chars = 0
+        reasoning_chunks = 0
+        finish_reason = None
         for line in response.iter_lines():
             deadline_check(deadline)
             if not line.startswith('data:'):
@@ -154,12 +162,21 @@ def stream_generate(question, sources, videos=(), *, history=(), deadline=None):
                 choices = event.get('choices', [])
                 if not choices:
                     continue
-                content = choices[0].get('delta', {}).get('content')
+                delta = choices[0].get('delta', {})
+                content = delta.get('content')
+                if delta.get('reasoning') or delta.get('reasoning_content'):
+                    reasoning_chunks += 1
                 if content:
+                    answer_chars += len(content)
                     yield content
                 if choices[0].get('finish_reason'):
+                    finish_reason = choices[0]['finish_reason']
                     done = True
             except (ValueError, TypeError, KeyError) as exc:
                 raise CloudUnavailable('Malformed AI stream') from exc
         if not done:
             raise CloudUnavailable('AI response interrupted')
+        if not answer_chars:
+            logger.warning('Cloud AI returned no answer text (finish=%s, reasoning chunks=%d)',
+                           finish_reason, reasoning_chunks)
+            raise CloudUnavailable('AI returned an empty answer')

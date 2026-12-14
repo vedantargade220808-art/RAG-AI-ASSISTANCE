@@ -1,5 +1,6 @@
 """Vedantix AI website and same-origin chat API."""
 
+import ipaddress
 import json
 import os
 import sys
@@ -85,6 +86,19 @@ class RateLimiter:
 
 
 limiter = RateLimiter()
+
+
+def client_address():
+    address = request.remote_addr or 'unknown'
+    if TRUST_PROXY and os.environ.get('RENDER') == 'true':
+        # Render's trusted ingress supplies the original visitor address in this header.
+        reported = request.headers.get('True-Client-Ip') or request.headers.get('CF-Connecting-IP')
+        if reported:
+            try:
+                return str(ipaddress.ip_address(reported))
+            except ValueError:
+                pass
+    return address
 
 
 def canonical_tag(name):
@@ -295,7 +309,7 @@ def submit(*, legacy=False):
             reserved = False
             capacity.release()
 
-    retry = limiter.retry_after(request.remote_addr or "unknown") if MODE == "cloud" else 0
+    retry = limiter.retry_after(client_address()) if MODE == "cloud" else 0
     if retry:
         release()
         return error_response("Too many questions. Please try again shortly.", 429, retry)
@@ -305,7 +319,7 @@ def submit(*, legacy=False):
             release()
             return error_response('The cloud assistant is still being configured. Please try again later.', 503)
         try:
-            accepted, usage = cloud_quota.quota.reserve(request.remote_addr or 'unknown')
+            accepted, usage = cloud_quota.quota.reserve(client_address())
             clear_usage_cache()
         except (ConnectionError, httpx.RequestError):
             release()
@@ -353,7 +367,7 @@ def usage():
         return jsonify(enabled=False)
     if not health_details()['ready']:
         return jsonify(enabled=True, unavailable=True), 503
-    address = request.remote_addr or 'unknown'
+    address = client_address()
     with usage_lock:
         key = cloud_quota.client_key(address, cloud_quota.utc_today())
         now = perf_counter()

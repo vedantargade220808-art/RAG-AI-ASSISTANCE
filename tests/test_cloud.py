@@ -71,6 +71,8 @@ class CloudPipelineTests(unittest.TestCase):
                 self.assertEqual(body['model'], ai.EMBED_MODEL)
                 return httpx.Response(200, json={'data':[{'embedding':[1.0]*1024}]})
             self.assertEqual(body['max_completion_tokens'], ai.MAX_OUTPUT_TOKENS)
+            if ai.MODEL == '@cf/google/gemma-4-26b-a4b-it':
+                self.assertEqual(body['chat_template_kwargs'], {'enable_thinking': False})
             return httpx.Response(200, headers={'content-type':'text/event-stream'}, text='data: {"choices":[{"delta":{"content":"Evidence [1]."},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n')
         with patch.object(ai, 'ACCOUNT_ID', 'test-account'), patch.object(ai, 'TOKEN', 'test-only'), patch.object(ai.httpx, 'Client', lambda **kwargs: client_type(transport=httpx.MockTransport(response), **kwargs)):
             self.assertEqual(len(ai.embed('question')), 1024)
