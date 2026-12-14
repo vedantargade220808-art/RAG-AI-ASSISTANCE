@@ -5,14 +5,27 @@ export const models = [
 ];
 
 export async function serviceHealth() {
-  const response = await fetch("./api/health", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+  const response = await fetch("./api/health", { cache: "no-store", signal: AbortSignal.timeout(20000) });
   const data = await response.json();
   if (typeof data.ready !== "boolean") throw new Error("Could not check assistant availability.");
   return data;
 }
 
+export function modelList(health) {
+  if (!health?.models?.length) return [];
+  return health.models.map((record, index) => ({ tag: record.tag,
+    name: record.tag === "@cf/google/gemma-4-26b-a4b-it" ? "Gemma 4 · 26B" : record.tag === "@cf/qwen/qwen3.8-27b" ? "Qwen 3.8 · 27B" : record.tag.includes("bge-m3") ? "BGE-M3" : record.tag.includes("qwen3.5") ? "Qwen 3.5 · 4B" : record.tag,
+    purpose: index === 0 ? "Finds lecture passages" : "Writes your answer" }));
+}
+
+export async function serviceUsage() {
+  const response = await fetch("./api/usage", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+  return response.json();
+}
+
 export function modelStatus(health, tag) {
   const model = health?.models?.find(item => item.tag === tag);
+  if (health?.mode === "cloud" && model?.installed === true) return "Cloud service configured";
   if (model?.active === true) return "Active in memory";
   if (model?.installed === true) return "Installed";
   if (model?.installed === false) return "Unavailable";

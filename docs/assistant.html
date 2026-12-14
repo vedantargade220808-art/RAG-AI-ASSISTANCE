@@ -16,7 +16,7 @@
   <aside class="sidebar">
     <a class="brand" href="./index.html">
       <span class="brand-mark chat-mark" aria-hidden="true"><span class="mark-tail"></span><span class="mark-spark"></span></span>
-      <div><strong>Vedantix AI</strong><span>By Vedant Argade</span></div>
+      <div><strong>VEDANTIX AI</strong><span>By Vedant Argade</span></div>
     </a>
     <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> New chat</button>
     <button class="history-toggle" id="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">History</button>
@@ -36,8 +36,8 @@
     </section>
     <section class="engine">
       <p class="sidebar-label">Answer engine</p>
-      <p class="engine-status">Qwen 3.5 4B <span class="local-tag">RAG</span></p>
-      <p>BGE-M3 retrieves relevant lectures. Qwen generates an answer with the retrieved context.</p>
+      <p class="engine-status"><span id="engine-name">Checking model…</span> <span class="local-tag">RAG</span></p>
+      <p>BGE-M3 retrieves lecture passages for the answer model.</p>
     </section>
     <footer class="sidebar-footer">License and attribution accompany each lecture.<br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">MIT OCW license</a></footer>
   </aside>
@@ -82,6 +82,7 @@
     </section>
 
     <div class="composer-area">
+      <div class="usage-banner"><span id="usage-status" role="status">Checking availability…</span><a href="./about.html">Privacy &amp; sources</a></div>
       <noscript>Enable JavaScript to ask a lecture question.</noscript>
       <div class="composer-scope" id="composer-scope" hidden>
         <span id="scope-label"></span><button type="button" id="clear-scope">Clear filters</button>
@@ -104,7 +105,7 @@
       <details id="setup" class="setup">
         <summary><span>Assistant status</span><span id="setup-status" role="status">Checking availability…</span></summary>
         <div class="setup-body">
-          <p>The assistant uses BGE-M3 for retrieval and Qwen for answer generation.</p>
+          <p>The assistant uses BGE-M3 and an educational answer model.</p>
           <div id="model-list"></div>
           <p id="service-details" role="status"></p>
           <div class="setup-actions"><button type="button" id="refresh">Check again</button></div>

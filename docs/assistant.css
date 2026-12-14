@@ -242,3 +242,9 @@ button { color: inherit; }
 
 .downloadable-video { min-width: 0; }
 .transcript-download { display:inline-block; padding: .5rem .65rem; font-size:.875rem; text-decoration:underline; color:inherit; }
+
+/* Keep the original cream-and-blue design while adding live usage and a spinner. */
+.loading:not(.stream-text)::before { content:""; display:inline-block; width:10px; height:10px; margin-right:9px; border:2px solid #B8C7F2; border-top-color:var(--accent); border-radius:50%; animation:vedantix-spin 1s linear infinite; }
+@keyframes vedantix-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce){.loading:not(.stream-text)::before{animation:none;}}
+.usage-banner { display:flex; justify-content:space-between; gap:8px; max-width:980px; margin:0 auto 5px; color:var(--muted); font-size:11px; }

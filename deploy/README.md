@@ -1,195 +1,46 @@
-# Cloud deployment
+# Deploy VEDANTIX AI with Render and Cloudflare
 
-The production deployment uses the same files in `docs/` as the local launcher. Nginx serves the public HTTPS endpoint, Gunicorn runs the Flask application, and Ollama serves BGE-M3 and Qwen privately on the host. The persistent Chroma directory and lecture ledger live in `/var/lib/vedantix` independently of the checked-out source code.
+This is a public educational hobby-project deployment using free services. The independent Ollama/Chroma mode remains available from the macOS launcher. The dedicated-VM configuration is documented in [self-hosting](SELF_HOSTED.md).
 
-## Confirm zero-cost cloud capacity
+## Verified platform limits (December 14, 2026)
 
-Oracle Cloud Infrastructure (OCI) Always Free is a candidate for a small public demo. As of December 14, 2026, an Always Free-only tenancy allows a total of **2 Arm OCPUs and 12 GB RAM** across A1 Flex instances (1,500 OCPU-hours and 9,000 GB-hours per month). Confirm the current offer and capacity in the actual tenancy's home region before provisioning. Use one VM, `VM.Standard.A1.Flex`, Ubuntu 24.04 LTS ARM64, and an Always Free boot volume with sufficient capacity within the total 200 GB allowance. Keep within Always Free limits after the promotional trial. An optional temporary trial or paid account can have different allowances.
+- [Render Free](https://render.com/docs/free): 512 MB RAM, [0.1 CPU](https://render.com/docs/compute-plans), 750 free instance hours shared per workspace per month, idle spin-down after 15 minutes, typically roughly one minute to wake, ephemeral filesystem. A free web service can be suspended for excessive outbound traffic or monthly resource use. Free services are intended for personal projects and demos, with no production availability guarantee. Keep the workspace on its free plan with no paid resources or payment method that permits overages. Existing free services share the allowance.
+- [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/): 10,000 shared neurons/day, reset at 00:00 UTC. The account's free service stops when the quota is exhausted. The application reserves at most 9,000 neurons/day, leaving a margin for provider validation and overhead. The 100 questions/day app cap is reduced automatically if model/input/output costs require it. With the default pricing and limits, the estimate is 94 reserved neurons/question, yielding at most 95 questions/day. Actual provider usage must be checked on the Workers AI dashboard before publication; change the model or caps downward if observed usage is higher. Other applications using the same account reduce the allocation.
+- [Cloudflare D1](https://developers.cloudflare.com/d1/platform/pricing/): 5 million reads/day, 100,000 writes/day, 5 GB total storage across up to 10 free databases. This project stores only aggregate counts and a daily HMAC of each source network, and uses a single atomic SQL statement to reserve both quotas. The D1 service persists across Render restarts. Shared addresses use a shared limit; one person cannot be reliably identified without a login. No user questions or answers are stored in D1.
+- [Vectorize free](https://developers.cloudflare.com/vectorize/platform/pricing/): 5 million stored dimensions and 30 million queried dimensions/month. The 62,541 x 1,024 lecture vectors alone require 64,041,984 stored dimensions, so the entire corpus uses the repository's existing compact index instead. The full original Chroma index and ledger are approximately 745 MiB on disk; the cloud reader keeps compact center vectors and only selected lecture shards in RAM.
 
-- [Always Free resources, limits and idle reclamation](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
-- [Free Tier trial and account lifecycle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm)
-- [Free Tier FAQ, identity verification and service availability](https://www.oracle.com/cloud/free/faq/)
-- [Public Ubuntu instance networking guide](https://docs.oracle.com/en-us/iaas/Content/developer/apache-on-ubuntu/01oci-ubuntu-apache-summary.htm)
+## 1. Eligible account authorization
 
-A confirmed Free Tier account, valid payment verification and eligible capacity are prerequisites. An eligible parent or legal guardian must handle account ownership, acceptance and identity/billing verification where the developer is under the age required to enter into the agreement. Enter accurate account details directly with Oracle. Free Tier can involve a temporary card authorization. Remain on the free account and select only included resources.
+An eligible adult account holder must own and manage these cloud services where a minor cannot enter the binding agreements. Render requires contractual capacity and prohibits use by anyone under 16. Cloudflare's account services and privacy policy are intended for adults. Review [Render terms](https://render.com/terms), [Cloudflare agreement](https://www.cloudflare.com/terms/) and [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/). Complete actual account verification and security-sensitive approvals directly with the providers. Use free plans only; do not add a paid subscription, a paid model, a paid disk or a paid database.
 
-OCI can reclaim a VM when, during seven days, its CPU (95th percentile), network and A1 memory utilization are each below 20%. Oracle can also suspend an abandoned account that has been idle for 30 days or more. Always Free has no service-level agreement. Keep recoverable off-instance backups and expect possible downtime or lack of available capacity.
+## 2. Cloudflare setup
 
-The published model download sizes are approximately 3.3 GB for [Qwen 3.5 4B Q4_K_M](https://ollama.com/library/qwen3.5/tags) and 1.2 GB for [BGE-M3](https://ollama.com/library/bge-m3). Runtime memory also includes the context cache, both models' working buffers, Python, Chroma and the operating system. ARM64 and RAM must be tested on the actual eligible VM. Treat the configuration below as a conservative starting point. If it fails the performance or memory checks, leave public deployment pending until suitable free capacity is available.
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com/), check Workers Free plan and existing daily AI usage.
+2. Open Workers AI → Use REST API, create a restricted API token with Workers AI Read and Edit for the authorized account. The official [REST setup](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) explains the account ID and token. Copy credentials directly into Render Environment, not into GitHub or chat.
+3. In Storage & Databases → D1, create one free database named `vedantix-usage`. Copy the database UUID. Create a second scoped API token with D1 write permission (which permits the documented SQL query endpoint); limit its access to the required account/database wherever supported. See the [D1 REST API](https://developers.cloudflare.com/api/d1/methods/query/) and [API token guide](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+4. The application creates its small `vedantix_daily` table on first use. It verifies storage availability without consuming inference neurons. The REST API has an account-level request rate limit; widget reads are cached and locally bounded. If storage is unavailable, AI requests are rejected so persistent limits cannot be bypassed.
 
-## 1. Install the application and models
+## 3. Render setup
 
-Use an authorized SSH session. Verify the VM architecture, memory and disk first.
+In the [Render dashboard](https://dashboard.render.com/), authorize the required GitHub repository and choose **New → Blueprint**, then the `render-cloud` branch until it has been promoted. The included `render.yaml` creates a single Python web service on `plan: free`. It provides managed HTTPS at the assigned `onrender.com` hostname, one Gunicorn worker and four HTTP threads, one active inference, and no paid disks or databases. The environment fields marked `sync: false` are entered securely in Render:
 
-```sh
-uname -m
-lscpu
-free -h
-df -h /
-sudo apt-get update
-sudo apt-get install -y python3-venv git nginx curl ca-certificates rsync
-python3 --version
-```
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_D1_DATABASE_ID`
+- `CLOUDFLARE_D1_TOKEN`
 
-These commands assume Ubuntu 24.04 ARM64 and Python 3.12. Transfer the verified source revision to `/opt/vedantix` (for example, clone the public repository and check out the tested commit). Record the commit and installed versions so the deployed source can be reproduced.
+Render generates and retains the `VEDANTIX_QUOTA_SECRET` automatically. Do not rotate it casually because existing daily client buckets would change. Keep the account on the free tier. Verify the plan preview and resource totals before applying the Blueprint. See [Render Blueprint documentation](https://render.com/docs/blueprint-spec).
 
-Create an unprivileged application user, a persistent data directory and the Python environment. If the user or environment already exists, reuse it.
+Builds install only the lightweight cloud requirements. The build compares ten actual Cloudflare BGE-M3 embeddings against the corresponding packed local passage vectors, checks their 1,024 dimensions, and requires a minimum cosine of .92 and mean of .95 before writing a build-local compatibility marker. No large model or Chroma package is installed on Render. The immutable snapshot and validation file travel with each build; D1 is durable outside Render. If verification fails, do not enable cloud chat. Investigate model preprocessing/quantization, compare retrieval quality on representative multilingual questions, and, if necessary, prepare a separately versioned Cloudflare-generated index within confirmed daily allocations. Keep the original source data and local embeddings intact.
 
-```sh
-sudo useradd --system --user-group --home-dir /var/lib/vedantix --shell /usr/sbin/nologin vedantix
-sudo install -d -o vedantix -g vedantix -m 0750 /var/lib/vedantix
-cd /opt/vedantix
-sudo python3 -m venv .venv
-sudo .venv/bin/python -m pip install --only-binary=:all: -r requirements-web.txt
-sudo .venv/bin/python -m pip check
-```
+The two approved text models are configured with `CLOUDFLARE_CHAT_MODEL`: [Gemma 4 26B A4B IT](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/) (default, 9091/27273 neurons per million input/output tokens) and [Qwen 3.8 27B](https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/) (40909/290909 neurons per million input/output tokens). Qwen 3.5 4B was absent from the current official [Workers AI catalog](https://developers.cloudflare.com/workers-ai/models/). BGE-M3 costs 1075 neurons per million input tokens. Qwen 3.8 has a significantly lower daily question budget. These models are subject to account availability, quotas, and terms. No other model is selected automatically. Re-check the official pricing when changing model selection.
 
-Install a current, tested Ollama release from the official [Linux ARM64 instructions](https://docs.ollama.com/linux). Install its service override, restart the service and pull the exact models used in the project.
+## 4. Public verification
 
-```sh
-sudo install -D -m 0644 deploy/ollama-override.conf /etc/systemd/system/ollama.service.d/vedantix.conf
-sudo systemctl daemon-reload
-sudo systemctl enable --now ollama
-sudo systemctl restart ollama
-ollama --version
-ollama pull bge-m3:latest
-ollama pull qwen3.5:4b-q4_K_M
-ollama list
-```
+- Confirm the actual endpoint `/healthz` is HTTP 200 and `/api/health` reports cloud mode, validated index, authenticated model metadata, and reachable D1. `/api/usage` should return the actual shared and network allowance.
+- Run a real English, Hindi and Marathi question; check five ranked source cards, accurate titles, original timestamps and numbered citations. Test a filtered question and a follow-up. Compare the actual response with the cited passages. The original site design and source notices remain part of the public pages.
+- Check provider neuron usage before and after several representative questions. Confirm the configured caps remain below actual free allocation. Stop when free capacity is exhausted rather than purchasing any tier.
+- Test two separate networks, a restart/cold start, quiz with quota exhausted, upstream errors, forged forwarding headers and secret paths. Confirm quotas persist after redeploys. Verify real monthly usage and memory in the Render dashboard below the 512 MB limit. Do not artificially keep the free service awake.
+- Verify public HTTPS with normal certificate validation, mobile/desktop, and the repository's local launcher. Record authenticated cloud-specific test outcomes and then publish the verified public URL in the README.
 
-Check that the Ollama listener is bound to `127.0.0.1:11434`. The configuration limits parallel work, internal queue depth and loaded models. The application starts with a model keep-alive of zero to free memory after each inference. Tune this value only after a memory and latency benchmark. Review [Ollama concurrency and context settings](https://docs.ollama.com/faq) when tuning after a benchmark.
-
-## 2. Restore the lecture data and start Gunicorn
-
-Prefer an offline, consistent copy of the original `RAG Application/vector_db/` and `RAG Application/library.sqlite3` (including the matching raw transcript files in `json/` if available). Stop any process writing the source index while copying it. Keep both database files together and use the source revision that matches their metadata. Transfer them into `/var/lib/vedantix/` using the authorized SSH connection and assign ownership to `vedantix`.
-
-For a clean deployment that has neither database, the included compact snapshot can rebuild them, without downloading lecture media or embedding every lecture again:
-
-```sh
-cd /opt/vedantix
-sudo -u vedantix env VEDANTIX_DATA_DIR=/var/lib/vedantix HOME=/var/lib/vedantix \
-  /opt/vedantix/.venv/bin/python library/restore_snapshot.py
-```
-
-The compact vectors are quantized. Preserve the original full-precision database when available and keep the backup of the original data separately.
-
-```sh
-sudo install -d -m 0750 /etc/vedantix
-sudo install -m 0640 deploy/vedantix.env.example /etc/vedantix/vedantix.env
-sudo install -m 0644 deploy/vedantix.service /etc/systemd/system/vedantix.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now vedantix
-curl --fail-with-body http://127.0.0.1:8000/api/health
-sudo ss -lntp
-```
-
-The application listens on `127.0.0.1:8000`. Edit `/etc/vedantix/vedantix.env` to tune deployment settings, and restart the service after a change. Gunicorn uses one threaded worker so the Chroma index, request limiter and inference semaphore are all shared within the process. Use one worker on this deployment. It accepts a small number of HTTP requests while a single inference is in progress.
-
-## 3. Create the HTTPS endpoint
-
-Set the VM's public IPv4 address, preferably a stable assigned address from the included resources. A domain that is already owned or available without charge can also be used. Restrict SSH ingress to the authorized operator's IP. In both the OCI virtual network rules and any operating-system firewall, permit public TCP ports 80 and 443, and keep 8000 and 11434 private. Preserve the working SSH rule while changing the firewall.
-
-Deploy the HTTP challenge endpoint first. Set the shell variable `VEDANTIX_HOST` to the actual public IPv4 address or DNS name (the following read command prompts for it). If using DNS, confirm that the hostname resolves to this VM.
-
-```sh
-printf "Public IPv4 address or hostname: "
-read -r VEDANTIX_HOST
-sudo install -d -m 0755 /var/www/vedantix-acme
-sed "s/__SERVER_NAME__/$VEDANTIX_HOST/g" deploy/nginx-acme.conf | \
-  sudo tee /etc/nginx/sites-available/vedantix >/dev/null
-sudo ln -sfn /etc/nginx/sites-available/vedantix /etc/nginx/sites-enabled/vedantix
-```
-
-On a dedicated fresh VM, remove only Nginx's default site symlink, enable Nginx and test the configuration.
-
-```sh
-sudo rm -f /etc/nginx/sites-enabled/default
-sudo nginx -t
-sudo systemctl enable --now nginx
-sudo systemctl reload nginx
-```
-
-Install current Certbot using its [official installation instructions](https://certbot.eff.org/instructions) and verify its version. Public IP certificates require Certbot 5.4+ for webroot and the Let's Encrypt short-lived profile (160 hours). The certificate is free and a domain purchase is unnecessary. [IP address certificate instructions](https://letsencrypt.org/2026/03/11/shorter-certs-certbot)
-
-For a public IPv4 address:
-
-```sh
-sudo certbot certonly --dry-run --preferred-profile shortlived \
-  --webroot -w /var/www/vedantix-acme --ip-address "$VEDANTIX_HOST"
-sudo certbot certonly --preferred-profile shortlived --cert-name "$VEDANTIX_HOST" \
-  --webroot -w /var/www/vedantix-acme --ip-address "$VEDANTIX_HOST"
-```
-
-For an available DNS hostname:
-
-```sh
-sudo certbot certonly --dry-run --webroot -w /var/www/vedantix-acme -d "$VEDANTIX_HOST"
-sudo certbot certonly --cert-name "$VEDANTIX_HOST" \
-  --webroot -w /var/www/vedantix-acme -d "$VEDANTIX_HOST"
-```
-
-Review the actual paths returned by `sudo certbot certificates`. Once a trusted production certificate exists, use those paths to substitute the HTTPS configuration's placeholders. The commands below assume the certificate name equals the hostname or IP.
-
-```sh
-sed -e "s|__SERVER_NAME__|$VEDANTIX_HOST|g" \
-    -e "s|__TLS_FULLCHAIN__|/etc/letsencrypt/live/$VEDANTIX_HOST/fullchain.pem|g" \
-    -e "s|__TLS_PRIVKEY__|/etc/letsencrypt/live/$VEDANTIX_HOST/privkey.pem|g" \
-    deploy/nginx-https.conf | sudo tee /etc/nginx/sites-available/vedantix >/dev/null
-sudo nginx -t
-sudo systemctl reload nginx
-sudo install -D -m 0755 deploy/reload-nginx /etc/letsencrypt/renewal-hooks/deploy/reload-nginx
-sudo certbot renew --dry-run --run-deploy-hooks
-systemctl list-timers
-```
-
-Verify that an automatic certificate renewal job runs at least twice daily and reloads Nginx after renewal. IP certificates need especially reliable frequent renewal. The HTTP challenge remains reachable on port 80 and all other HTTP requests redirect to HTTPS.
-
-## 4. Validate before announcing the link
-
-Start with the loopback endpoint before publishing. Use the same verification with the actual HTTPS endpoint from a different device and network. A successful public response must include the lecture citations with real timestamps.
-
-```sh
-curl --fail-with-body http://127.0.0.1:8000/api/health
-curl --fail-with-body --max-time 490 -sS -w '\nHTTP %{http_code}, total %{time_total}s\n' \
-  -H 'Content-Type: application/json' -H 'Accept: application/json' \
-  -d '{"q":"What is the difference between classification and clustering?","history":[]}' \
-  http://127.0.0.1:8000/api/chat
-free -h
-ollama ps
-sudo journalctl -u vedantix -u ollama --since today --no-pager
-sudo journalctl -k --since today --no-pager | grep -Ei 'out of memory|oom-kill' || true
-```
-
-- Measure actual cold and repeated requests on the selected ARM64 VM. During a request monitor `free -h`, `vmstat 1`, loaded model sizes and service memory. Observe a representative request with several source passages and a follow-up. There must be adequate memory headroom and no OOM or sustained swap pressure. Time to the first streamed answer and end-to-end latency must be useful on the chosen CPU and below the configured request deadline.
-- Try two independent sessions asking different questions concurrently. Ensure each completed request has its own history, answer and citations. With the default one-inference limit, the second request may receive a timely busy response. Retry after the first completes and check that the second answer is independent. Verify the configured per-client request limit and recovery after overload.
-- Verify `/api/health` reports HTTP 200 only when the loaded index and both model tags are available. Before exposing the site, perform a controlled Ollama stop/start test and confirm a temporary unavailable response followed by recovery.
-- Verify `https://$VEDANTIX_HOST/` from outside the VM using normal TLS validation, the HTTP redirect, the public chat stream, the desktop and mobile pages, and the citation links. Confirm ports 8000 and 11434 are unreachable externally.
-- Restart the application, and during controlled pre-publication validation reboot the VM. Verify automatic restart, healthy index, and a new question. Check that the model, data and certificate still exist.
-
-Record the measured results and the checked source revision. Add the real public URL to the project README once these checks pass.
-
-## 5. Logs and recoverable backups
-
-Application and Ollama logs are in the systemd journal. The included journal drop-in limits retention and disk use. Nginx writes access and error logs under `/var/log/nginx/`; its access log includes method, path, status and timing while excluding query parameters and request bodies. Confirm that the system logrotate configuration covers these files.
-
-```sh
-sudo install -D -m 0644 deploy/journald.conf /etc/systemd/journald.conf.d/vedantix.conf
-sudo systemctl restart systemd-journald
-sudo journalctl -u vedantix -u ollama
-sudo tail -n 50 /var/log/nginx/vedantix-error.log
-```
-
-The supplied backup job takes the application briefly offline, archives the entire persistent data directory, checks the archive, and restarts the application. While running public service, perform ingestion or imports only during coordinated maintenance when they cannot overlap with this backup. Keep the archive private.
-
-```sh
-sudo install -m 0644 deploy/vedantix-backup.service deploy/vedantix-backup.timer /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now vedantix-backup.timer
-sudo systemctl start vedantix-backup.service
-sudo systemctl status vedantix-backup.timer
-sudo ls -lh /var/backups/vedantix/
-```
-
-The timer is scheduled at 02:30 UTC and keeps approximately two weeks of daily snapshots. Verify the archive and transfer copies off the VM over the authorized SSH connection. Always Free includes up to five OCI volume backups and 20 GB object storage, subject to the current allowance in the tenancy. Choose included resources only.
-
-For recovery, stop the application and any index-writing tools. Retain the current data in a separate directory if space permits, restore a known-good archive into a fresh `/var/lib/vedantix`, and verify ownership `vedantix:vedantix` before restarting. Reinstall the same application revision and model tags if the VM was lost. Re-run health, citations, HTTPS and concurrency checks before reopening public access.
+Run automated local tests with `python -m unittest discover -s tests -v`. The tests use the actual bundled index, a simulated Cloudflare HTTP response and SQLite for the exact D1 quota SQL. They require no cloud credentials and do not establish live Cloudflare/Render availability.

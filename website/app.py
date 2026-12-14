@@ -9,7 +9,6 @@ from threading import BoundedSemaphore, Lock
 from time import perf_counter
 
 import httpx
-import ollama
 from flask import Flask, Response, jsonify, render_template_string, request
 from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -17,12 +16,34 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 public = Path(__file__).resolve().parents[1] / "docs"
 sys.path.insert(0, str(public.parent / "library"))
 
-from qa import index_status, retrieve, retrieval_question, stream_generate
-from store import LocalIndexUnavailable
+from rag_common import retrieval_question
 from vedantix_config import (
-    CHAT_MODEL, EMBED_MODEL, MAX_CONCURRENT, OLLAMA_HOST, RATE_LIMIT,
+    CHAT_MODEL, EMBED_MODEL, MODE, MAX_CONCURRENT, OLLAMA_HOST, RATE_LIMIT,
     RATE_WINDOW, REQUEST_TIMEOUT, TRUST_PROXY,
 )
+
+if MODE == 'cloud':
+    import os
+    import cloudflare_ai
+    import cloud_quota
+    import cloud_retrieval
+    from cloudflare_ai import CloudUnavailable, CloudQuotaExceeded
+    EMBED_MODEL, CHAT_MODEL = cloudflare_ai.EMBED_MODEL, cloudflare_ai.MODEL
+    index_status = cloud_retrieval.index_status
+    stream_generate = cloudflare_ai.stream_generate
+    AI_ERRORS = (ConnectionError, httpx.RequestError)
+    from verify_cloud_embeddings import verified_marker
+    EMBEDDINGS_VERIFIED = verified_marker() or os.environ.get('VEDANTIX_CLOUD_EMBEDDINGS_VERIFIED') == '1'
+    def retrieve(question, subject=None, course=None, with_videos=False, *, deadline=None):
+        vector = cloudflare_ai.embed(question, deadline=deadline)
+        return cloud_retrieval.retrieve(question, vector, subject, course, with_videos)
+else:
+    import ollama
+    from qa import index_status, retrieve, stream_generate
+    from store import LocalIndexUnavailable
+    class CloudQuotaExceeded(ConnectionError):
+        pass
+    AI_ERRORS = (ConnectionError, ollama.ResponseError, httpx.RequestError, LocalIndexUnavailable)
 
 app = Flask(__name__, static_folder=str(public), static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 65536
@@ -32,7 +53,7 @@ if TRUST_PROXY:
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
 capacity = BoundedSemaphore(MAX_CONCURRENT)
-health_client = ollama.Client(host=OLLAMA_HOST, timeout=httpx.Timeout(3, connect=1))
+health_client = ollama.Client(host=OLLAMA_HOST, timeout=httpx.Timeout(3, connect=1)) if MODE == "local" else None
 health_lock = Lock()
 health_cache = (0, None)
 
@@ -82,6 +103,7 @@ def health_details():
 
         status = {
             "ready": False,
+            "mode": MODE,
             "index": {"ready": False},
             "models": [
                 {"tag": tag, "installed": None, "active": None}
@@ -94,6 +116,28 @@ def health_details():
         except Exception as exc:
             app.logger.warning("Index readiness check failed (%s)", type(exc).__name__)
             status["error"] = "The lecture library is temporarily unavailable."
+
+        if MODE == 'cloud':
+            configured = cloudflare_ai.ready() and cloud_quota.configured()
+            available = set()
+            if configured and EMBEDDINGS_VERIFIED and status['index']['ready']:
+                try:
+                    available = cloudflare_ai.available_models()
+                    cloud_quota.quota.initialize()
+                    cloud_quota.quota.query('SELECT total FROM vedantix_daily LIMIT 1')
+                    status['ready'] = all(tag in available for tag in (EMBED_MODEL, CHAT_MODEL))
+                    if not status['ready']:
+                        status['error'] = 'The selected cloud models are temporarily unavailable.'
+                except (ConnectionError, httpx.RequestError):
+                    status['error'] = 'The cloud AI or daily usage service is temporarily unavailable.'
+            else:
+                status['error'] = 'The cloud assistant is awaiting service configuration or embedding verification.'
+            for model in status['models']:
+                model['installed'] = model['tag'] in available if configured and EMBEDDINGS_VERIFIED else None
+                model['active'] = None
+                model['provider'] = 'Cloudflare Workers AI'
+            health_cache = (perf_counter() + 60, status)
+            return status
 
         try:
             installed = model_tags(health_client.list())
@@ -124,6 +168,8 @@ def validate_payload(data):
     question = data.get("q", "")
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 1000:
         raise ValueError("Enter a question between 1 and 1000 characters.")
+    if MODE == 'cloud' and len(question.strip().encode('utf-8')) > 1200:
+        raise ValueError('Please shorten your question so the free AI can process it.')
     filters = {}
     for name in ("subject", "course"):
         value = data.get(name, "")
@@ -187,14 +233,14 @@ def answer_events(question, filters, history, release):
             raise ConnectionError("The answer was empty.")
         yield {"type": "result", **result}
         return
-    except LocalIndexUnavailable:
-        app.logger.warning("Chat request could not open the lecture index")
-        result["error"] = "The lecture library is temporarily unavailable."
+    except CloudQuotaExceeded:
+        result['error'] = 'The free AI allocation is currently exhausted. Please try again after the daily reset.'
+        status = 429
     except (TimeoutError, httpx.TimeoutException):
         app.logger.warning("Chat request exceeded its time limit")
         result["error"] = "The AI service took too long to answer. Please try again."
         status = 504
-    except (ConnectionError, ollama.ResponseError, httpx.RequestError) as exc:
+    except AI_ERRORS as exc:
         app.logger.warning("AI service request failed (%s)", type(exc).__name__)
         result["error"] = "The AI service is temporarily unavailable. Please try again."
     except Exception as exc:
@@ -245,10 +291,24 @@ def submit(*, legacy=False):
             reserved = False
             capacity.release()
 
-    retry = limiter.retry_after(request.remote_addr or "unknown")
+    retry = limiter.retry_after(request.remote_addr or "unknown") if MODE == "cloud" else 0
     if retry:
         release()
         return error_response("Too many questions. Please try again shortly.", 429, retry)
+
+    if MODE == 'cloud':
+        if not health_details()['ready']:
+            release()
+            return error_response('The cloud assistant is still being configured. Please try again later.', 503)
+        try:
+            accepted, usage = cloud_quota.quota.reserve(request.remote_addr or 'unknown')
+            clear_usage_cache()
+        except (ConnectionError, httpx.RequestError):
+            release()
+            return error_response('Usage verification is temporarily unavailable. Please try again later.', 503)
+        if not accepted:
+            release()
+            return error_response('The daily free question limit has been reached. Please return after 00:00 UTC.', 429)
 
     events = answer_events(question, filters, history, release)
     if request.is_json and request.accept_mimetypes["application/x-ndjson"] > request.accept_mimetypes["application/json"]:
@@ -271,6 +331,50 @@ def submit(*, legacy=False):
     page = page.replace('type="application/json">null</script>',
                         'type="application/json">{{ initial | tojson }}</script>')
     return render_template_string(page, initial=result), status
+
+
+usage_cache = OrderedDict()
+usage_lock = Lock()
+usage_requests = RateLimiter()
+
+
+def clear_usage_cache():
+    with usage_lock:
+        usage_cache.clear()
+
+
+@app.get('/api/usage')
+def usage():
+    if MODE == 'local':
+        return jsonify(enabled=False)
+    if not health_details()['ready']:
+        return jsonify(enabled=True, unavailable=True), 503
+    address = request.remote_addr or 'unknown'
+    with usage_lock:
+        key = cloud_quota.client_key(address, cloud_quota.utc_today())
+        now = perf_counter()
+        current = usage_cache.get(key)
+        if current and current[0] > now:
+            return jsonify(current[1])
+        if usage_requests.retry_after('all'):
+            return jsonify(enabled=True, unavailable=True), 429
+        try:
+            data = cloud_quota.quota.usage(address)
+        except (ConnectionError, httpx.RequestError):
+            return jsonify(enabled=True, unavailable=True), 503
+        if len(usage_cache) >= 512:
+            usage_cache.popitem(last=False)
+        usage_cache[key] = (now + 15, data)
+        return jsonify(data)
+
+
+@app.get('/healthz')
+def liveness():
+    try:
+        index_status()
+    except Exception:
+        return jsonify(ready=False), 503
+    return jsonify(ready=True)
 
 
 @app.get("/api/health")

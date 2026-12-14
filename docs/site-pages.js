@@ -1,5 +1,5 @@
-import { catalog } from "./library.js";
-import { serviceHealth, modelStatus, models } from "./local-ai.js";
+import { catalog, dataFile } from "./library.js";
+import { serviceHealth, modelStatus, modelList } from "./local-ai.js";
 
 const numbers = new Intl.NumberFormat("en-US");
 const text = value => String(value ?? "").trim();
@@ -33,9 +33,9 @@ function homeMetrics(target, lectures, chunkTotal) {
   }));
 }
 
-function knowledgeMetrics(target, { lectures, dimensions }, chunkTotal) {
+function knowledgeMetrics(target, { lectures, dimensions }, chunkTotal, durationsSummary) {
   const transcripts = lectures.filter(row => row.chunks > 0).length;
-  const durations = lectures.map(row => Number(row.duration_seconds)).filter(seconds => Number.isFinite(seconds) && seconds > 0);
+  const durations = Object.values(durationsSummary?.knownDurations || {}).filter(seconds => Number.isFinite(seconds) && seconds > 0);
   const hours = durations.reduce((total, seconds) => total + seconds, 0) / 3600;
   const runtimeLabel = durations.length === lectures.length && lectures.length ? "Total video hours" : "Video hours from available metadata";
   const runtimeNote = durations.length
@@ -51,6 +51,7 @@ function knowledgeMetrics(target, { lectures, dimensions }, chunkTotal) {
     ["Embeddings represented in index", numbers.format(chunkTotal), "One indexed vector per transcript chunk."],
     ["Embedding dimensions", dimensions > 0 ? numbers.format(dimensions) : "Not available"],
     [runtimeLabel, durations.length ? hours.toFixed(1) : "Not available", runtimeNote],
+    ["Indexed transcript span", durationsSummary ? (durationsSummary.indexedSpanSeconds / 3600).toFixed(1) + " h" : "Unavailable", "Total time between the first and last indexed passage per lecture; full video durations are incomplete."],
     ["Vector database size", "Not available", "Stored with the assistant service."],
   ];
   target.replaceChildren(...metrics.map(row => metric(...row)));
@@ -152,7 +153,7 @@ async function renderCatalogue() {
     const index = await catalog();
     const chunkTotal = index.lectures.reduce((total, lecture) => total + (Number(lecture.chunks) || 0), 0);
     if (homeTarget) homeMetrics(homeTarget, index.lectures, chunkTotal);
-    if (knowledgeTarget) knowledgeMetrics(knowledgeTarget, index, chunkTotal);
+    if (knowledgeTarget) knowledgeMetrics(knowledgeTarget, index, chunkTotal, await dataFile("durations.json", "json").catch(() => null));
     if (libraryTarget) mountLibrary(libraryTarget, index.lectures);
   } catch (error) {
     const message = "The public catalogue could not be loaded. Reload to try again.";
@@ -174,7 +175,7 @@ async function renderModels() {
   if (!target) return;
 
   const health = await serviceHealth().catch(() => null);
-  target.replaceChildren(...models.map(model => {
+  target.replaceChildren(...modelList(health).map(model => {
     const status = modelStatus(health, model.tag);
     return metric(model.name, status, model.tag);
   }));

@@ -27,3 +27,7 @@ TRUST_PROXY = integer("VEDANTIX_TRUST_PROXY", 0, 0, 1)
 NUM_CTX = integer("VEDANTIX_NUM_CTX", 4096, 2048, 32768)
 NUM_PREDICT = integer("VEDANTIX_NUM_PREDICT", 450, 1, 4096)
 KEEP_ALIVE = integer("VEDANTIX_KEEP_ALIVE", 0, 0, 3600)
+
+MODE = os.environ.get('VEDANTIX_MODE', 'local').strip().lower()
+if MODE not in ('local', 'cloud'):
+    raise ValueError('VEDANTIX_MODE must be local or cloud')

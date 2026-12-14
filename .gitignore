@@ -34,3 +34,7 @@ whisper/
 *.mp4
 *.pt
 *.gguf
+
+# Safe documented placeholder environment only
+!.env.example
+/library/.cloud-embedding-verified

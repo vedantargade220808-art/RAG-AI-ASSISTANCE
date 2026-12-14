@@ -458,7 +458,7 @@ form.addEventListener("submit", async (event) => {
     const following = nearConversationEnd();
     renderResult(assistant, result, question);
     if (result.answer && !result.error) saveCompletedTurn(question, result);
-    if (result.error && !signal.aborted) service.check();
+    if (!signal.aborted) service.check();
     if (following) assistant.parentElement.scrollIntoView({ block: "start" });
   } catch (error) {
     renderResult(assistant, { error: signal.aborted ? "Generation stopped." : error.message }, question);

@@ -6,11 +6,13 @@
 
 ## Public website
 
-The full hosted assistant is awaiting deployment and public HTTPS verification. The live website link will appear here once verified.
+The Render Free / Cloudflare Workers AI public deployment is awaiting authorized cloud setup and public HTTPS verification. The live website link will appear here once verified.
 
-Once deployed, the hosted website will use the same Vedantix AI pages, lecture library and citations as the local application. Visitors will be able to use the assistant from a desktop or phone browser. The cloud server will run BGE-M3 embeddings, retrieve relevant passages from Chroma and generate the answer using Qwen 3.5 4B.
+Once deployed, the hosted website will use the same Vedantix AI pages, lecture library and citations as the local application. Visitors will be able to use the assistant from a desktop or phone browser. Cloud mode will generate BGE-M3 embeddings with Cloudflare Workers AI, search the same lecture snapshot in the Render Python service, and stream an answer from the configured Cloudflare Gemma model. The local launcher continues to use the original Ollama and Chroma models.
 
 ## Run locally
+
+The local launcher explicitly selects `VEDANTIX_MODE=local`. It requires no Cloudflare account or credentials. Local questions have no daily or per-minute limit; available memory determines how many requests can run simultaneously.
 
 A local copy runs independently using Python, Chroma and Ollama on your own computer. This option also gives you the source code to edit or extend the project.
 
@@ -76,7 +78,7 @@ A local copy runs independently using Python, Chroma and Ollama on your own comp
 2. **Retrieve.** Python applies the selected filters, queries the persistent Chroma index, and selects relevant passages with their original source and timestamp.
 3. **Answer.** Qwen 3.5 4B receives the question and selected passages through the same Ollama client. It streams the answer back to the browser, where numbered citations link to the sources. Chat history stays in browser storage on that device and recent context accompanies each new question.
 
-The same Python API powers the website on a local computer and a cloud server. The project uses HTML, CSS, and JavaScript for the website, Python for ingestion, retrieval, and API handling, and Chroma for the persistent vector index.
+The same Python API powers local and cloud execution. In cloud mode, Workers AI handles embedding and generation, the memory-bounded Python snapshot reader retrieves passages, and Cloudflare D1 persists daily usage limits. In local mode, Ollama and Chroma run independently on the computer. The project uses HTML, CSS, and JavaScript for the website, Python for ingestion, retrieval, and API handling, and Chroma for the persistent vector index.
 
 | Path | Purpose |
 | --- | --- |
@@ -84,7 +86,9 @@ The same Python API powers the website on a local computer and a cloud server. T
 | `website/` | Flask website API, local preview, and Parquet viewer |
 | `library/` | Importers, retrieval, snapshot restoration, and index export |
 | `RAG Application/` | Numbered scripts for the video-to-answer pipeline and default local data directory |
-| `requirements-web.txt` | Dependencies for the website, API and snapshot restoration |
+| `requirements-web.txt` | Dependencies for the local website, API and snapshot restoration |
+| `requirements-cloud.txt` · `render.yaml` | Lightweight Render cloud runtime and free deployment Blueprint |
+| `library/cloudflare_ai.py` · `library/cloud_retrieval.py` · `library/cloud_quota.py` | Cloud model API, compact retrieval, persistent daily quotas |
 | `requirements.txt` | Dependencies for the full local tools |
 | `deploy/` | Production service, reverse proxy, HTTPS and backup configuration |
 
@@ -134,7 +138,7 @@ The `.gitignore` file lists local-only working data and generated files. The `.i
 
 ## Host your own public deployment
 
-The [cloud deployment guide](deploy/README.md) covers a production Gunicorn service, an environment-configurable Ollama connection, Nginx with HTTPS, persistent index storage, request limits, logs, backups and verification. It includes current Oracle Always Free conditions and the required memory and performance checks on an eligible ARM64 server.
+The [Render deployment guide](deploy/README.md) covers the free Python/Gunicorn service, Cloudflare model API and quota database, model validation, managed HTTPS, resource limits and public verification. The original [dedicated server configuration](deploy/SELF_HOSTED.md) also remains available.
 
 To share changes to your own repository, use the normal Git workflow. The `.gitignore` excludes local writable databases, raw recordings, full exports and generated model data. Commit only the files you intend to publish.
 
