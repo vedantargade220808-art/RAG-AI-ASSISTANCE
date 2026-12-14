@@ -1,14 +1,42 @@
-# RAG AI Assistance
+# VEDANTIX AI
 
-**Vedantix AI** is a lecture assistant by Vedant Argade. Ask a question in English, Hindi, or Marathi, get an explanation with timestamped citations, and jump straight to the relevant part of a lecture. The included library has **2,000 indexed lectures and talks** and **62,541 searchable passages**.
+**RAG-Based AI Intelligence** · Created by Vedant Argade
 
-[Public website](#public-website) · [Run locally](#run-locally) · [How it works](#how-it-works) · [Cloud deployment](deploy/README.md)
+VEDANTIX AI is an educational lecture assistant. Ask a question in English, Hindi, or Marathi, receive an AI explanation with timestamped citations, and open the original lecture at the relevant moment.
+
+[Public website](#public-website) · [Run on your laptop](#run-locally) · [How it works](#how-it-works) · [Cloud deployment](deploy/README.md)
 
 ## Public website
 
-The Render Free / Cloudflare Workers AI public deployment is awaiting authorized cloud setup and public HTTPS verification. The live website link will appear here once verified.
+**Deployment status:** awaiting authorized Cloudflare setup and live HTTPS verification on Render. The verified public website link will appear here when deployment is complete.
 
-Once deployed, the hosted website will use the same Vedantix AI pages, lecture library and citations as the local application. Visitors will be able to use the assistant from a desktop or phone browser. Cloud mode will generate BGE-M3 embeddings with Cloudflare Workers AI, search the same lecture snapshot in the Render Python service, and stream an answer from the configured Cloudflare Gemma model. The local launcher continues to use the original Ollama and Chroma models.
+Once published, users can open the website in a browser on their computer or phone and ask questions using the server's AI. The public deployment and independent local installation share the same cream-and-blue website, lecture library, and source citations.
+
+## Choose how to use VEDANTIX AI
+
+| | Public website | Independent local installation |
+| --- | --- | --- |
+| Website and backend | Render Free (Python / Flask / Gunicorn) | Python / Flask on your computer |
+| Query embedding | Cloudflare Workers AI BGE-M3 | Ollama `bge-m3:latest` |
+| Answer generation | Cloudflare Workers AI Gemma 4 26B A4B IT | Ollama `qwen3.5:4b-q4_K_M` |
+| Lecture retrieval | Versioned compact vector snapshot, retrieved on the server | Persistent ChromaDB and SQLite ledger |
+| Question allowance | Up to 10 per client network/day and currently 95 shared daily reservations under the default free quota budget | Unlimited daily and per-minute questions, with simultaneous work bounded by available computer resources |
+| Setup | Browser access | Python, Ollama, both downloaded models, and a local index |
+
+The Render free service may take about a minute to wake after 15 minutes of inactivity. Cloudflare's daily inference allowance is shared across the account and resets at 00:00 UTC. The public assistant has been designed for an educational hobby project within the free service limits. [Render free limits](https://render.com/docs/free) · [Cloudflare Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+## Knowledge base
+
+| Dataset metric | Verified value |
+| --- | ---: |
+| Indexed lectures and talks | 2,000 |
+| Courses | 153 |
+| Searchable timestamped passages | 62,541 |
+| Embedding dimensions | 1,024 |
+| Total indexed transcript span | 1,009.1 hours |
+| Known full-video duration | 85.0 hours across 99 lectures |
+
+The full-video duration field is unavailable for the other 1,901 lectures. The transcript span sums the interval from the first to the last indexed passage for each lecture. Statistics come from the bundled catalog and duration metadata.
 
 ## Run locally
 
@@ -25,10 +53,10 @@ A local copy runs independently using Python, Chroma and Ollama on your own comp
 
 ### Installation
 
-1. Clone the repository.
+1. Clone the current `render-cloud` release branch.
 
    ```sh
-   git clone https://github.com/vedantargade220808-art/RAG-AI-ASSISTANCE.git "RAG AI Application"
+   git clone --branch render-cloud https://github.com/vedantargade220808-art/RAG-AI-ASSISTANCE.git "RAG AI Application"
    cd "RAG AI Application"
    ```
 
@@ -74,11 +102,31 @@ A local copy runs independently using Python, Chroma and Ollama on your own comp
 
 ## How it works
 
-1. **Embed.** BGE-M3 turns the question into a vector through the application's configured Ollama client.
-2. **Retrieve.** Python applies the selected filters, queries the persistent Chroma index, and selects relevant passages with their original source and timestamp.
-3. **Answer.** Qwen 3.5 4B receives the question and selected passages through the same Ollama client. It streams the answer back to the browser, where numbered citations link to the sources. Chat history stays in browser storage on that device and recent context accompanies each new question.
+### Public cloud architecture
 
-The same Python API powers local and cloud execution. In cloud mode, Workers AI handles embedding and generation, the memory-bounded Python snapshot reader retrieves passages, and Cloudflare D1 persists daily usage limits. In local mode, Ollama and Chroma run independently on the computer. The project uses HTML, CSS, and JavaScript for the website, Python for ingestion, retrieval, and API handling, and Chroma for the persistent vector index.
+```mermaid
+flowchart LR
+    A[Visitor browser] --> B[Render Python API]
+    B --> C[Cloudflare D1 daily allowance]
+    B --> D[Cloudflare BGE-M3 embedding]
+    D --> E[Compact lecture index on Render]
+    E --> F[Five relevant passages and citations]
+    F --> G[Cloudflare Gemma 4]
+    G --> B
+    B --> A
+```
+
+1. The visitor sends a question to the same-origin Flask API hosted on Render.
+2. Cloudflare D1 checks and reserves the daily question and inference allowance using anonymized network-based counts.
+3. Cloudflare Workers AI runs [BGE-M3](https://developers.cloudflare.com/workers-ai/models/bge-m3/) to convert the question into a 1,024-dimensional embedding.
+4. The Render backend searches the existing quantized lecture vectors, reranks candidates, and retrieves up to five relevant passages. Each passage retains its lecture title, professor, timestamp, and source URL.
+5. The backend sends the question and bounded lecture context to [Gemma 4](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/). The answer streams back through Render and includes numbered citations to retrieved sources.
+
+Cloudflare supplies the hosted AI and persistent usage counters. Render serves the public website and Python backend. The compact lecture index is bundled with each deployment, while daily usage survives Render restarts in D1. Recent conversation context accompanies each question, and saved chat history stays in the browser.
+
+### Independent local architecture
+
+The same interface calls the local Python API. Ollama runs both BGE-M3 and Qwen 3.5 4B on the user's computer, and ChromaDB retrieves the five source passages. The `Start Web.command` launcher explicitly selects local mode. This allows development and use independently of the public Render service.
 
 | Path | Purpose |
 | --- | --- |
@@ -90,7 +138,7 @@ The same Python API powers local and cloud execution. In cloud mode, Workers AI 
 | `requirements-cloud.txt` · `render.yaml` | Lightweight Render cloud runtime and free deployment Blueprint |
 | `library/cloudflare_ai.py` · `library/cloud_retrieval.py` · `library/cloud_quota.py` | Cloud model API, compact retrieval, persistent daily quotas |
 | `requirements.txt` | Dependencies for the full local tools |
-| `deploy/` | Production service, reverse proxy, HTTPS and backup configuration |
+| `deploy/` | Free cloud deployment guide and optional dedicated-server configuration |
 
 ### Where to edit
 
@@ -141,6 +189,14 @@ The `.gitignore` file lists local-only working data and generated files. The `.i
 The [Render deployment guide](deploy/README.md) covers the free Python/Gunicorn service, Cloudflare model API and quota database, model validation, managed HTTPS, resource limits and public verification. The original [dedicated server configuration](deploy/SELF_HOSTED.md) also remains available.
 
 To share changes to your own repository, use the normal Git workflow. The `.gitignore` excludes local writable databases, raw recordings, full exports and generated model data. Commit only the files you intend to publish.
+
+## Testing and deployment checks
+
+Run the repository checks using `python -m unittest discover -s tests -v` in the local environment.
+
+- Seven automated tests passed for payload validation, compact retrieval, persistent quota SQL, unlimited local questions, simulated Cloudflare API responses, and public sitemap configuration.
+- Real local Ollama and Chroma responses with timestamped source cards passed on macOS.
+- The cloud reader returned five passages with approximately 58 MiB peak process memory in a local test. Actual Render memory, live Cloudflare responses, and public HTTPS require verification during authorized deployment.
 
 ## Optional local tools
 
