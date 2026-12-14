@@ -211,7 +211,10 @@ Run the repository checks using `python -m unittest discover -s tests -v` in the
 - The cloud reader returned five passages with approximately 58 MiB peak process memory in a local test.
 - The deployed Render build successfully compared ten actual Cloudflare embeddings against the stored vectors; mean and minimum cosine similarity rounded to 0.9998.
 - Public HTTPS, health, usage, sitemap, an actual streamed Gemma answer, and five timestamped MIT/Harvard source cards were verified on the live site. The example classification/clustering answer took 12.15 seconds, and the same network's available questions decreased from 10 to 9.
-- Tested the public interface at a 390-pixel mobile viewport and the desktop layout. Hosted response times depend on network, model load and Render cold starts.
+- The final live release also returned a Marathi answer and a Hindi follow-up with five source cards each (about 19 and 10 seconds respectively). A second simultaneous request received a retryable busy response while the first completed. The network and shared daily counters persisted across deployments and decreased on accepted questions.
+- The public interface was tested at a 390-pixel mobile viewport and on a desktop. The final mobile stylesheet gives tables enough width to scroll within the answer.
+- Secret and backend-source paths returned HTTP 404. A request with fabricated forwarding headers was blocked at the public ingress (HTTP 403).
+- Render showed the free compute service with a 512 MB memory limit. Live CPU/memory charts require a paid plan, so the local memory measurement above is the available resource benchmark. The Cloudflare dashboard showed 150.14/10,000 neurons used at the time of the release check. Hosted response times depend on network, model load and Render cold starts.
 
 ## Optional local tools
 
