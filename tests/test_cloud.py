@@ -3,6 +3,8 @@ from contextlib import closing
 import json
 import os
 import sqlite3
+import subprocess
+import importlib.util
 import sys
 import tempfile
 import unittest
@@ -98,6 +100,21 @@ class CloudPipelineTests(unittest.TestCase):
                 self.assertEqual(client.get('/library/cloudflare_ai.py').status_code,404)
             server.health_cache = (0, None)
             server.clear_usage_cache()
+
+    @unittest.skipUnless(importlib.util.find_spec('chromadb'), 'Local Chroma dependencies are optional in cloud-only environments')
+    def test_local_requests_have_no_daily_or_minute_cap(self):
+        script = """from website import app as server
+server.retrieve = lambda *a, **kw: ([], 0, [])
+def generate(*a, **kw):
+    yield 'local answer'
+server.stream_generate = generate
+client = server.app.test_client()
+assert client.get('/api/usage').json == {'enabled':False}
+for _ in range(12):
+    answer = client.post('/api/chat', json={'q':'local question'})
+    assert answer.status_code == 200, answer.json
+"""
+        subprocess.run([sys.executable, '-c', script], cwd=ROOT, env={**os.environ,'VEDANTIX_MODE':'local'}, check=True, timeout=45)
 
     def test_input_budget(self):
         sources = [{'title':'source','time':'1:00','text':'अ'*3000} for _ in range(5)]

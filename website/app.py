@@ -63,21 +63,23 @@ health_cache = (0, None)
 class RateLimiter:
     """A bounded, per-client fixed window for a single WSGI worker."""
 
-    def __init__(self):
+    def __init__(self, limit=RATE_LIMIT, window=RATE_WINDOW):
         self.windows = OrderedDict()
         self.lock = Lock()
+        self.limit = limit
+        self.window = window
 
     def retry_after(self, address):
         now = perf_counter()
         with self.lock:
             while self.windows and next(iter(self.windows.values()))[0] <= now:
                 self.windows.popitem(last=False)
-            end, count = self.windows.get(address, (now + RATE_WINDOW, 0))
-            if count >= RATE_LIMIT:
+            end, count = self.windows.get(address, (now + self.window, 0))
+            if count >= self.limit:
                 return max(1, int(end - now + 1))
             if address not in self.windows and len(self.windows) >= 4096:
                 # Keep active limits intact even if clients cycle through many IPs.
-                return RATE_WINDOW
+                return self.window
             self.windows[address] = (end, count + 1)
             return 0
 
@@ -337,7 +339,7 @@ def submit(*, legacy=False):
 
 usage_cache = OrderedDict()
 usage_lock = Lock()
-usage_requests = RateLimiter()
+usage_requests = RateLimiter(limit=60, window=60)
 
 
 def clear_usage_cache():

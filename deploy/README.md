@@ -44,3 +44,7 @@ The two approved text models are configured with `CLOUDFLARE_CHAT_MODEL`: [Gemma
 - Verify public HTTPS with normal certificate validation, mobile/desktop, and the repository's local launcher. Record authenticated cloud-specific test outcomes and then publish the verified public URL in the README. The live service generates `/sitemap.xml` and `/robots.txt` using its real `RENDER_EXTERNAL_URL`. Verify site ownership and submit the sitemap through [Google Search Console](https://search.google.com/search-console/). Indexing and search ranking are not guaranteed, and the Free service may be asleep when Google crawls it.
 
 Run automated local tests with `python -m unittest discover -s tests -v`. The tests use the actual bundled index, a simulated Cloudflare HTTP response and SQLite for the exact D1 quota SQL. They require no cloud credentials and do not establish live Cloudflare/Render availability.
+
+### Local preflight results
+
+The compact index returned five passages from the 2,000-lecture snapshot and used about 58 MiB peak resident memory in a Mac test (26 ms retrieval for one example). A local cloud-mode Gunicorn worker initialized the full snapshot at roughly 46 MiB RSS. Actual local BGE-M3 vectors matched ten stored packed passage vectors with mean cosine 0.9998; Cloudflare-provider similarity and the final Render CPU/RAM measurements remain deployment checks.
