@@ -3,12 +3,16 @@ services:
     name: vedantix-ai
     runtime: python
     plan: free
-    buildCommand: pip install --only-binary=:all: -r requirements-cloud.txt && python library/verify_cloud_embeddings.py --mark
-    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --worker-class gthread --threads 4 --timeout 180 --graceful-timeout 20 --error-logfile - website.app:app
+    buildCommand: >-
+      pip install --only-binary=:all: -r requirements-cloud.txt &&
+      python library/verify_cloud_embeddings.py --mark
+    startCommand: >-
+      gunicorn --bind 0.0.0.0:$PORT --workers 1 --worker-class gthread --threads 4
+      --timeout 180 --graceful-timeout 20 --error-logfile - website.app:app
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.12
+        value: '3.12.12'
       - key: VEDANTIX_MODE
         value: cloud
       - key: VEDANTIX_TRUST_PROXY
