@@ -117,6 +117,10 @@ class CloudPipelineTests(unittest.TestCase):
             self.assertEqual(client.post('/api/chat', json={'q':'test'}).status_code, 503)
             self.assertFalse('chromadb' in sys.modules)
             self.assertEqual(client.post('/api/chat', json={'q':''}).status_code, 400)
+            self.assertEqual(client.get('/sitemap.xml').status_code,404)
+            with patch.dict(os.environ, {'RENDER_EXTERNAL_URL':'https://test.example'}):
+                self.assertIn(b'https://test.example/assistant.html', client.get('/sitemap.xml').data)
+                self.assertIn(b'https://test.example/sitemap.xml', client.get('/robots.txt').data)
 
 
 if __name__ == '__main__': unittest.main()

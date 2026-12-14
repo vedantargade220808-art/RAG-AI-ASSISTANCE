@@ -1,12 +1,15 @@
 """Vedantix AI website and same-origin chat API."""
 
 import json
+import os
 import sys
 from collections import OrderedDict
 from contextlib import closing
 from pathlib import Path
 from threading import BoundedSemaphore, Lock
 from time import perf_counter
+from urllib.parse import urlsplit
+from xml.etree.ElementTree import Element, SubElement, tostring
 
 import httpx
 from flask import Flask, Response, jsonify, render_template_string, request
@@ -23,7 +26,6 @@ from vedantix_config import (
 )
 
 if MODE == 'cloud':
-    import os
     import cloudflare_ai
     import cloud_quota
     import cloud_retrieval
@@ -375,6 +377,35 @@ def liveness():
     except Exception:
         return jsonify(ready=False), 503
     return jsonify(ready=True)
+
+
+def public_origin():
+    origin = os.environ.get('VEDANTIX_PUBLIC_URL') or os.environ.get('RENDER_EXTERNAL_URL', '')
+    parsed = urlsplit(origin)
+    if MODE != 'cloud' or parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password or parsed.path not in ('', '/') or parsed.query or parsed.fragment:
+        return None
+    return f'{parsed.scheme}://{parsed.netloc}'
+
+
+@app.get('/robots.txt')
+def robots():
+    origin = public_origin()
+    if not origin:
+        return Response('User-agent: *\nDisallow: /\n', mimetype='text/plain')
+    content = f'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /data/\nSitemap: {origin}/sitemap.xml\n'
+    return Response(content, mimetype='text/plain')
+
+
+@app.get('/sitemap.xml')
+def sitemap():
+    origin = public_origin()
+    if not origin:
+        return Response('Public website URL is not configured.', status=404, mimetype='text/plain')
+    root = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for path in ('/', '/assistant.html', '/library.html', '/knowledge.html', '/how-it-works.html', '/about.html'):
+        item = SubElement(root, 'url')
+        SubElement(item, 'loc').text = origin + path
+    return Response(tostring(root, encoding='utf-8', xml_declaration=True), mimetype='application/xml')
 
 
 @app.get("/api/health")
