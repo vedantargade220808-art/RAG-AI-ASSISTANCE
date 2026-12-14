@@ -96,6 +96,9 @@ button { color: inherit; }
 .answer table { display:block; max-width:100%; overflow:auto; border-collapse:collapse; margin:10px 0; }
 .answer th,.answer td { padding:7px 10px; border:1px solid var(--line); text-align:left; }
 .answer th { background:#E5EDFF; }
+@media (max-width: 760px) {
+  .answer th, .answer td { min-width: 7rem; overflow-wrap: break-word; }
+}
 .citation { display: inline-flex; justify-content: center; align-items: center; min-width: 19px; height: 19px; padding: 0 4px; vertical-align: .15em; border-radius: 5px; margin: 0 2px; background: #E5EDFF; color: #214EBA; font-size: 11px; font-weight: bold; text-decoration: none; }
 .copy-answer, .setup-actions button { padding: 4px 9px; font-size: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
 .loading, .unavailable { color: var(--muted); }

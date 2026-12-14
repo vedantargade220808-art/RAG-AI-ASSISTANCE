@@ -80,6 +80,16 @@ class CloudPipelineTests(unittest.TestCase):
         with self.assertRaises(ai.CloudQuotaExceeded): ai.check(httpx.Response(429))
         with self.assertRaises(ai.CloudUnavailable): ai.check(httpx.Response(500))
 
+    def test_render_uses_ingress_address_for_quota(self):
+        import website.app as server
+        with patch.object(server, 'TRUST_PROXY', True), patch.dict(os.environ, {'RENDER': 'true'}):
+            with server.app.test_request_context(headers={'True-Client-Ip': '192.0.2.10'}, environ_base={'REMOTE_ADDR': '10.0.0.1'}):
+                self.assertEqual(server.client_address(), '192.0.2.10')
+            with server.app.test_request_context(headers={'True-Client-Ip': 'invalid, 192.0.2.10'}, environ_base={'REMOTE_ADDR': '10.0.0.1'}):
+                self.assertEqual(server.client_address(), '10.0.0.1')
+        with patch.object(server, 'TRUST_PROXY', False), server.app.test_request_context(headers={'True-Client-Ip': '192.0.2.10'}, environ_base={'REMOTE_ADDR': '10.0.0.1'}):
+            self.assertEqual(server.client_address(), '10.0.0.1')
+
     def test_mock_cloud_end_to_end_and_restart(self):
         import website.app as server
         lectures, _, _ = search.snapshot()

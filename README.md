@@ -8,9 +8,9 @@ VEDANTIX AI is an educational lecture assistant. Ask a question in English, Hind
 
 ## Public website
 
-**Deployment status:** awaiting authorized Cloudflare setup and live HTTPS verification on Render. The verified public website link will appear here when deployment is complete.
+**[Open VEDANTIX AI](https://vedantix-ai.onrender.com/)** · [Start a chat](https://vedantix-ai.onrender.com/assistant.html) · [Browse lectures](https://vedantix-ai.onrender.com/library.html)
 
-Once published, users can open the website in a browser on their computer or phone and ask questions using the server's AI. The public deployment and independent local installation share the same cream-and-blue website, lecture library, and source citations.
+The free public deployment was verified over HTTPS on December 14, 2026. Open the website on a computer or phone and ask questions using the server's AI. No model downloads or local installation are needed for the public website. The public deployment and independent local installation share the same cream-and-blue website, lecture library, and source citations.
 
 ## Choose how to use VEDANTIX AI
 
@@ -53,7 +53,7 @@ A local copy runs independently using Python, Chroma and Ollama on your own comp
 
 ### Installation
 
-1. Clone the current `render-cloud` release branch.
+1. Clone the current release branch.
 
    ```sh
    git clone --branch render-cloud https://github.com/vedantargade220808-art/RAG-AI-ASSISTANCE.git "RAG AI Application"
@@ -101,6 +101,18 @@ A local copy runs independently using Python, Chroma and Ollama on your own comp
 6. Try `What is the difference between classification and clustering?` Open a citation to see the relevant video timestamp. Use the subject and course filters to narrow sources, or open **Lecture Library** to search by title, speaker, or course.
 
 ## How it works
+
+### From lecture recordings to the live website
+
+1. **Collect teaching material.** The project began with four MIT lectures and expanded through configured, attributed lecture sources, including MIT OpenCourseWare, Harvard CS50, and FOSDEM. The importers retain the source address, course, speaker and available licensing information.
+2. **Prepare transcripts.** Publisher captions or authorized recordings are processed as text; for local video input the numbered Python scripts extract audio and transcribe it. Each passage records its start/end times so citations can lead back into the teaching material.
+3. **Build embeddings and the local index.** Ollama BGE-M3 represents each passage as a 1,024-dimensional vector. The local workflow stores vectors in ChromaDB and records lecture metadata and import progress in SQLite.
+4. **Implement retrieval and generation.** A question is embedded with BGE-M3, compared against relevant passages and reranked. The top five passages and the question are provided to the language model, which prepares a cited educational explanation. Local generation uses Qwen 3.5 4B.
+5. **Build the browser application.** The cream-and-blue site includes the assistant, chat history, lecture library, knowledge base, source links and the pipeline explanation. Flask serves both the site and the same-origin API. Each question has its own context and streamed answer.
+6. **Package the existing knowledge base.** Export the catalog, timestamped passages and compact int8 embeddings into a versioned snapshot. A fresh local clone can restore ChromaDB from the snapshot; the public server searches those same vectors directly using lightweight NumPy retrieval.
+7. **Configure the free cloud services.** Connect the GitHub release branch to Render's free Python web service. Configure Cloudflare Workers AI for hosted BGE-M3 and Gemma 4, and Cloudflare D1 for persistent daily allowance counters. Render holds service credentials in environment configuration and terminates HTTPS.
+8. **Verify and publish.** Compare the provider's embeddings with stored passage vectors during the build, start Gunicorn, verify health and usage endpoints, test actual citations and answer streaming, then publish the verified public URL. The live site includes a sitemap and robots file for search-engine discovery.
+
 
 ### Public cloud architecture
 
@@ -194,9 +206,12 @@ To share changes to your own repository, use the normal Git workflow. The `.giti
 
 Run the repository checks using `python -m unittest discover -s tests -v` in the local environment.
 
-- Seven automated tests passed for payload validation, compact retrieval, persistent quota SQL, unlimited local questions, simulated Cloudflare API responses, and public sitemap configuration.
+- Eight automated tests passed for payload validation, compact retrieval, persistent quota SQL, network identity, unlimited local questions, simulated Cloudflare API responses, and public sitemap configuration.
 - Real local Ollama and Chroma responses with timestamped source cards passed on macOS.
-- The cloud reader returned five passages with approximately 58 MiB peak process memory in a local test. Actual Render memory, live Cloudflare responses, and public HTTPS require verification during authorized deployment.
+- The cloud reader returned five passages with approximately 58 MiB peak process memory in a local test.
+- The deployed Render build successfully compared ten actual Cloudflare embeddings against the stored vectors; mean and minimum cosine similarity rounded to 0.9998.
+- Public HTTPS, health, usage, sitemap, an actual streamed Gemma answer, and five timestamped MIT/Harvard source cards were verified on the live site. The example classification/clustering answer took 12.15 seconds, and the same network's available questions decreased from 10 to 9.
+- Tested the public interface at a 390-pixel mobile viewport and the desktop layout. Hosted response times depend on network, model load and Render cold starts.
 
 ## Optional local tools
 

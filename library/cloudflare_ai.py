@@ -111,7 +111,7 @@ def embed(question, *, deadline=None):
 
 
 def messages_for(question, sources, history):
-    system = SYSTEM_PROMPT + '\nOnly cite numbered source passages actually supplied. Do not invent sources. State when evidence is insufficient.'
+    system = SYSTEM_PROMPT + '\nOnly cite numbered source passages actually supplied. Do not invent sources. State when evidence is insufficient. Keep the answer concise and complete within the response limit: about 150–200 words in English and 80–120 words in Hindi or Marathi. Use short paragraphs or bullets for comparisons unless a table is requested.'
     question = clip(question, 1200)
     budget = MAX_INPUT_BYTES - len(system.encode()) - len(question.encode()) - 240
     excerpts = []
