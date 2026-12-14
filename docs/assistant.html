@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F3EA">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self' http://127.0.0.1:11434; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>AI Assistant · Vedantix AI</title>
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./chat.js"></script>
+</head>
+<body class="assistant-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <aside class="sidebar">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark chat-mark" aria-hidden="true"><span class="mark-tail"></span><span class="mark-spark"></span></span>
+      <div><strong>Vedantix AI</strong><span>By Vedant Argade</span></div>
+    </a>
+    <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> New chat</button>
+    <button class="history-toggle" id="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">History</button>
+    <section class="history-panel" id="history-panel" aria-label="Chat history">
+      <p class="sidebar-label">Chat history</p>
+      <label class="sr-only" for="chat-search">Search chats</label>
+      <input id="chat-search" type="search" placeholder="Search chats">
+      <ul id="chat-list"></ul>
+      <p id="chat-empty">Your saved chats will appear here.</p>
+      <p id="storage-status" role="status"></p>
+    </section>
+    <section class="course">
+      <p class="sidebar-label">Knowledge base</p>
+      <h2>Lecture library</h2>
+      <div class="course-stats" id="stats"></div>
+      <button type="button" class="browse">Browse lectures</button>
+    </section>
+    <section class="engine">
+      <p class="sidebar-label">Answer engine</p>
+      <p class="engine-status">Qwen 3.5 4B <span class="local-tag">Local</span></p>
+      <p>BGE-M3 retrieves relevant lectures. Qwen generates the answer on your device.</p>
+    </section>
+    <footer class="sidebar-footer">License and attribution accompany each lecture.<br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">MIT OCW license</a></footer>
+  </aside>
+
+  <main class="main" id="main-content" tabindex="-1">
+    <header class="topbar">
+      <div class="topbar-title">AI Assistant</div>
+      <nav class="site-links" aria-label="Main navigation">
+        <a href="./index.html">Home</a><a class="current" href="./assistant.html" aria-current="page">AI Assistant</a>
+        <a href="./library.html">Lecture Library</a><a href="./knowledge.html">Knowledge Base</a>
+        <a href="./how-it-works.html">How It Works</a><a href="./about.html">About</a>
+      </nav>
+      <button type="button" class="browse scope" id="scope">Browse lectures</button>
+    </header>
+
+    <section class="conversation" id="conversation" aria-label="Conversation">
+      <div class="welcome" id="welcome">
+        <div class="welcome-intro">
+          <div class="welcome-copy">
+            <h1>What would you like to learn?</h1>
+            <p>Ask a question in English, हिंदी or मराठी. Open the citations to read the lecture passage or watch it at the source.</p>
+          </div>
+        </div>
+        <h2 class="topic-heading">Try an example</h2>
+        <div class="suggestions">
+          <button type="button" class="suggestion" data-question="What is data science?"><strong>Data science</strong><span>What is data science?</span></button>
+          <button type="button" class="suggestion" data-question="How does an AI agent use RAG?"><strong>AI agents &amp; RAG</strong><span>How does an AI agent use RAG?</span></button>
+          <button type="button" class="suggestion" data-question="What is generative AI?"><strong>Generative AI</strong><span>What is generative AI?</span></button>
+          <button type="button" class="suggestion" data-question="What are the SOLID principles of software design?"><strong>Software engineering</strong><span>What are the SOLID principles?</span></button>
+          <button type="button" class="suggestion" data-question="How does SELECT work in SQL?"><strong>SQL</strong><span>How does SELECT work in SQL?</span></button>
+          <button type="button" class="suggestion" data-question="How do variables and loops work in Python?"><strong>Python</strong><span>How do variables and loops work?</span></button>
+        </div>
+        <details id="watch-next" class="watch-next" hidden>
+          <summary>Courses to watch</summary>
+          <div id="featured-videos" class="video-grid"></div>
+          <details class="playlist"><summary id="playlist-count">Software Engineering Full Course</summary>
+            <div id="playlist-videos" class="video-grid"></div></details>
+        </details>
+      </div>
+      <div class="messages" id="messages" role="log" aria-label="Chat messages"></div>
+    </section>
+
+    <div class="composer-area">
+      <noscript>Enable JavaScript to connect to Ollama and ask a lecture question.</noscript>
+      <div class="composer-scope" id="composer-scope" hidden>
+        <span id="scope-label"></span><button type="button" id="clear-scope">Clear filters</button>
+      </div>
+      <form id="composer">
+        <label class="sr-only" for="question">Ask about the lectures</label>
+        <textarea id="question" name="q" rows="1" maxlength="1000" placeholder="Ask about the lectures..." required></textarea>
+        <label class="sr-only" for="speech-language">Speech language</label>
+        <select id="speech-language" aria-label="Speech language">
+          <option value="en-IN">English</option><option value="mr-IN">मराठी</option><option value="hi-IN">हिन्दी</option>
+        </select>
+        <button class="mic" id="mic" type="button" aria-label="Start speech-to-text" title="Dictate a question">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 8a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>
+        </button>
+        <button class="stop" id="stop-generation" type="button" hidden>Stop</button>
+        <button class="send" id="send" type="submit" disabled>Send</button>
+      </form>
+      <p id="request-status" class="sr-only" role="status"></p>
+      <p id="mic-status" class="mic-status" role="status" aria-live="polite"></p>
+      <details id="setup" class="setup">
+        <summary><span>Device setup</span><span id="setup-status" role="status">Checking Ollama…</span></summary>
+        <div class="setup-body">
+          <p>Models run on this computer. Download each one once.</p>
+          <div id="model-list"></div>
+          <p id="download-note" role="status"></p>
+          <div class="setup-actions"><button type="button" id="refresh">Check again</button>
+            <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Get Ollama</a>
+          </div>
+          <div id="connection-help" hidden>
+            <p>Open the Ollama desktop app, allow local network access if prompted, then select <strong>Check again</strong>.</p>
+            <details id="origin-help"><summary>Connect a hosted site on macOS</summary>
+              <p>Only for a site you trust: quit Ollama, allow this exact site origin, then reopen Ollama. This setting replaces any previous custom origins.</p>
+              <pre id="origin-command"></pre>
+              <p>If the browser blocks local access, open the project on this computer using <strong>Start Web.command</strong>.</p>
+            </details>
+          </div>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <dialog id="library-dialog" aria-labelledby="library-title"><div class="library-head">
+    <h2 id="library-title">Lecture library</h2><button id="close-library" type="button">Close</button></div>
+    <p id="library-stats">Loading lectures…</p><div class="filters"><label>Search lectures<input id="lecture-search" type="search" placeholder="Title, speaker, course" autofocus></label>
+    <label>Subject<select id="filter-subject"></select></label>
+    <label>Course<select id="filter-course"></select></label>
+    <label>Sort<select id="lecture-sort"><option value="title">Title A–Z</option><option value="reverse">Title Z–A</option></select></label></div>
+    <p id="matches" role="status"></p><ul id="lecture-list"></ul><button type="button" id="more-lectures" hidden>Show more</button></dialog>
+  <script id="initial-data" type="application/json">null</script>
+</body>
+</html>

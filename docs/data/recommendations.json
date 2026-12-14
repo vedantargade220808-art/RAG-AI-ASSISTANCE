@@ -1,0 +1,988 @@
+[
+  {
+    "id": "OHBVr8BtYOs",
+    "title": "Generative AI Full Course in 44 Hours | Generative AI Course Beginner to Advanced | Simplilearn",
+    "author": "Simplilearn",
+    "subject": "Generative AI",
+    "course": "Generative AI Full Course in 44 Hours | Generative AI Course Beginner to Advanced | Simplilearn",
+    "video": "https://www.youtube.com/watch?v=OHBVr8BtYOs",
+    "playlist": null,
+    "thumbnail": "https://i.ytimg.com/vi/OHBVr8BtYOs/hqdefault.jpg",
+    "chapters": [],
+    "kind": "metadata_only",
+    "topics": [
+      "Generative AI",
+      "AI Agents",
+      "RAG",
+      "LLMs"
+    ]
+  },
+  {
+    "id": "1hnIPYZ8FGs",
+    "title": "Learn Agentic AI from Scratch | AI Agents Full Course 2026 | Intellipaat",
+    "author": "Intellipaat",
+    "subject": "Agentic AI",
+    "course": "Learn Agentic AI from Scratch | AI Agents Full Course 2026 | Intellipaat",
+    "video": "https://www.youtube.com/watch?v=1hnIPYZ8FGs",
+    "playlist": null,
+    "thumbnail": "https://i.ytimg.com/vi/1hnIPYZ8FGs/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to Agentic AI Course"
+      },
+      {
+        "start": 66.0,
+        "title": "What is a Generative AI System?"
+      },
+      {
+        "start": 456.0,
+        "title": "Embeddings"
+      },
+      {
+        "start": 2565.0,
+        "title": "Large Language Model"
+      },
+      {
+        "start": 6002.0,
+        "title": "RAG Agent"
+      },
+      {
+        "start": 9249.0,
+        "title": "Agentic RAG"
+      },
+      {
+        "start": 16567.0,
+        "title": "Agentic AI Design Patterns"
+      },
+      {
+        "start": 19514.0,
+        "title": "Amazon Q - Set Up"
+      },
+      {
+        "start": 19888.0,
+        "title": "Agentic Frameworks & Basics"
+      },
+      {
+        "start": 29887.0,
+        "title": "Model Context Protocol"
+      },
+      {
+        "start": 30928.0,
+        "title": "LLM Guardrails and Types"
+      }
+    ],
+    "kind": "metadata_only",
+    "topics": [
+      "Machine Learning",
+      "Generative AI",
+      "AI Agents",
+      "RAG",
+      "MCP",
+      "LLMs",
+      "Embeddings"
+    ]
+  },
+  {
+    "id": "NePwq7_lshI",
+    "title": "AI & ML Full Course 2027 in 43 Hours | Learn AI & ML from Scratch | Simplilearn",
+    "author": "Simplilearn",
+    "subject": "AI/ML Engineering",
+    "course": "AI & ML Full Course 2027 in 43 Hours | Learn AI & ML from Scratch | Simplilearn",
+    "video": "https://www.youtube.com/watch?v=NePwq7_lshI",
+    "playlist": null,
+    "thumbnail": "https://i.ytimg.com/vi/NePwq7_lshI/hqdefault.jpg",
+    "chapters": [],
+    "kind": "metadata_only",
+    "topics": [
+      "Data Science",
+      "Data Analysis",
+      "Statistics",
+      "Python",
+      "SQL",
+      "Machine Learning"
+    ]
+  },
+  {
+    "id": "8jH07r6135o",
+    "title": "#Software #Engineering - Lecture 1 : Introduction, Software Products, Process Activities & Ethics",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=8jH07r6135o&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/8jH07r6135o/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to course"
+      },
+      {
+        "start": 122.159,
+        "title": "Software engineering basics"
+      },
+      {
+        "start": 231.12,
+        "title": "Generic vs custom software"
+      },
+      {
+        "start": 343.039,
+        "title": "FAQs about software engineering"
+      },
+      {
+        "start": 505.199,
+        "title": "Key challenges and methods"
+      },
+      {
+        "start": 652.0,
+        "title": "Essential software attributes"
+      },
+      {
+        "start": 793.6,
+        "title": "Efficiency and acceptability"
+      },
+      {
+        "start": 873.519,
+        "title": "Software process activities"
+      },
+      {
+        "start": 1035.199,
+        "title": "Modern software issues"
+      },
+      {
+        "start": 1144.96,
+        "title": "Application types"
+      },
+      {
+        "start": 1383.12,
+        "title": "Fundamentals and web advances"
+      },
+      {
+        "start": 1535.84,
+        "title": "Web-based software engineering"
+      },
+      {
+        "start": 1683.76,
+        "title": "Summary of key points"
+      },
+      {
+        "start": 1815.12,
+        "title": "Software engineering ethics"
+      },
+      {
+        "start": 1971.2,
+        "title": "ACM/IEEE code of ethics"
+      },
+      {
+        "start": 2163.76,
+        "title": "Ethical principles and dilemmas"
+      },
+      {
+        "start": 2300.079,
+        "title": "Case study: Insulin pump"
+      },
+      {
+        "start": 2531.2,
+        "title": "Case study: Patient system"
+      },
+      {
+        "start": 2750.319,
+        "title": "Case study: Weather station"
+      },
+      {
+        "start": 2980.0,
+        "title": "Final wrap-up and resources"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "BBMEOagnBCU",
+    "title": "#Software #Engineering - Lecture 2 : Software Processes, Activities, The Rational Unified Process",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=BBMEOagnBCU&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/BBMEOagnBCU/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to processes"
+      },
+      {
+        "start": 178.0,
+        "title": "Plan-driven and agile"
+      },
+      {
+        "start": 282.4,
+        "title": "Waterfall model"
+      },
+      {
+        "start": 512.479,
+        "title": "Incremental development"
+      },
+      {
+        "start": 781.76,
+        "title": "Reuse-oriented engineering"
+      },
+      {
+        "start": 966.839,
+        "title": "Process activities"
+      },
+      {
+        "start": 1322.32,
+        "title": "Validation and evolution"
+      },
+      {
+        "start": 1527.12,
+        "title": "Coping with change"
+      },
+      {
+        "start": 1741.919,
+        "title": "Software prototyping"
+      },
+      {
+        "start": 1884.72,
+        "title": "Incremental delivery"
+      },
+      {
+        "start": 2128.64,
+        "title": "Spiral model"
+      },
+      {
+        "start": 2374.16,
+        "title": "Rational unified process"
+      },
+      {
+        "start": 2743.599,
+        "title": "RUP phases in detail"
+      },
+      {
+        "start": 3085.7,
+        "title": "Best practices and CI"
+      },
+      {
+        "start": 3585.5,
+        "title": "Conclusion"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "KogKKAgN5Ps",
+    "title": "#Software #Engineering - Lecture 3 : Agile Software Development and Extreme Programming",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=KogKKAgN5Ps&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/KogKKAgN5Ps/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction"
+      },
+      {
+        "start": 29.44,
+        "title": "Rapid software development"
+      },
+      {
+        "start": 110.908,
+        "title": "Agile software development"
+      },
+      {
+        "start": 194.464,
+        "title": "The agile manifesto"
+      },
+      {
+        "start": 235.128,
+        "title": "Agile method applicability"
+      },
+      {
+        "start": 441.097,
+        "title": "Agile and software maintenance"
+      },
+      {
+        "start": 560.032,
+        "title": "Plan driven vs agile"
+      },
+      {
+        "start": 711.1,
+        "title": "Choosing a method"
+      },
+      {
+        "start": 1073.8,
+        "title": "Extreme programming"
+      },
+      {
+        "start": 1215.4,
+        "title": "XP practices"
+      },
+      {
+        "start": 1391.9,
+        "title": "Test-first development"
+      },
+      {
+        "start": 1505.3,
+        "title": "Customer involvement"
+      },
+      {
+        "start": 1640.96,
+        "title": "Prescribing medication example"
+      },
+      {
+        "start": 1780.7,
+        "title": "Design for change"
+      },
+      {
+        "start": 1943.039,
+        "title": "Examples of refactoring"
+      },
+      {
+        "start": 2043.0,
+        "title": "Key points of part 1"
+      },
+      {
+        "start": 2139.04,
+        "title": "Testing in XP"
+      },
+      {
+        "start": 2300.0,
+        "title": "Test-first and user involvement"
+      },
+      {
+        "start": 2420.0,
+        "title": "Test automation"
+      },
+      {
+        "start": 2570.0,
+        "title": "Unit testing"
+      },
+      {
+        "start": 2848.0,
+        "title": "Pair programming"
+      },
+      {
+        "start": 2987.0,
+        "title": "Agile project management"
+      },
+      {
+        "start": 3137.0,
+        "title": "Scrum framework"
+      },
+      {
+        "start": 3310.0,
+        "title": "Scrum sprint cycle"
+      },
+      {
+        "start": 3527.0,
+        "title": "Teamwork in Scrum"
+      },
+      {
+        "start": 3713.0,
+        "title": "Scaling agile methods"
+      },
+      {
+        "start": 3844.0,
+        "title": "Scaling up and scaling out"
+      },
+      {
+        "start": 4014.0,
+        "title": "Key points and conclusion"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "5cAxXUfb-KY",
+    "title": "#Software #Engineering - Lecture 4: Requirements Engineering, Specification, Validation & Management",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=5cAxXUfb-KY&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/5cAxXUfb-KY/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to requirements"
+      },
+      {
+        "start": 290.0,
+        "title": "Functional requirements"
+      },
+      {
+        "start": 634.0,
+        "title": "Non-functional requirements"
+      },
+      {
+        "start": 937.0,
+        "title": "Classifying NFRs"
+      },
+      {
+        "start": 1287.0,
+        "title": "NFR examples and goals"
+      },
+      {
+        "start": 1443.0,
+        "title": "Metrics for NFRs"
+      },
+      {
+        "start": 1614.0,
+        "title": "Domain requirements"
+      },
+      {
+        "start": 1735.0,
+        "title": "Requirements document"
+      },
+      {
+        "start": 2049.0,
+        "title": "Agile and documentation"
+      },
+      {
+        "start": 2360.0,
+        "title": "Document structure"
+      },
+      {
+        "start": 2815.0,
+        "title": "Specification methods"
+      },
+      {
+        "start": 3324.0,
+        "title": "Structured specifications"
+      },
+      {
+        "start": 3660.0,
+        "title": "Tabular specifications"
+      },
+      {
+        "start": 3832.0,
+        "title": "Engineering processes"
+      },
+      {
+        "start": 4125.0,
+        "title": "Elicitation and analysis"
+      },
+      {
+        "start": 4246.0,
+        "title": "Discovery techniques"
+      },
+      {
+        "start": 4516.0,
+        "title": "Scenarios and use cases"
+      },
+      {
+        "start": 4736.0,
+        "title": "Ethnography in requirements"
+      },
+      {
+        "start": 5120.0,
+        "title": "Requirements validation"
+      },
+      {
+        "start": 5334.0,
+        "title": "Requirements management"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "ULJP2sA-dV4",
+    "title": "#Software #Engineering - Lecture 5 : System Modeling - Context, Interaction, Structural & Behavioral",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=ULJP2sA-dV4&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/ULJP2sA-dV4/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to modeling"
+      },
+      {
+        "start": 33.6,
+        "title": "Understanding system models"
+      },
+      {
+        "start": 128.64,
+        "title": "Four system perspectives"
+      },
+      {
+        "start": 180.8,
+        "title": "UML diagram types"
+      },
+      {
+        "start": 283.84,
+        "title": "Context modeling"
+      },
+      {
+        "start": 431.759,
+        "title": "Process modeling"
+      },
+      {
+        "start": 678.16,
+        "title": "Interaction modeling"
+      },
+      {
+        "start": 940.079,
+        "title": "Sequence diagrams"
+      },
+      {
+        "start": 1477.36,
+        "title": "Structural modeling"
+      },
+      {
+        "start": 2018.96,
+        "title": "Generalization techniques"
+      },
+      {
+        "start": 2348.64,
+        "title": "Aggregation models"
+      },
+      {
+        "start": 2908.48,
+        "title": "Behavioral modeling"
+      },
+      {
+        "start": 3266.64,
+        "title": "State machine models"
+      },
+      {
+        "start": 3707.92,
+        "title": "Model-driven engineering"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "N9YJ5PUWHLE",
+    "title": "#Software #Engineering - Lecture 6 : Architectural Design Decisions, Views, Patterns & Applications",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=N9YJ5PUWHLE&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/N9YJ5PUWHLE/hqdefault.jpg",
+    "chapters": [],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "KANuMlt03ug",
+    "title": "#Software #Engineering - Lecture 7 : Design and Implementation, Design Patterns & Open Source Coding",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=KANuMlt03ug&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/KANuMlt03ug/hqdefault.jpg",
+    "chapters": [],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "qD8RnroTGgQ",
+    "title": "#Software #Engineering - Lecture 8 : Test-driven Development & Release, User & Software Testing",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=qD8RnroTGgQ&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/qD8RnroTGgQ/hqdefault.jpg",
+    "chapters": [],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "ahr9l4TEIk4",
+    "title": "#Software #Engineering - Lecture 9 : Software Evolution and Maintenance & Legacy System Management",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=ahr9l4TEIk4&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/ahr9l4TEIk4/hqdefault.jpg",
+    "chapters": [],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "FkBs_nUClTQ",
+    "title": "#Software #Engineering - Lecture 10 : Sociotechnical Systems, Complex Systems, System Engineering",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=FkBs_nUClTQ&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/FkBs_nUClTQ/hqdefault.jpg",
+    "chapters": [],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "naMaQgiZYBI",
+    "title": "#Software #Engineering - Lecture 11 : Security and Dependability, Safety, Availability & Reliability",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=naMaQgiZYBI&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/naMaQgiZYBI/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to dependability"
+      },
+      {
+        "start": 120.266,
+        "title": "Key dependability properties"
+      },
+      {
+        "start": 317.919,
+        "title": "Supporting system attributes"
+      },
+      {
+        "start": 543.666,
+        "title": "Dependability achievement"
+      },
+      {
+        "start": 875.933,
+        "title": "Economic aspects"
+      },
+      {
+        "start": 1034.5,
+        "title": "Reliability and availability"
+      },
+      {
+        "start": 1364.133,
+        "title": "Reliability terminology"
+      },
+      {
+        "start": 1709.666,
+        "title": "Safety foundations"
+      },
+      {
+        "start": 2040.3,
+        "title": "Safety achievement and design"
+      },
+      {
+        "start": 2280.666,
+        "title": "Security foundations"
+      },
+      {
+        "start": 2667.9,
+        "title": "Security assurance"
+      },
+      {
+        "start": 3143.233,
+        "title": "Lecture summary and projects"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "jHOxpcINJZc",
+    "title": "#Software #Engineering - Lecture 12 : Dependability, Safety, Security & Reliability Specification",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=jHOxpcINJZc&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/jHOxpcINJZc/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to dependability"
+      },
+      {
+        "start": 82.159,
+        "title": "Risk-driven specification"
+      },
+      {
+        "start": 237.76,
+        "title": "Safety specification"
+      },
+      {
+        "start": 458.72,
+        "title": "Risk assessment subjective"
+      },
+      {
+        "start": 654.16,
+        "title": "Insulin pump risk analysis"
+      },
+      {
+        "start": 804.639,
+        "title": "Fault tree analysis"
+      },
+      {
+        "start": 1031.439,
+        "title": "Risk reduction strategies"
+      },
+      {
+        "start": 1174.08,
+        "title": "Safety requirement examples"
+      },
+      {
+        "start": 1306.96,
+        "title": "Reliability specification"
+      },
+      {
+        "start": 1510.96,
+        "title": "System failure types"
+      },
+      {
+        "start": 1620.0,
+        "title": "Reliability metrics"
+      },
+      {
+        "start": 1818.399,
+        "title": "Failure consequences"
+      },
+      {
+        "start": 1940.399,
+        "title": "Reliability specification steps"
+      },
+      {
+        "start": 2145.119,
+        "title": "Security specification"
+      },
+      {
+        "start": 2304.96,
+        "title": "Security risk assessment"
+      },
+      {
+        "start": 2506.319,
+        "title": "Threat and control analysis"
+      },
+      {
+        "start": 2676.56,
+        "title": "Organizational security policy"
+      },
+      {
+        "start": 2772.079,
+        "title": "Formal specification"
+      },
+      {
+        "start": 2947.119,
+        "title": "The B method"
+      },
+      {
+        "start": 3074.16,
+        "title": "Acceptance of formal methods"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "9AQi3R12nyk",
+    "title": "#Software #Engineering - Lecture 13: Dependability Engineering & Programming, Redundancy & Diversity",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=9AQi3R12nyk&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/9AQi3R12nyk/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to dependability"
+      },
+      {
+        "start": 64.96,
+        "title": "Software dependability needs"
+      },
+      {
+        "start": 150.64,
+        "title": "Dependability achievements"
+      },
+      {
+        "start": 250.08,
+        "title": "Costs of fault removal"
+      },
+      {
+        "start": 307.039,
+        "title": "Regulated system development"
+      },
+      {
+        "start": 389.36,
+        "title": "Redundancy and diversity"
+      },
+      {
+        "start": 584.24,
+        "title": "Process dependability"
+      },
+      {
+        "start": 671.2,
+        "title": "Attributes of processes"
+      },
+      {
+        "start": 747.6,
+        "title": "Fault tolerance architectures"
+      },
+      {
+        "start": 935.36,
+        "title": "Protection systems"
+      },
+      {
+        "start": 1138.0,
+        "title": "Self-monitoring systems"
+      },
+      {
+        "start": 1313.28,
+        "title": "Airbus flight control model"
+      },
+      {
+        "start": 1654.159,
+        "title": "Part one summary"
+      },
+      {
+        "start": 1757.52,
+        "title": "N-version programming"
+      },
+      {
+        "start": 1931.6,
+        "title": "Software diversity issues"
+      },
+      {
+        "start": 2108.079,
+        "title": "Reliability improvements"
+      },
+      {
+        "start": 2190.0,
+        "title": "Dependable programming guides"
+      },
+      {
+        "start": 2361.92,
+        "title": "Programming best practices"
+      },
+      {
+        "start": 2680.64,
+        "title": "Exception handling strategies"
+      },
+      {
+        "start": 2828.48,
+        "title": "Avoiding error-prone code"
+      },
+      {
+        "start": 3038.839,
+        "title": "Input and state management"
+      },
+      {
+        "start": 3122.72,
+        "title": "Constant definitions"
+      },
+      {
+        "start": 3364.48,
+        "title": "Lecture review"
+      }
+    ],
+    "kind": "metadata_only"
+  },
+  {
+    "id": "eS1U8Qrgcg4",
+    "title": "#Software #Engineering - Lecture 14: Security Engineering, Management, Risk Assessment & Design",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=eS1U8Qrgcg4&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/eS1U8Qrgcg4/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to security"
+      },
+      {
+        "start": 144.4,
+        "title": "System security management"
+      },
+      {
+        "start": 214.159,
+        "title": "Security risk assessment"
+      },
+      {
+        "start": 319.919,
+        "title": "Threat and asset analysis"
+      },
+      {
+        "start": 414.08,
+        "title": "Threat and control mitigation"
+      },
+      {
+        "start": 681.76,
+        "title": "Lifecycle risk assessment"
+      },
+      {
+        "start": 1007.839,
+        "title": "Design for security"
+      },
+      {
+        "start": 1207.44,
+        "title": "Distributed system security"
+      },
+      {
+        "start": 1409.84,
+        "title": "Security design guidelines"
+      },
+      {
+        "start": 1780.0,
+        "title": "Deployment and configuration"
+      },
+      {
+        "start": 2028.64,
+        "title": "System survivability"
+      },
+      {
+        "start": 2220.48,
+        "title": "Survivability in practice"
+      },
+      {
+        "start": 2506.079,
+        "title": "Final project requirements"
+      }
+    ],
+    "kind": "metadata_only",
+    "download": "data/transcripts/eS1U8Qrgcg4.json",
+    "filename": "#Software #Engineering - Lecture 14 Security Engineering, Management, Risk Assessment & Design [eS1U8Qrgcg4].json"
+  },
+  {
+    "id": "034zM9MQdkU",
+    "title": "Solid Principles Full Tutorial In C# - Interview Answers - Design Patterns In .NET - Coding Examples",
+    "author": "SECourses",
+    "subject": "Software Development",
+    "course": "Software Engineering Full Course",
+    "video": "https://www.youtube.com/watch?v=034zM9MQdkU&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "playlist": "https://www.youtube.com/playlist?list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+    "thumbnail": "https://i.ytimg.com/vi/034zM9MQdkU/hqdefault.jpg",
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "Introduction to SOLID"
+      },
+      {
+        "start": 83.46,
+        "title": "SOLID design principles"
+      },
+      {
+        "start": 609.06,
+        "title": "Single Responsibility Principle"
+      },
+      {
+        "start": 1278.866,
+        "title": "Open Closed Principle"
+      },
+      {
+        "start": 1993.98,
+        "title": "Liskov Substitution Principle"
+      },
+      {
+        "start": 2555.339,
+        "title": "Interface Segregation"
+      },
+      {
+        "start": 3270.839,
+        "title": "Dependency Inversion"
+      }
+    ],
+    "kind": "metadata_only",
+    "download": "data/transcripts/034zM9MQdkU.json",
+    "filename": "Solid Principles Full Tutorial In C# - Interview Answers - Design Patterns In .NET - Coding Examples [034zM9MQdkU].json"
+  }
+]

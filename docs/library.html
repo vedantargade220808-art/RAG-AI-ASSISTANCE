@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F3EA">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Lecture Library · Vedantix AI</title>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site-pages.js"></script>
+</head>
+<body class="site-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="site-brand" href="./index.html">
+      <span class="site-brand-mark" aria-hidden="true">V</span>
+      <span><strong>VEDANTIX AI</strong><small>By Vedant Argade</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./assistant.html">AI Assistant</a>
+      <a href="./library.html" aria-current="page">Lecture Library</a>
+      <a href="./knowledge.html">Knowledge Base</a>
+      <a href="./how-it-works.html">How It Works</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="site-header-cta" href="./assistant.html">Ask a question <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="site-main" id="main-content" tabindex="-1">
+    <div class="page-intro">
+      <h1 class="display-title">Lecture <em>library.</em></h1>
+      <p>Search by title, instructor, course or university. Choose a lecture to open its recording and find its source credit.</p>
+    </div>
+    <div class="library-controls">
+      <label>Search the collection
+        <input id="library-search" type="search" placeholder="Title, instructor, university or course">
+      </label>
+      <label>Subject
+        <select id="library-subject"><option value="">All subjects</option></select>
+      </label>
+      <label>Sort
+        <select id="library-sort"><option value="title">Title A–Z</option><option value="reverse">Title Z–A</option></select>
+      </label>
+    </div>
+    <p id="library-matches" class="note" aria-live="polite">Loading the public catalogue…</p>
+    <ul id="full-lecture-list" class="lecture-list"></ul>
+    <button id="library-more" class="load-more button-secondary" type="button" hidden>Show more lectures</button>
+    <footer class="site-footer">
+      <span>Lecture details come from the published catalogue.</span>
+      <a href="./knowledge.html">View knowledge base statistics <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F6EF">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'">
+  <title>Vedantix AI · Ask questions, find lecture sources</title>
+  <meta name="description" content="Ask Vedantix AI a question, follow its timestamped lecture citations, or browse the public lecture library.">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site-pages.js"></script>
+</head>
+<body class="site-body home-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="./index.html">
+      <span class="site-brand-mark" aria-hidden="true">V</span>
+      <span><strong>Vedantix AI</strong><small>By Vedant Argade</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./index.html" aria-current="page">Home</a>
+      <a href="./assistant.html">AI Assistant</a>
+      <a href="./library.html">Lecture Library</a>
+      <a href="./knowledge.html">Knowledge Base</a>
+      <a href="./how-it-works.html">How It Works</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="site-header-cta" href="./assistant.html">Ask a question <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <section class="hero-editorial" aria-labelledby="home-heading">
+      <div class="hero-content">
+        <p class="eyebrow">Your lecture research assistant</p>
+        <h1 class="display-title" id="home-heading">Ask a question.<br><em>Follow the lecture.</em></h1>
+        <p class="lede">Explore data science, machine learning and more with AI answers grounded in timestamped lecture passages.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="./assistant.html">Open AI Assistant <span aria-hidden="true">↗</span></a>
+          <a class="button-secondary" href="./library.html">Browse lectures</a>
+        </div>
+        <p class="hero-note">AI answers run on your computer with Ollama. The lecture library is open without setup.</p>
+      </div>
+      <div class="hero-image">
+        <img src="./lecture-hall.jpg" width="1100" height="733" alt="Students attending a university lecture" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="catalog-summary" aria-labelledby="home-library-heading">
+      <div class="section-head">
+        <h2 id="home-library-heading">Inside the lecture library</h2>
+        <a class="text-link" href="./knowledge.html">View index details <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="home-stats" class="stat-strip" role="status">
+        <p class="stats-message">Loading the public catalogue…</p>
+      </div>
+      <noscript><p>Enable JavaScript to see the current catalogue counts.</p></noscript>
+    </section>
+
+    <div class="home-tools">
+      <section class="home-tool" aria-labelledby="home-search-heading">
+        <h2 id="home-search-heading">Find a lecture</h2>
+        <p>Search by topic, course or instructor.</p>
+        <form class="home-search" action="./library.html" method="get" role="search" aria-label="Search the lecture library">
+          <label class="site-sr-only" for="home-search">Topic, course or instructor</label>
+          <input id="home-search" name="search" type="search" placeholder="e.g. statistics" required>
+          <button class="button-primary" type="submit">Search</button>
+        </form>
+        <ul class="topic-links" aria-label="Example searches">
+          <li><a href="./library.html?search=machine%20learning">Machine learning</a></li>
+          <li><a href="./library.html?search=statistics">Statistics</a></li>
+          <li><a href="./library.html?search=software%20engineering">Software engineering</a></li>
+        </ul>
+      </section>
+      <section class="home-tool pipeline-preview" aria-labelledby="home-pipeline-heading">
+        <h2 id="home-pipeline-heading">From question to citation</h2>
+        <p>Vedantix finds relevant transcript passages, uses them to answer your question and links to the moment in the original lecture.</p>
+        <a class="text-link" href="./how-it-works.html">See how retrieval works <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>Vedantix AI · Designed and developed by Vedant Argade</span>
+      <a href="./about.html">About the project <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

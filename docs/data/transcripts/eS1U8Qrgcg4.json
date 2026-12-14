@@ -1,0 +1,2757 @@
+{
+  "lecture_number": 14,
+  "source_filename": "Software-Engineering-Lecture-14-Security-Engineering-Management-Risk-Assessment-and-Design.md",
+  "title": "#Software #Engineering - Lecture 14: Security Engineering, Management, Risk Assessment & Design",
+  "lecturer": "Furkan Gözükara",
+  "course": "Software Engineering Full Course",
+  "source_url": "https://www.youtube.com/watch?v=eS1U8Qrgcg4&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+  "license": "GPL-3.0 (publisher transcript)",
+  "duration_seconds": 3094,
+  "source_sha256": "30490c68ef2c0d5c222f9aa28ada899956b89f93e6009527a79329404d41854b",
+  "transcription": {
+    "model": null,
+    "device": null,
+    "language": "en",
+    "fp16": null
+  },
+  "chunks": [
+    {
+      "start": 1,
+      "end": 49,
+      "text": "Hello dear students. Welcome to the lecture 14 of software engineering course, so do today's topic is security engineering and we are going to cover this below topics. Security engineering and Security Management Security engineering concerned with applications; Security Management with infrastructure. Security risk assessment Designing a system based on the assessment of security risks designed for security How system architectures have to be designed for security. Okay."
+    },
+    {
+      "start": 49,
+      "end": 95,
+      "text": "Security engineering Tools, techniques and methods to support the development and maintenance of systems that can resist malicious attacks that are intended to damage a computer-based system or its data. So what is security engineering? It is a composition of tools techniques and methods to support development and maintenance of systems that can resist. This is the important part. Malicious attacks that are intended to damage a computer-based system or its data. So this is what is being as what about security engineering. a subfield of the broader field of computer security."
+    },
+    {
+      "start": 95,
+      "end": 140,
+      "text": "Assumes background knowledge of dependability and security Concepts (lecture 10) and security requirements specification (lecture 12) Application infrastructure security Application security is a software engineering problem where the system is designed to resist attacks. Infrastructure security as a systems management problem where the infrastructure is configured to resist attacks. The focus of this lecture is application security. So infrastructure security is another topic different than the application security."
+    },
+    {
+      "start": 140,
+      "end": 187,
+      "text": "System layers where security may be compromised. Okay, so there are multiple system layers where security may be comprised such as application layer, reusable components and libraries. Middleware, database management, generate shared applications such as browsers emails and such and operating system. system Security Management User and permission management Adding and removing users from the system and setting up appropriate permissions for users. Software deployment and maintenance Installing application software and middleware"
+    },
+    {
+      "start": 187,
+      "end": 234,
+      "text": "and configuring these systems so that vulnerabilities are avoided. Attack monitoring, detection and Recovery monitoring the system for unauthorized access, design strategies for resisting attacks and develop backup and Recovery strategies. So you see there are three main layers of system Security Management user and permission management software deployment and maintenance attack monitoring detection and Recovery. Okay security risk management. Risk management is concerned with assessing the possible losses that might ensue from attacks on the system and balancing these losses against the costs of security procedures that may reduce these losses. Risk management should be driven by an organizational security policy."
+    },
+    {
+      "start": 234,
+      "end": 286,
+      "text": "It's impossible to a hundred percent make the system secure. So you have to consider a balance between security and risk because having higher security means spending more on security. Therefore, You have to keep a balanced healthy balance between security and the cost of security Management. So the risk management involves preliminary at risk assessment, life cycle risk assessment and operational risk assessment. So the preliminary risk assessment is like below preliminary risk assessment. Asset Representation and organization and asset value assessment threat identification"
+    },
+    {
+      "start": 286,
+      "end": 333,
+      "text": "exposure assessment and threat identification is attack assessment and it takes taken into consideration technology choices. It is also being used in attack assessment then control identification available controls design and requirements changes. So you see This figure shows which are being used by which control and system. Misuse cases Miss use cases are instances of threats to a system. Interception threats, attacker gains access to an asset."
+    },
+    {
+      "start": 333,
+      "end": 379,
+      "text": "So when an interception attack happens or that happens, attacker gains access to an asset, it can be anything such as your network card your graphic card your operating system access Interruption threats, attacker makes part of a system unavailable. So if an interruption attack happens part of your system becomes unavailable such as the attack disables your mouse and you can't use it anymore or other things. modification threats, a system asset if tampered with. Okay, so if attacker modifies an asset of a system that is modification attack such as"
+    },
+    {
+      "start": 379,
+      "end": 428,
+      "text": "they modify your sound card software and it still works but they can then listen your sounds and such fabrication threats, false information is added to a system. This is this can be such as They are adding an illegal content on your device. And then they report you to alter it authorities and this publication threat. So asset analysis, there are assets column here and value of an asset and the exposure what happens so the asset the information system itself as an asset the value."
+    },
+    {
+      "start": 428,
+      "end": 478,
+      "text": "High required to support all clinical consultations potentially safety-critical. Okay. So this is asset an asset of Medical Health Care Mental Health Care system. Okay, so what happens but if the asset information system asset exposures get exposed High. Financial loss is clinics may have to be canceled costs of restoring system. Possible patient harm if treatment cannot be prescribed. Okay, so the patient database of the mental health care System value High. Required to support all clinical consultations potentially safety critical."
+    },
+    {
+      "start": 478,
+      "end": 524,
+      "text": "High. Financial loss is clinics may have to be cancelled. Costs of restoring system possible patient harm if treatment cannot be prescribed and an individual patients record, okay? Normally low although maybe high for specific high-profile patients. So if their profile let's say the president of a country and exposure of that patient record can cause a lot of damage and harm your reputation and such so it depends on the profile that is building exposed. Low direct losses, but possible loss of reputation"
+    },
+    {
+      "start": 524,
+      "end": 570,
+      "text": "threat and control analysis. So the threat number one threat Unauthorized user gains access as system manager and makes system unavailable. So probability is low control. Only allow system management from specific locations that are physically secure. So if Allow system management to be possible from on the specific locations, it is very low for threat actor to gain unauthorized access. So the feasibility of control. Low cost of implementation, but care must be taken with key distribution and to ensure the keys are available in the event of an emergency."
+    },
+    {
+      "start": 570,
+      "end": 617,
+      "text": "So it can be done. It is feasible. Unauthorized user gains access as system user and accesses confidential information. Okay. This is high why it is high because require all users to authenticate themselves using a biometric mechanism log all changes to patient information to track system usage. Because if users are logging in with their password and let's say there's national ID. And if they are using easy to guess passwords, the the hackers can gain access to their profile easily with guessing weak."
+    },
+    {
+      "start": 617,
+      "end": 667,
+      "text": "First, okay, and for the property the prevention of such incident is let's say forces users to login with biometric mechanism, which cannot be obtained without physical interaction. However, it is extremely hard to achieve that. Technically feasible but high cost solution possible user resistance simple and transparent to implement and also supports recovery. So requiring biometric mechanism is very hard to achieve it is technically feasible, but high-cost logging all changes to patient information to track system usage which it is very easy simple"
+    },
+    {
+      "start": 667,
+      "end": 717,
+      "text": "and transparent to implement so you such incident happens you can then roll back patient information modification and it is done. You have solved the problem. Security requirements Patient information must be downloaded at the start of a clinic session to a secure area on the system client that is used by clinical staff. Patient information must not be maintained on system clients after a clinic session has finished. Log on a separate computer from the database server must be maintained of all changes made to the system database. Okay. So these are the security requirements of such system and lifecycle risk assessment."
+    },
+    {
+      "start": 717,
+      "end": 764,
+      "text": "Life cycle risk assessment risk assessment while the system is being developed and after it has been deployed more information as available system platform middleware and the system architecture and data organization vulnerabilities that arise from design choices May therefore be identified. So what are the life cycle of the risks and how to assess them? So the risk assessment while the system is being developed and after it has been deployed more information is available after it is deployed system platform little bit of system architecture and data organization vulnerabilities that arise from design choices. Maybe therefore I therefore be identified after the system deployed, okay."
+    },
+    {
+      "start": 764,
+      "end": 813,
+      "text": "So let's see, The life cycle is other asset representation and organization asset value assessment threat identification exposure assessment design and requirements changes and after we done attack assessment and control identification technology choices and available controls. Okay, let's continue. One moment. Okay, let's continue. Design decisions from use of COTS. Okay, so what was the COTS?"
+    },
+    {
+      "start": 813,
+      "end": 859,
+      "text": "Okay, so commercial off-the-shelf. Yeah. It means that you are buying a system readily available system. System users authenticated using a name password combination. The system architecture is client server with clients accessing the system through a standard web browser. Information is presented as an editable web form. Vulnerabilities associated with technology choices so the technology choice login password authentication. We could also choose biometric authentication, but we have preferred it login password authentication and what vulnerabilities that are user set guessable password"
+    },
+    {
+      "start": 859,
+      "end": 908,
+      "text": "as I mentioned a little bit ago. authorized users reveal their passports to the unauthorized users to another key case and another technology which has client-server architecture using web browser. We could also choose a specially developed application. However, we choose the readily available one web browsers several subject to the denial of service attack because because everything is exposed to the public. Confidential information may be left in browser cache. It's another possibility. Especially if client is looking from a public Area Public computer public device. Browser security loopholes lead to unauthorized access if the browser is not secure enough if the clients"
+    },
+    {
+      "start": 908,
+      "end": 958,
+      "text": "browser it may be outdated. It's varying be another popular secure one. It is another vulnerability and use the editable web forms. We could have used another way to modify. The system find green logging of changes is impossible authorization can't be varied according to users role. Okay. Security requirements. Okay. These are the security requirements of commercial off-the-shelf systems. A password Checker shall be made available and shall be run daily weak passwords shall be reported to system administrators"
+    },
+    {
+      "start": 958,
+      "end": 1007,
+      "text": "access to the system shall only be allowed by approved client computers. All client computers shall have a single approved web browser installed by System administrators. By the way, the client here is being the employers using The mental health care management system not the patients themselves. operational risk assessment Continuation of life cycle risk assessment but with additional information about the environment where the system is used. Environment characteristics can lead to new system risks risk of interruption means that logged in computers are left unattended."
+    },
+    {
+      "start": 1007,
+      "end": 1053,
+      "text": "okay design work for security architectural design How do architectural design decisions affect the security of a system? So good practice. What is accepted good practice when designing secure systems? Designed for deployment. What support should be designed into a system to avoid the introduction of vulnerabilities when a system is deployed for use? So, let's see the architectural design. Two fundamental issues have to be considered when designing an architecture for security. First fundamental issue is protection hospital system be organized. So that critical assets"
+    },
+    {
+      "start": 1053,
+      "end": 1102,
+      "text": "can be protected against external attack? And the other issue is distribution of the system how to put system assets be distributed so that the affects of a successful attack art minimized these are potentially conflicting. Why? If assets are distributed, then they are more expensive to protect if assets are protected then usability and performance requirements may be compromised. Okay, so the protection platform level protection. Top level controls on the platform on which a system runs. And application Level protection. Specific protection mechanisms built into the application itself e.g additional"
+    },
+    {
+      "start": 1102,
+      "end": 1147,
+      "text": "password protection. Record-level protection. Protection that is invoked when access to specific information is requested. Okay, this is for example, when you try to change your password on a logged in system such as your Gmail, it asks you to enter rewrite your password. Okay, and all maybe your age other specific information that you have provided previously. This could prevent such cases that for example, you have logged in your Gmail account on a public computer and you forgot to sign out and another person comes in and"
+    },
+    {
+      "start": 1147,
+      "end": 1198,
+      "text": "try to change your password or another information of your account. Then the password or other information would appear asked. So this is record level protection. These lead to a layered protection architecture. Okay, A layered protection architecture platform level our protection system authentication system authorization file Integrity management application Level protection database login database authorization transaction management database recovery record level protection record access authorization record encryption record Integrity management and patient records. So the distribution"
+    },
+    {
+      "start": 1198,
+      "end": 1244,
+      "text": "Distributing assets means that attacks on one system do not necessarily lead to complete loss of system service. Each platform has separate protection features and maybe different from other platforms so that they do not share a common vulnerability. Distribution is particularly important if the risk of denial of service attacks is high. So distributed assets in an equity trading system. You see there is authentication and authorization New York trading system and London trading system US User accounts International user accounts u.s. Trading history us Equity Data International Equity prices US Funds data."
+    },
+    {
+      "start": 1244,
+      "end": 1290,
+      "text": "And another one UK user accounts international use records UK trading history UK Equity Data International Equity prices UK funds data. Then Frankfurt trading system European users accounts internet user accounts European trading history and such. You see the equity trading system is split in two main four main parts, and they are based on london trading system Hong Kong services in Frankfurt trading system New York trading system if London trading system get unavailable then they may use international user accounts of Hong Kong trading system and such or the other areas may still"
+    },
+    {
+      "start": 1290,
+      "end": 1340,
+      "text": "continue working. So the key points of the first chapter is like this. Let's read each of them. Security engineering is concerned with how to develop systems that can resist malicious attacks. Okay, even if you are not a security engineer, when you develop a system, you have to always consider there will be malicious attacks against your system. Okay, even if you are developing a system for a single user you have to consider that fact because it may happen and take necessary precautions. Security threats can be threats to confidentiality Integrity or availability of a system or its data."
+    },
+    {
+      "start": 1340,
+      "end": 1393,
+      "text": "So that can multiple different threats such as confidential theology Integrity or availability of a system or its data. You have to consider all of these possibilities. Security risk management is concerned with assessing possible losses from attacks and deriving security requirements to minimize losses. Okay. So there is another area which is security risk management and the management team is concerned with the assessing possible losses. So they evaluate that if we take this security measure, what can we protect and if we don't take it what can happen and what is the cost of that? So with balance and cost of risk with cost of risk and security protection."
+    },
+    {
+      "start": 1393,
+      "end": 1447,
+      "text": "They keep the balance. Okay, and finally Designed for security involves architectural design following good design practice and minimizing the introduction of system vulnerabilities. Okay. So now part I will take a pause. Okay, so the part in the part of the design guidelines for security guidelines that help you design a secure system design for deployment. Design so that deployment problems that may introduce vulnerabilities are many minimized. System survivablity System survivability allow the system to deliver essential Services when under attack, okay."
+    },
+    {
+      "start": 1447,
+      "end": 1495,
+      "text": "Design guidelines for security engineering Okay. Design guidelines encapsulate good practice in Secure systems design Design guidelines serve two purposes design guidelines encapsulate good practice in Secure systems design. It has a multiple times read it design guidelines serve two purposes. They raise awareness of security issues in a software engineering team security is considered when design decisions are made. They can be used as the basis of a review checklist that is applied during the system validation process."
+    },
+    {
+      "start": 1495,
+      "end": 1544,
+      "text": "Okay. So you see raising awareness is really important among developers because eventually the developer has to be careful when designing and developing a system and developer has to be aware could be used as a runner vulnerability of a system. Moreover They can be used as the basis of the review of checklist that is applied during the system validation. So having design guidelines are extremely useful Design guidelines here are applicable during software specification and design, okay. Design guidelines for secure systems engineering security guidelines, so let's read them."
+    },
+    {
+      "start": 1544,
+      "end": 1591,
+      "text": "Base security decisions on an explicit security policy, avoid a single point of failure, fail securely, balance security and usability, log user actions, use redundancy and diversity to reduce risk, validate all inputs, compartmentalize your assets, design for deployment, design for recoverability. Okay so if we order them with the importance from my perspective from my point of view, I would say number one is we validate all inputs. This is number one rule never trust any input validated sanitize it okay, and then fail securely this is another important one third one is log"
+    },
+    {
+      "start": 1591,
+      "end": 1640,
+      "text": "user actions fourth one is I would say balance security and usability and then use redundancy and diversity to reduce risk. and basically the decisions on an explicit security policy for the same and Designed for deployment design for recoverability and comparatmentalize door assets. Okay. So design guidelines 1 to 3 let's read the definition base decisions on an explicit security policy. Define a security policy for the organization that sets out the fundamental security requirements that should apply to all organizational systems. Avoid a single point of failure."
+    },
+    {
+      "start": 1640,
+      "end": 1688,
+      "text": "Ensure that a security failure can only result when there is more than one failure in security procedures for example have password and question-based Authentication. Fail securely When systems fail for whatever reason, ensure that sensitive information cannot be accessed by unauthorized users even although normal security procedures are unavailable. Balance security and usability Try to avoid security procedures that make the system difficult to use. Sometimes you have to accept weaker security to make the system more usable. Log user actions"
+    },
+    {
+      "start": 1688,
+      "end": 1733,
+      "text": "Maintain a log of user actions that can be analyzed to discover who did what. If users know about such a log they are less likely to behave in an irresponsible way. This is similar to have security cameras. Okay, when a person knows that there are security cameras. They are recording everything they tend to be obey and follow the rules much better and avoid illegal actions Use redundancy and diversity to reduce risk, keep multiple copies of data and use diverse infrastructure so that an infrastructure vulnerability cannot be the single point of"
+    },
+    {
+      "start": 1733,
+      "end": 1781,
+      "text": "failure. And the number one the most important one according to me. Validate all inputs. Check that all inputs are within range. So that unexpected inputs cannot cause problems. Compartmentalize your assets Organize the system. So that assets are in separate areas and users only have access to the information that they need rather than all system information. Designed for deployment design the system to avoid deployment problems designed for recoverability. Designed the system to simplify recoverability after a successful attack designed for deployment."
+    },
+    {
+      "start": 1781,
+      "end": 1828,
+      "text": "Deployment involves configuring software to operate in its working environment installing the system and configuring it for the operational platform. Vulnerabilities may be introduced at this stage as a result of configuration mistakes. Designing deployment support into the system can reduce the probability that vulnerabilities will be introduced. Okay, software deployment understand and Define the software is operating on operational environment configure software with the environment details install software on computers where it will operate configure software with computer details. So you design the deployments basically. Configuration vulnerability, it's the most important one never will their ability of"
+    },
+    {
+      "start": 1828,
+      "end": 1878,
+      "text": "configuration is vulnerable default settings. I think we have shown you an article on arstechnica, which was showing the MR scan on devices were using default password. Okay Radiology devices this you see how much they make the system vulnerable. If you use default password, then they can access all the devices that are connected to the internet. It applies to everything basically, For example, if your refrigerator is let's say intelligence has IT capability."
+    },
+    {
+      "start": 1878,
+      "end": 1923,
+      "text": "Internet then if you use the default password, it becomes a victim or security cameras or intelligent TVs, whatever whatever connected to internet if you are using default password and you are in danger, okay? Attackers can find out the default settings for software. If these are weak often to increase usability, then they can be exploited by users when attacking a system development rather than deployment. Some configuration settings in systems are designed to support development and debugging. if these are not turned off they can be a vulnerability that can be exploited by attackers."
+    },
+    {
+      "start": 1923,
+      "end": 1969,
+      "text": "This is also true for example of and developing a software. It displays all the errors in details. So if we deploy your system within that configuration the attackers may cause unhandled exceptions to see let say to see important data related to your system and this is a vulnerability so deployment support one. Includes support for viewing and analyzing configurations. Make sure that the system administrator responsible for deployment can easily view the entire configuration."
+    },
+    {
+      "start": 1969,
+      "end": 2019,
+      "text": "This makes it easier to spot omissions and errors that have been made. Minimize default Privileges and thus limit the damage that might be caused. Design the system so that the default privileges for an administrator are minimized. This means that if someone gains admin access they do not have immediate access to the features of the system deployment support 2. Localized configuration settings When setting up a system all information that is relevant to the same part or component of a system should be localized so that it is all set up at once. Otherwise, it is easy to forget to set up related security features provide easy ways to fix security vulnerabilities When problems are detected provide easy ways"
+    },
+    {
+      "start": 2019,
+      "end": 2064,
+      "text": "such as auto updating to repair security vulnerabilities in the deployed systems. system survivability Survivability as an emergent system property that reflects the system's ability to deliver essential Services whilst it is under attack or after part of the system has been damaged. Survivability analysis and design should be part of the security engineering Process. Importance of survivability Okay, our economic and social lives are dependent on computer systems"
+    },
+    {
+      "start": 2064,
+      "end": 2113,
+      "text": "critical infrastructure, electricity gas telecommunications transport. These are all depended on electronic systems Healthcare government loss of business systems for even a short time can have very severe economic effects such as airline reservation systems e-commerce Systems payment systems and then service availability. Which system services are the most critical for a business how might these Services be compromised? What is the minimal quality of service? That must be maintained. How can these Services be protected? If a service becomes unavailable how quickly can it be recovered? So these are the questions that needs to answered"
+    },
+    {
+      "start": 2113,
+      "end": 2160,
+      "text": "Survivability strategies. Resistance Avoiding Problems by building capabilities into the system to resist attacks. This is the number one rule that we want to achieve avoiding problems. Recognition. Detecting Problems by building capabilities into the system to detect attacks and failures and assess the resultant damage. And finally Recovery Tolerating Problems by building capabilities into the system to deliver Services whilst under attack. you see the stages in survival analysis. Then we have system requirement and architecture identify critical services and components identify attacks and compromisable components identify softspots."
+    },
+    {
+      "start": 2160,
+      "end": 2205,
+      "text": "And survival ability strategies done again review system requirements and architectures. So it is an iterative process and you analyze take action. They will again analyze take action review again and such. So the Key activities are System understanding review goals requirements and architecture critical service identification identify services that must be maintained. Attacks simulation device. Devise attacks scenarios and identify components affected and this is also kind of white hat hackers are trying to penetrate systems and find vulnerabilities such as hackathon."
+    },
+    {
+      "start": 2205,
+      "end": 2254,
+      "text": "You can also join hackathons. Okay, it is written like this and survivability analysis identifies. Our ability studies to strategies to be applied. Trading system survivability User accounts and Equity prices replicated across servers to some provision for survivability made. So if they are replicated in one system fails and other one can continue operating this was the case. This is usually a case in healthcare system such as in hospitals. They also keep redundant clone servers as the main server and therefore"
+    },
+    {
+      "start": 2254,
+      "end": 2299,
+      "text": "if the main server fails the Clone servers the gets in takes the control immediately. Therefore no process is interrupted. It is extremely important for hospitals to operate continuously and many other systems. So replicated servers are a great system survivability. Key capability to be maintained is the ability to place orders for stock Orders must be accurate and reflect the actual sales purchases made by a Trader. The critical service that must survive is the ability"
+    },
+    {
+      "start": 2299,
+      "end": 2348,
+      "text": "for authorized users to place orders for stock. This requires three components of the system to be available and operating reliability: User authentication allowing authorized users to log on to the system Price quotation allowing buying and selling prices to be quoted order placement allowing buy and sell orders to be made. so possible attacks. What are they? Malicious user masquerades as a legitimate user and places malicious orders for stock with the aim of causing problems for the legitimate user. An unauthorized user corrupts the database of transactions thus making reconciliation of sales and purchases impossible."
+    },
+    {
+      "start": 2348,
+      "end": 2398,
+      "text": "Survivability analysis in an equity trading system. Okay. So the attack Unauthorized user places is malicious orders. the resistance what could be the resistance against this attack require a dealing password that is different from login password to place orders. So this is two different protection two-stage protection recognition send a copy of orders by email to authorize that users with contact phone numbers so that they can detect malicious orders you see that when you log in your for example Gmail account or your Twitter account from a different IP or a different device. You get a notification from your others logged in IP devices or to your email that you have logged from this"
+    },
+    {
+      "start": 2398,
+      "end": 2447,
+      "text": "location. Do you know that login and such so this is recognition. Maintain users order history and check for unusual trading patterns. And what is the recovery? Provide mechanism to automatically undo trades and restore user accounts refund users for losses that are due to malicious trading ensure against consequential losses. Okay. So another attack type is corruption of transactions database. So the protection the resistance for this attack require privileged users to be authorized using a stronger authentication mechanism such as digital certificates. And recognition"
+    },
+    {
+      "start": 2447,
+      "end": 2492,
+      "text": "maintain read-only copies of transactions for an office on an international server periodically compare transactions to check for corruption maintain cryptographic checksum with all transaction records to detect corruption and Recovery recover database from backup copies provide a mechanism to replay trades from a specified time to recreate the transactions database. Okay, so the key points of the chapter 2 General Security guidelines sensitize designers to security issues and serve as review checklists Configuration visualization setting localization and minimization of"
+    },
+    {
+      "start": 2492,
+      "end": 2538,
+      "text": "default privileges help reduce deployment errors. System survivability reflects the ability of a system to deliver Services whilst under attack or after part of the system has been damaged. Okay. This is was the last lecture of our course and so let's recap or repeat our final project details. Okay, okay. a project details"
+    },
+    {
+      "start": 2538,
+      "end": 2586,
+      "text": "One first of all, you will determine a project to as soon as you determine your project. You can start working on it three the project can be a web application mobile application desktop application for the project has to be a project that would likely to be used on business Life 5 the project scale is totally up to you, but it has to be complex enough to apply software engineering logic six. You can do the project either soul. Or is it to developer team 7 if you decide to do the project with one of your friend as a to developers team both of you, please email me and let me know that you want to work together eight. The project has to be developed by using GitHub or bitbucket code Management Systems 9."
+    },
+    {
+      "start": 2586,
+      "end": 2635,
+      "text": "You have to properly commit push merge pull request and such 10 you can find necessary related information about code Management on the internet. So this is the sent by checking your commit push merge pull request history. I will be able to see which part of the project you have the development if you are working as a two developers team moreover having experience on how to use a code management system is extremely crucial because nowadays all every Decent company uses code management to develop software and"
+    },
+    {
+      "start": 2635,
+      "end": 2686,
+      "text": "share the software development workflow workload between multiple Developers. 11 you can use git bash or any program for code management 12. You have to develop software with versioning such as version 1.0 2.0 and the one point 0.1 and then one point 0.2 Etc. Okay. 13 you have to make a layout and summary of your project and asked me before starting it. So I will approve your project 14 send me your project layout and details by email for con dot goes acara at Toros dot edu dot t-- AR-15 you can do the project in any programming language"
+    },
+    {
+      "start": 2686,
+      "end": 2731,
+      "text": "with using any database management system such as using C sharp PHP ASP net python mssql MySQL Sqlite Etc 16 rather than the project itself how well you apply software engineering approaches and methodologies on your project matter more 17, you will prepare a detailed report about your project which will include below software engineering diagrams tables descriptions Etc 18, in addition to the project you will record a video which will be explained at the end of this document. B which diagrams tables descriptions will be prepared for the project."
+    },
+    {
+      "start": 2731,
+      "end": 2781,
+      "text": "Okay, you're supposed to do as many as of them in your project and according to your efforts and what you have achieved. I will grade your score. Okay? A professional drawing software is a must like a Microsoft Visio or Microsoft Office. I don't want you want you to use paint. One which one will be your project model waterfall incremental or reuse oriented development lecture to explain in details and why to write full story of your project features for each feature example case at prescribing medication story in lecture 3 page 21 3 right detailed test case of your project"
+    },
+    {
+      "start": 2781,
+      "end": 2829,
+      "text": "features for each feature example case test case description for dos checking in lecture 3 page. One, okay. It's continued you can read them. So. See General things that needs to be considered. Every project will be controlled one by one. So if you cheat or bring a ready code project, you will get f f there will not a final exam your grade will be based on this project thus take this project very seriously and start working on it immediately. Look the internet for the parts that you do not know write your code with as many as possible explanations. What does do that code block? Of course put those explanations into your code with comment block."
+    },
+    {
+      "start": 2829,
+      "end": 2877,
+      "text": "Such as or asterisk asterisk create an account on HTTP colon slash slash stackoverflow.com and ask there or look for answers there. Okay, you can also contact me by discord Channel latest project delivery date is end of finals, but you can use you can also tell every at the makeup exams. You know them. Okay, let's see this part as well. One lastly everyone will record a very detailed video to explain the project to video will be recorded with OBS studio in 1080P high quality so that I can read explained code easily resolution 3. It is mandatory to"
+    },
+    {
+      "start": 2877,
+      "end": 2924,
+      "text": "use microphone when recording and explaining the project verbally by speaking for Turkish students can record the video in Turkish five. The project has to be made in English six. Non Turkish students can also record their video in Turkish if they're Turkish is better than their English. However, they should use English if their English is better than their Turkish seven when explaining your project you need to explain every piece of your written code. Eight, what does that particular code piece or that particular class or that particular method Etc. And how did you write it nine moreover, you have to explain and show every feature of"
+    },
+    {
+      "start": 2924,
+      "end": 2990,
+      "text": "your application. So run your application and do example of every feature that your application have. Let's say you have made an e-commerce website application then show how to search ad to chart make purchase. This can be demo list categories Etc. 10 then after you have to upload your video to the YouTube and set visibility as public or unlisted. Okay. So about YouTube you can also upload to Google Drive. Actually Google Drive is even better because YouTube radius is quality, even if it is not much there for you can upload to Youtube or Google Drive."
+    },
+    {
+      "start": 2990,
+      "end": 3038,
+      "text": "Okay. Let's continue. Eleven because it has to be accessible 12 furthermore. Add your YouTube video link to the project folder as text 13 finally zip or are your entire project and upload to your Google drive after you get your Google Drive upload link send me that link as email for con dot goes a car at Toros dot edu dot t-- are 14 when sharing your Google Drive upload link as email. Make sure that your uploads visibility is That correctly set it as who has link can view or download so that I can download it."
+    },
+    {
+      "start": 3038,
+      "end": 3083,
+      "text": "15 everyone will be sending a word or PDF document along with their final project files. This document will contain screenshots of your all comments to the lecture videos. All of the 14 lecture videos take screenshots with high-resolution. Your comment has to be clearly readable those who fails to send this document will be counted as not attended to the lectures. Therefore they will get FF also if you can't see your comment sort comment newest date and check them from private window. If you still can't see them. You can repost your comments. Okay. This is the project details. So I think this is"
+    },
+    {
+      "start": 3083,
+      "end": 3094,
+      "text": "sufficient for this lecture. Hopefully see you at next semester or next year take care and of lectures and end of the course software engineering."
+    }
+  ],
+  "segments": [
+    {
+      "start": 1,
+      "end": 6,
+      "text": "Hello dear students. Welcome to the lecture 14 of software engineering course,"
+    },
+    {
+      "start": 6,
+      "end": 14,
+      "text": "so do today's topic is security engineering and we are going to cover this below topics."
+    },
+    {
+      "start": 14,
+      "end": 21,
+      "text": "Security engineering and Security Management"
+    },
+    {
+      "start": 21,
+      "end": 31,
+      "text": "Security engineering concerned with applications; Security Management with infrastructure."
+    },
+    {
+      "start": 31,
+      "end": 34,
+      "text": "Security risk assessment"
+    },
+    {
+      "start": 34,
+      "end": 40,
+      "text": "Designing a system based on the assessment of security risks"
+    },
+    {
+      "start": 40,
+      "end": 42,
+      "text": "designed for security"
+    },
+    {
+      "start": 42,
+      "end": 49,
+      "text": "How system architectures have to be designed for security. Okay."
+    },
+    {
+      "start": 49,
+      "end": 53,
+      "text": "Security engineering"
+    },
+    {
+      "start": 53,
+      "end": 58,
+      "text": "Tools, techniques and methods to support the development and maintenance of systems that"
+    },
+    {
+      "start": 58,
+      "end": 67,
+      "text": "can resist malicious attacks that are intended to damage a computer-based system or its data."
+    },
+    {
+      "start": 67,
+      "end": 71,
+      "text": "So what is security engineering? It is a composition of tools techniques"
+    },
+    {
+      "start": 71,
+      "end": 75,
+      "text": "and methods to support development and maintenance of systems that can resist."
+    },
+    {
+      "start": 75,
+      "end": 81,
+      "text": "This is the important part. Malicious attacks that are intended to damage a computer-based system or"
+    },
+    {
+      "start": 81,
+      "end": 90,
+      "text": "its data. So this is what is being as what about security engineering."
+    },
+    {
+      "start": 90,
+      "end": 95,
+      "text": "a subfield of the broader field of computer security."
+    },
+    {
+      "start": 95,
+      "end": 98,
+      "text": "Assumes background knowledge of dependability and"
+    },
+    {
+      "start": 98,
+      "end": 109,
+      "text": "security Concepts (lecture 10) and security requirements specification (lecture 12)"
+    },
+    {
+      "start": 109,
+      "end": 112,
+      "text": "Application infrastructure security"
+    },
+    {
+      "start": 112,
+      "end": 115,
+      "text": "Application security is a software engineering"
+    },
+    {
+      "start": 115,
+      "end": 120,
+      "text": "problem where the system is designed to resist attacks."
+    },
+    {
+      "start": 120,
+      "end": 123,
+      "text": "Infrastructure security as a systems management"
+    },
+    {
+      "start": 123,
+      "end": 128,
+      "text": "problem where the infrastructure is configured to resist attacks."
+    },
+    {
+      "start": 128,
+      "end": 132,
+      "text": "The focus of this lecture is application security."
+    },
+    {
+      "start": 132,
+      "end": 140,
+      "text": "So infrastructure security is another topic different than the application security."
+    },
+    {
+      "start": 140,
+      "end": 147,
+      "text": "System layers where security may be compromised. Okay, so there are multiple system layers where"
+    },
+    {
+      "start": 147,
+      "end": 154,
+      "text": "security may be comprised such as application layer, reusable components and libraries."
+    },
+    {
+      "start": 154,
+      "end": 156,
+      "text": "Middleware, database management, generate"
+    },
+    {
+      "start": 156,
+      "end": 166,
+      "text": "shared applications such as browsers emails and such and operating system."
+    },
+    {
+      "start": 166,
+      "end": 169,
+      "text": "system Security Management"
+    },
+    {
+      "start": 169,
+      "end": 173,
+      "text": "User and permission management"
+    },
+    {
+      "start": 173,
+      "end": 180,
+      "text": "Adding and removing users from the system and setting up appropriate permissions for users."
+    },
+    {
+      "start": 180,
+      "end": 184,
+      "text": "Software deployment and maintenance"
+    },
+    {
+      "start": 184,
+      "end": 187,
+      "text": "Installing application software and middleware"
+    },
+    {
+      "start": 187,
+      "end": 192,
+      "text": "and configuring these systems so that vulnerabilities are avoided."
+    },
+    {
+      "start": 192,
+      "end": 197,
+      "text": "Attack monitoring, detection and Recovery monitoring the system for unauthorized access,"
+    },
+    {
+      "start": 197,
+      "end": 202,
+      "text": "design strategies for resisting attacks and develop backup and Recovery strategies."
+    },
+    {
+      "start": 202,
+      "end": 208,
+      "text": "So you see there are three main layers of system Security Management user and permission"
+    },
+    {
+      "start": 208,
+      "end": 214,
+      "text": "management software deployment and maintenance attack monitoring detection and Recovery."
+    },
+    {
+      "start": 214,
+      "end": 218,
+      "text": "Okay security risk management."
+    },
+    {
+      "start": 218,
+      "end": 222,
+      "text": "Risk management is concerned with assessing the possible losses that might ensue from"
+    },
+    {
+      "start": 222,
+      "end": 228,
+      "text": "attacks on the system and balancing these losses against the costs of security procedures that may"
+    },
+    {
+      "start": 228,
+      "end": 234,
+      "text": "reduce these losses. Risk management should be driven by an organizational security policy."
+    },
+    {
+      "start": 234,
+      "end": 241,
+      "text": "It's impossible to a hundred percent make the system secure. So you have to consider"
+    },
+    {
+      "start": 241,
+      "end": 248,
+      "text": "a balance between security and risk because having higher security means"
+    },
+    {
+      "start": 248,
+      "end": 256,
+      "text": "spending more on security. Therefore, You have to keep a balanced healthy balance"
+    },
+    {
+      "start": 256,
+      "end": 264,
+      "text": "between security and the cost of security Management. So the risk management involves"
+    },
+    {
+      "start": 264,
+      "end": 270,
+      "text": "preliminary at risk assessment, life cycle risk assessment and operational risk assessment."
+    },
+    {
+      "start": 270,
+      "end": 278,
+      "text": "So the preliminary risk assessment is like below preliminary risk assessment. Asset"
+    },
+    {
+      "start": 278,
+      "end": 286,
+      "text": "Representation and organization and asset value assessment threat identification"
+    },
+    {
+      "start": 286,
+      "end": 293,
+      "text": "exposure assessment and threat identification is attack assessment and it takes"
+    },
+    {
+      "start": 293,
+      "end": 300,
+      "text": "taken into consideration technology choices. It is also being used in attack assessment"
+    },
+    {
+      "start": 300,
+      "end": 307,
+      "text": "then control identification available controls design and requirements changes. So you see"
+    },
+    {
+      "start": 307,
+      "end": 319,
+      "text": "This figure shows which are being used by which control and system."
+    },
+    {
+      "start": 319,
+      "end": 323,
+      "text": "Misuse cases"
+    },
+    {
+      "start": 323,
+      "end": 329,
+      "text": "Miss use cases are instances of threats to a system."
+    },
+    {
+      "start": 329,
+      "end": 333,
+      "text": "Interception threats, attacker gains access to an asset."
+    },
+    {
+      "start": 333,
+      "end": 341,
+      "text": "So when an interception attack happens or that happens, attacker gains access to an asset, it can"
+    },
+    {
+      "start": 341,
+      "end": 348,
+      "text": "be anything such as your network card your graphic card your operating system access Interruption"
+    },
+    {
+      "start": 348,
+      "end": 352,
+      "text": "threats, attacker makes part of a system unavailable. So if an interruption"
+    },
+    {
+      "start": 352,
+      "end": 359,
+      "text": "attack happens part of your system becomes unavailable such as the attack disables your"
+    },
+    {
+      "start": 359,
+      "end": 365,
+      "text": "mouse and you can't use it anymore or other things."
+    },
+    {
+      "start": 365,
+      "end": 370,
+      "text": "modification threats, a system asset if tampered with."
+    },
+    {
+      "start": 370,
+      "end": 379,
+      "text": "Okay, so if attacker modifies an asset of a system that is modification attack such as"
+    },
+    {
+      "start": 379,
+      "end": 390,
+      "text": "they modify your sound card software and it still works but they can then listen your sounds and"
+    },
+    {
+      "start": 390,
+      "end": 402,
+      "text": "such fabrication threats, false information is added to a system. This is this can be such as"
+    },
+    {
+      "start": 402,
+      "end": 411,
+      "text": "They are adding an illegal content on your device. And then they report you to alter it authorities"
+    },
+    {
+      "start": 411,
+      "end": 419,
+      "text": "and this publication threat. So asset analysis, there are assets column here and value of an asset"
+    },
+    {
+      "start": 419,
+      "end": 428,
+      "text": "and the exposure what happens so the asset the information system itself as an asset the value."
+    },
+    {
+      "start": 428,
+      "end": 435,
+      "text": "High required to support all clinical consultations potentially safety-critical. Okay. So this is"
+    },
+    {
+      "start": 435,
+      "end": 443,
+      "text": "asset an asset of Medical Health Care Mental Health Care system. Okay,"
+    },
+    {
+      "start": 443,
+      "end": 451,
+      "text": "so what happens but if the asset information system asset exposures get exposed"
+    },
+    {
+      "start": 451,
+      "end": 457,
+      "text": "High. Financial loss is clinics may have to be canceled costs of restoring system."
+    },
+    {
+      "start": 457,
+      "end": 465,
+      "text": "Possible patient harm if treatment cannot be prescribed. Okay, so the patient database of the"
+    },
+    {
+      "start": 465,
+      "end": 468,
+      "text": "mental health care System"
+    },
+    {
+      "start": 468,
+      "end": 470,
+      "text": "value"
+    },
+    {
+      "start": 470,
+      "end": 478,
+      "text": "High. Required to support all clinical consultations potentially safety critical."
+    },
+    {
+      "start": 478,
+      "end": 484,
+      "text": "High. Financial loss is clinics may have to be cancelled. Costs of restoring system possible"
+    },
+    {
+      "start": 484,
+      "end": 493,
+      "text": "patient harm if treatment cannot be prescribed and an individual patients record, okay?"
+    },
+    {
+      "start": 493,
+      "end": 499,
+      "text": "Normally low although maybe high for specific high-profile patients. So if their profile let's"
+    },
+    {
+      "start": 499,
+      "end": 509,
+      "text": "say the president of a country and exposure of that patient record can cause a lot of damage"
+    },
+    {
+      "start": 509,
+      "end": 519,
+      "text": "and harm your reputation and such so it depends on the profile that is building exposed."
+    },
+    {
+      "start": 519,
+      "end": 524,
+      "text": "Low direct losses, but possible loss of reputation"
+    },
+    {
+      "start": 524,
+      "end": 529,
+      "text": "threat and control analysis. So the threat number one threat"
+    },
+    {
+      "start": 529,
+      "end": 535,
+      "text": "Unauthorized user gains access as system manager and makes system unavailable."
+    },
+    {
+      "start": 535,
+      "end": 540,
+      "text": "So probability is low control."
+    },
+    {
+      "start": 540,
+      "end": 545,
+      "text": "Only allow system management from specific locations that are physically secure."
+    },
+    {
+      "start": 545,
+      "end": 552,
+      "text": "So if Allow system management to be possible from on the specific locations, it is"
+    },
+    {
+      "start": 552,
+      "end": 560,
+      "text": "very low for threat actor to gain unauthorized access. So the feasibility"
+    },
+    {
+      "start": 560,
+      "end": 566,
+      "text": "of control. Low cost of implementation, but care must be taken with key"
+    },
+    {
+      "start": 566,
+      "end": 570,
+      "text": "distribution and to ensure the keys are available in the event of an emergency."
+    },
+    {
+      "start": 570,
+      "end": 576,
+      "text": "So it can be done. It is feasible."
+    },
+    {
+      "start": 576,
+      "end": 582,
+      "text": "Unauthorized user gains access as system user and accesses confidential information."
+    },
+    {
+      "start": 582,
+      "end": 588,
+      "text": "Okay. This is high why it is high because"
+    },
+    {
+      "start": 588,
+      "end": 594,
+      "text": "require all users to authenticate themselves using a biometric mechanism log all changes to"
+    },
+    {
+      "start": 594,
+      "end": 601,
+      "text": "patient information to track system usage. Because if users are logging in with their password and"
+    },
+    {
+      "start": 601,
+      "end": 614,
+      "text": "let's say there's national ID. And if they are using easy to guess passwords, the the hackers can"
+    },
+    {
+      "start": 614,
+      "end": 617,
+      "text": "gain access to their profile easily with guessing weak."
+    },
+    {
+      "start": 617,
+      "end": 626,
+      "text": "First, okay, and for the property the prevention of such incident is let's say"
+    },
+    {
+      "start": 626,
+      "end": 635,
+      "text": "forces users to login with biometric mechanism, which cannot be obtained without physical"
+    },
+    {
+      "start": 635,
+      "end": 643,
+      "text": "interaction. However, it is extremely hard to achieve that."
+    },
+    {
+      "start": 643,
+      "end": 647,
+      "text": "Technically feasible but high cost solution"
+    },
+    {
+      "start": 647,
+      "end": 653,
+      "text": "possible user resistance simple and transparent to implement and also supports recovery."
+    },
+    {
+      "start": 653,
+      "end": 661,
+      "text": "So requiring biometric mechanism is very hard to achieve it is technically feasible, but high-cost"
+    },
+    {
+      "start": 661,
+      "end": 667,
+      "text": "logging all changes to patient information to track system usage which it is very easy simple"
+    },
+    {
+      "start": 667,
+      "end": 673,
+      "text": "and transparent to implement so you such incident happens you can then roll back"
+    },
+    {
+      "start": 673,
+      "end": 681,
+      "text": "patient information modification and it is done. You have solved the problem."
+    },
+    {
+      "start": 681,
+      "end": 687,
+      "text": "Security requirements"
+    },
+    {
+      "start": 687,
+      "end": 692,
+      "text": "Patient information must be downloaded at the start of a clinic session to a secure"
+    },
+    {
+      "start": 692,
+      "end": 698,
+      "text": "area on the system client that is used by clinical staff. Patient information must not"
+    },
+    {
+      "start": 698,
+      "end": 704,
+      "text": "be maintained on system clients after a clinic session has finished. Log on a separate computer"
+    },
+    {
+      "start": 704,
+      "end": 710,
+      "text": "from the database server must be maintained of all changes made to the system database."
+    },
+    {
+      "start": 710,
+      "end": 717,
+      "text": "Okay. So these are the security requirements of such system and lifecycle risk assessment."
+    },
+    {
+      "start": 717,
+      "end": 721,
+      "text": "Life cycle risk assessment"
+    },
+    {
+      "start": 721,
+      "end": 726,
+      "text": "risk assessment while the system is being developed and after it has been deployed"
+    },
+    {
+      "start": 726,
+      "end": 731,
+      "text": "more information as available system platform middleware and the system architecture and data"
+    },
+    {
+      "start": 731,
+      "end": 741,
+      "text": "organization vulnerabilities that arise from design choices May therefore be identified."
+    },
+    {
+      "start": 741,
+      "end": 745,
+      "text": "So what are the life cycle of the risks and how to assess them?"
+    },
+    {
+      "start": 745,
+      "end": 749,
+      "text": "So the risk assessment while the system is being developed and after it has been deployed"
+    },
+    {
+      "start": 749,
+      "end": 755,
+      "text": "more information is available after it is deployed system platform little bit of system"
+    },
+    {
+      "start": 755,
+      "end": 759,
+      "text": "architecture and data organization vulnerabilities that arise from design"
+    },
+    {
+      "start": 759,
+      "end": 764,
+      "text": "choices. Maybe therefore I therefore be identified after the system deployed, okay."
+    },
+    {
+      "start": 764,
+      "end": 769,
+      "text": "So let's see, The life cycle is other asset representation and organization"
+    },
+    {
+      "start": 769,
+      "end": 773,
+      "text": "asset value assessment threat identification exposure assessment"
+    },
+    {
+      "start": 773,
+      "end": 780,
+      "text": "design and requirements changes and after we done attack assessment and control identification"
+    },
+    {
+      "start": 780,
+      "end": 786,
+      "text": "technology choices and available controls. Okay, let's continue."
+    },
+    {
+      "start": 786,
+      "end": 795,
+      "text": "One moment. Okay, let's continue."
+    },
+    {
+      "start": 795,
+      "end": 813,
+      "text": "Design decisions from use of COTS. Okay, so what was the COTS?"
+    },
+    {
+      "start": 813,
+      "end": 816,
+      "text": "Okay, so commercial off-the-shelf."
+    },
+    {
+      "start": 816,
+      "end": 824,
+      "text": "Yeah. It means that you are buying a system readily available system."
+    },
+    {
+      "start": 824,
+      "end": 830,
+      "text": "System users authenticated using a name password combination. The system architecture"
+    },
+    {
+      "start": 830,
+      "end": 835,
+      "text": "is client server with clients accessing the system through a standard web browser."
+    },
+    {
+      "start": 835,
+      "end": 842,
+      "text": "Information is presented as an editable web form."
+    },
+    {
+      "start": 842,
+      "end": 848,
+      "text": "Vulnerabilities associated with technology choices so the technology choice login password"
+    },
+    {
+      "start": 848,
+      "end": 853,
+      "text": "authentication. We could also choose biometric authentication, but we have preferred it login"
+    },
+    {
+      "start": 853,
+      "end": 859,
+      "text": "password authentication and what vulnerabilities that are user set guessable password"
+    },
+    {
+      "start": 859,
+      "end": 865,
+      "text": "as I mentioned a little bit ago. authorized users reveal their passports to the unauthorized"
+    },
+    {
+      "start": 865,
+      "end": 871,
+      "text": "users to another key case and another technology which has client-server architecture using web"
+    },
+    {
+      "start": 871,
+      "end": 878,
+      "text": "browser. We could also choose a specially developed application. However, we choose"
+    },
+    {
+      "start": 878,
+      "end": 885,
+      "text": "the readily available one web browsers several subject to the denial of service attack because"
+    },
+    {
+      "start": 885,
+      "end": 890,
+      "text": "because everything is exposed to the public. Confidential information may be left in"
+    },
+    {
+      "start": 890,
+      "end": 897,
+      "text": "browser cache. It's another possibility. Especially if client is looking from"
+    },
+    {
+      "start": 897,
+      "end": 902,
+      "text": "a public Area Public computer public device. Browser"
+    },
+    {
+      "start": 902,
+      "end": 908,
+      "text": "security loopholes lead to unauthorized access if the browser is not secure enough if the clients"
+    },
+    {
+      "start": 908,
+      "end": 917,
+      "text": "browser it may be outdated. It's varying be another popular secure one. It is another"
+    },
+    {
+      "start": 917,
+      "end": 925,
+      "text": "vulnerability and use the editable web forms. We could have used another way to"
+    },
+    {
+      "start": 925,
+      "end": 931,
+      "text": "modify. The system find green logging of changes is impossible authorization"
+    },
+    {
+      "start": 931,
+      "end": 940,
+      "text": "can't be varied according to users role. Okay."
+    },
+    {
+      "start": 940,
+      "end": 946,
+      "text": "Security requirements. Okay. These are the security requirements of"
+    },
+    {
+      "start": 946,
+      "end": 952,
+      "text": "commercial off-the-shelf systems. A password Checker shall be made available and shall be"
+    },
+    {
+      "start": 952,
+      "end": 958,
+      "text": "run daily weak passwords shall be reported to system administrators"
+    },
+    {
+      "start": 958,
+      "end": 963,
+      "text": "access to the system shall only be allowed by approved client computers."
+    },
+    {
+      "start": 963,
+      "end": 971,
+      "text": "All client computers shall have a single approved web browser installed by System administrators."
+    },
+    {
+      "start": 971,
+      "end": 977,
+      "text": "By the way, the client here is being the employers using"
+    },
+    {
+      "start": 977,
+      "end": 986,
+      "text": "The mental health care management system not the patients themselves."
+    },
+    {
+      "start": 986,
+      "end": 990,
+      "text": "operational risk assessment"
+    },
+    {
+      "start": 990,
+      "end": 995,
+      "text": "Continuation of life cycle risk assessment but with additional information about the"
+    },
+    {
+      "start": 995,
+      "end": 1000,
+      "text": "environment where the system is used. Environment characteristics can lead"
+    },
+    {
+      "start": 1000,
+      "end": 1007,
+      "text": "to new system risks risk of interruption means that logged in computers are left unattended."
+    },
+    {
+      "start": 1007,
+      "end": 1013,
+      "text": "okay design work for security architectural design"
+    },
+    {
+      "start": 1013,
+      "end": 1021,
+      "text": "How do architectural design decisions affect the security of a system? So good practice."
+    },
+    {
+      "start": 1021,
+      "end": 1025,
+      "text": "What is accepted good practice when designing secure systems?"
+    },
+    {
+      "start": 1025,
+      "end": 1032,
+      "text": "Designed for deployment. What support should be designed into a system to avoid the introduction"
+    },
+    {
+      "start": 1032,
+      "end": 1040,
+      "text": "of vulnerabilities when a system is deployed for use? So, let's see the architectural design."
+    },
+    {
+      "start": 1040,
+      "end": 1046,
+      "text": "Two fundamental issues have to be considered when designing an architecture for security."
+    },
+    {
+      "start": 1046,
+      "end": 1053,
+      "text": "First fundamental issue is protection hospital system be organized. So that critical assets"
+    },
+    {
+      "start": 1053,
+      "end": 1059,
+      "text": "can be protected against external attack? And the other issue is distribution of the system"
+    },
+    {
+      "start": 1059,
+      "end": 1066,
+      "text": "how to put system assets be distributed so that the affects of a successful attack art"
+    },
+    {
+      "start": 1066,
+      "end": 1070,
+      "text": "minimized these are potentially conflicting."
+    },
+    {
+      "start": 1070,
+      "end": 1072,
+      "text": "Why?"
+    },
+    {
+      "start": 1072,
+      "end": 1076,
+      "text": "If assets are distributed, then they are more expensive to protect"
+    },
+    {
+      "start": 1076,
+      "end": 1082,
+      "text": "if assets are protected then usability and performance requirements may be compromised."
+    },
+    {
+      "start": 1082,
+      "end": 1088,
+      "text": "Okay, so the protection platform level protection."
+    },
+    {
+      "start": 1088,
+      "end": 1097,
+      "text": "Top level controls on the platform on which a system runs. And application Level protection."
+    },
+    {
+      "start": 1097,
+      "end": 1102,
+      "text": "Specific protection mechanisms built into the application itself e.g additional"
+    },
+    {
+      "start": 1102,
+      "end": 1107,
+      "text": "password protection. Record-level protection."
+    },
+    {
+      "start": 1107,
+      "end": 1113,
+      "text": "Protection that is invoked when access to specific information is requested."
+    },
+    {
+      "start": 1113,
+      "end": 1119,
+      "text": "Okay, this is for example, when you try to change your password on a logged in"
+    },
+    {
+      "start": 1119,
+      "end": 1127,
+      "text": "system such as your Gmail, it asks you to enter rewrite your password. Okay,"
+    },
+    {
+      "start": 1127,
+      "end": 1135,
+      "text": "and all maybe your age other specific information that you have provided previously."
+    },
+    {
+      "start": 1135,
+      "end": 1141,
+      "text": "This could prevent such cases that for example, you have logged in your Gmail"
+    },
+    {
+      "start": 1141,
+      "end": 1147,
+      "text": "account on a public computer and you forgot to sign out and another person comes in and"
+    },
+    {
+      "start": 1147,
+      "end": 1153,
+      "text": "try to change your password or another information of your account. Then the"
+    },
+    {
+      "start": 1153,
+      "end": 1163,
+      "text": "password or other information would appear asked. So this is record level protection."
+    },
+    {
+      "start": 1163,
+      "end": 1167,
+      "text": "These lead to a layered protection architecture."
+    },
+    {
+      "start": 1167,
+      "end": 1171,
+      "text": "Okay, A layered protection architecture platform level our protection system"
+    },
+    {
+      "start": 1171,
+      "end": 1176,
+      "text": "authentication system authorization file Integrity management application Level"
+    },
+    {
+      "start": 1176,
+      "end": 1182,
+      "text": "protection database login database authorization transaction management database recovery"
+    },
+    {
+      "start": 1182,
+      "end": 1185,
+      "text": "record level protection record access authorization record encryption record"
+    },
+    {
+      "start": 1185,
+      "end": 1198,
+      "text": "Integrity management and patient records. So the distribution"
+    },
+    {
+      "start": 1198,
+      "end": 1201,
+      "text": "Distributing assets means that attacks on one"
+    },
+    {
+      "start": 1201,
+      "end": 1207,
+      "text": "system do not necessarily lead to complete loss of system service."
+    },
+    {
+      "start": 1207,
+      "end": 1211,
+      "text": "Each platform has separate protection features and maybe different from other"
+    },
+    {
+      "start": 1211,
+      "end": 1218,
+      "text": "platforms so that they do not share a common vulnerability."
+    },
+    {
+      "start": 1218,
+      "end": 1224,
+      "text": "Distribution is particularly important if the risk of denial of service attacks is high."
+    },
+    {
+      "start": 1224,
+      "end": 1230,
+      "text": "So distributed assets in an equity trading system. You see there is authentication and"
+    },
+    {
+      "start": 1230,
+      "end": 1236,
+      "text": "authorization New York trading system and London trading system US User accounts International"
+    },
+    {
+      "start": 1236,
+      "end": 1244,
+      "text": "user accounts u.s. Trading history us Equity Data International Equity prices US Funds data."
+    },
+    {
+      "start": 1244,
+      "end": 1251,
+      "text": "And another one UK user accounts international use records UK trading history UK Equity"
+    },
+    {
+      "start": 1251,
+      "end": 1258,
+      "text": "Data International Equity prices UK funds data. Then Frankfurt trading system"
+    },
+    {
+      "start": 1258,
+      "end": 1266,
+      "text": "European users accounts internet user accounts European trading history and such. You see"
+    },
+    {
+      "start": 1266,
+      "end": 1274,
+      "text": "the equity trading system is split in two main four main parts, and they are based"
+    },
+    {
+      "start": 1274,
+      "end": 1279,
+      "text": "on london trading system Hong Kong services in Frankfurt trading system New York trading system"
+    },
+    {
+      "start": 1279,
+      "end": 1284,
+      "text": "if London trading system get unavailable then they may use international"
+    },
+    {
+      "start": 1284,
+      "end": 1290,
+      "text": "user accounts of Hong Kong trading system and such or the other areas may still"
+    },
+    {
+      "start": 1290,
+      "end": 1301,
+      "text": "continue working. So the key points of the first chapter is like this. Let's read each of them."
+    },
+    {
+      "start": 1301,
+      "end": 1305,
+      "text": "Security engineering is concerned with how to develop systems that can resist"
+    },
+    {
+      "start": 1305,
+      "end": 1311,
+      "text": "malicious attacks. Okay, even if you are not a security engineer, when you develop a system,"
+    },
+    {
+      "start": 1311,
+      "end": 1318,
+      "text": "you have to always consider there will be malicious attacks against your system."
+    },
+    {
+      "start": 1318,
+      "end": 1324,
+      "text": "Okay, even if you are developing a system for a single user you have to consider that"
+    },
+    {
+      "start": 1324,
+      "end": 1333,
+      "text": "fact because it may happen and take necessary precautions."
+    },
+    {
+      "start": 1333,
+      "end": 1340,
+      "text": "Security threats can be threats to confidentiality Integrity or availability of a system or its data."
+    },
+    {
+      "start": 1340,
+      "end": 1346,
+      "text": "So that can multiple different threats such as confidential theology Integrity or"
+    },
+    {
+      "start": 1346,
+      "end": 1354,
+      "text": "availability of a system or its data. You have to consider all of these possibilities."
+    },
+    {
+      "start": 1354,
+      "end": 1359,
+      "text": "Security risk management is concerned with assessing possible losses from attacks and"
+    },
+    {
+      "start": 1359,
+      "end": 1364,
+      "text": "deriving security requirements to minimize losses. Okay. So there is another area which"
+    },
+    {
+      "start": 1364,
+      "end": 1370,
+      "text": "is security risk management and the management team is concerned with the assessing"
+    },
+    {
+      "start": 1370,
+      "end": 1376,
+      "text": "possible losses. So they evaluate that if we take this security measure, what can we"
+    },
+    {
+      "start": 1376,
+      "end": 1384,
+      "text": "protect and if we don't take it what can happen and what is the cost of that? So with balance"
+    },
+    {
+      "start": 1384,
+      "end": 1393,
+      "text": "and cost of risk with cost of risk and security protection."
+    },
+    {
+      "start": 1393,
+      "end": 1400,
+      "text": "They keep the balance. Okay, and finally"
+    },
+    {
+      "start": 1400,
+      "end": 1403,
+      "text": "Designed for security involves architectural design following"
+    },
+    {
+      "start": 1403,
+      "end": 1409,
+      "text": "good design practice and minimizing the introduction of system vulnerabilities."
+    },
+    {
+      "start": 1409,
+      "end": 1414,
+      "text": "Okay. So now part I will take a pause."
+    },
+    {
+      "start": 1414,
+      "end": 1419,
+      "text": "Okay, so the part in the part of the design guidelines for security"
+    },
+    {
+      "start": 1419,
+      "end": 1424,
+      "text": "guidelines that help you design a secure system design for deployment."
+    },
+    {
+      "start": 1424,
+      "end": 1432,
+      "text": "Design so that deployment problems that may introduce vulnerabilities are many minimized."
+    },
+    {
+      "start": 1432,
+      "end": 1437,
+      "text": "System survivablity"
+    },
+    {
+      "start": 1437,
+      "end": 1447,
+      "text": "System survivability allow the system to deliver essential Services when under attack, okay."
+    },
+    {
+      "start": 1447,
+      "end": 1455,
+      "text": "Design guidelines for security engineering"
+    },
+    {
+      "start": 1455,
+      "end": 1459,
+      "text": "Okay."
+    },
+    {
+      "start": 1459,
+      "end": 1466,
+      "text": "Design guidelines encapsulate good practice in Secure systems design"
+    },
+    {
+      "start": 1466,
+      "end": 1471,
+      "text": "Design guidelines serve two purposes design guidelines encapsulate good practice in"
+    },
+    {
+      "start": 1471,
+      "end": 1480,
+      "text": "Secure systems design. It has a multiple times read it design guidelines serve two purposes."
+    },
+    {
+      "start": 1480,
+      "end": 1485,
+      "text": "They raise awareness of security issues in a software engineering team"
+    },
+    {
+      "start": 1485,
+      "end": 1490,
+      "text": "security is considered when design decisions are made. They can be used"
+    },
+    {
+      "start": 1490,
+      "end": 1495,
+      "text": "as the basis of a review checklist that is applied during the system validation process."
+    },
+    {
+      "start": 1495,
+      "end": 1502,
+      "text": "Okay. So you see raising awareness is really important among developers because eventually"
+    },
+    {
+      "start": 1502,
+      "end": 1510,
+      "text": "the developer has to be careful when designing and developing a system and developer has to be"
+    },
+    {
+      "start": 1510,
+      "end": 1517,
+      "text": "aware could be used as a runner vulnerability of a system. Moreover They can be used as"
+    },
+    {
+      "start": 1517,
+      "end": 1524,
+      "text": "the basis of the review of checklist that is applied during the system validation."
+    },
+    {
+      "start": 1524,
+      "end": 1527,
+      "text": "So having design guidelines are extremely useful"
+    },
+    {
+      "start": 1527,
+      "end": 1535,
+      "text": "Design guidelines here are applicable during software specification and design, okay."
+    },
+    {
+      "start": 1535,
+      "end": 1544,
+      "text": "Design guidelines for secure systems engineering security guidelines, so let's read them."
+    },
+    {
+      "start": 1544,
+      "end": 1549,
+      "text": "Base security decisions on an explicit security policy, avoid a single point of"
+    },
+    {
+      "start": 1549,
+      "end": 1554,
+      "text": "failure, fail securely, balance security and usability, log user actions, use redundancy"
+    },
+    {
+      "start": 1554,
+      "end": 1559,
+      "text": "and diversity to reduce risk, validate all inputs, compartmentalize your assets,"
+    },
+    {
+      "start": 1559,
+      "end": 1566,
+      "text": "design for deployment, design for recoverability. Okay so if we"
+    },
+    {
+      "start": 1566,
+      "end": 1573,
+      "text": "order them with the importance from my perspective from my point of view, I would say number one is"
+    },
+    {
+      "start": 1573,
+      "end": 1583,
+      "text": "we validate all inputs. This is number one rule never trust any input validated sanitize it okay,"
+    },
+    {
+      "start": 1583,
+      "end": 1591,
+      "text": "and then fail securely this is another important one third one is log"
+    },
+    {
+      "start": 1591,
+      "end": 1597,
+      "text": "user actions fourth one is I would say balance security and usability"
+    },
+    {
+      "start": 1597,
+      "end": 1602,
+      "text": "and then use redundancy and diversity to reduce risk."
+    },
+    {
+      "start": 1602,
+      "end": 1611,
+      "text": "and basically the decisions on an explicit security policy for the same and"
+    },
+    {
+      "start": 1611,
+      "end": 1617,
+      "text": "Designed for deployment design for recoverability and comparatmentalize door assets. Okay. So"
+    },
+    {
+      "start": 1617,
+      "end": 1626,
+      "text": "design guidelines 1 to 3 let's read the definition base decisions on an explicit security policy."
+    },
+    {
+      "start": 1626,
+      "end": 1632,
+      "text": "Define a security policy for the organization that sets out the fundamental security requirements"
+    },
+    {
+      "start": 1632,
+      "end": 1640,
+      "text": "that should apply to all organizational systems. Avoid a single point of failure."
+    },
+    {
+      "start": 1640,
+      "end": 1645,
+      "text": "Ensure that a security failure can only result when there is more than one failure"
+    },
+    {
+      "start": 1645,
+      "end": 1652,
+      "text": "in security procedures for example have password and question-based Authentication."
+    },
+    {
+      "start": 1652,
+      "end": 1656,
+      "text": "Fail securely"
+    },
+    {
+      "start": 1656,
+      "end": 1660,
+      "text": "When systems fail for whatever reason, ensure that sensitive information cannot"
+    },
+    {
+      "start": 1660,
+      "end": 1669,
+      "text": "be accessed by unauthorized users even although normal security procedures are unavailable."
+    },
+    {
+      "start": 1669,
+      "end": 1672,
+      "text": "Balance security and usability"
+    },
+    {
+      "start": 1672,
+      "end": 1677,
+      "text": "Try to avoid security procedures that make the system difficult to use."
+    },
+    {
+      "start": 1677,
+      "end": 1684,
+      "text": "Sometimes you have to accept weaker security to make the system more usable."
+    },
+    {
+      "start": 1684,
+      "end": 1688,
+      "text": "Log user actions"
+    },
+    {
+      "start": 1688,
+      "end": 1693,
+      "text": "Maintain a log of user actions that can be analyzed to discover who did what."
+    },
+    {
+      "start": 1693,
+      "end": 1699,
+      "text": "If users know about such a log they are less likely to behave in an irresponsible way. This"
+    },
+    {
+      "start": 1699,
+      "end": 1708,
+      "text": "is similar to have security cameras. Okay, when a person knows that there are security cameras."
+    },
+    {
+      "start": 1708,
+      "end": 1718,
+      "text": "They are recording everything they tend to be obey and follow the rules much better and avoid"
+    },
+    {
+      "start": 1718,
+      "end": 1722,
+      "text": "illegal actions"
+    },
+    {
+      "start": 1722,
+      "end": 1728,
+      "text": "Use redundancy and diversity to reduce risk, keep multiple copies of data and use diverse"
+    },
+    {
+      "start": 1728,
+      "end": 1733,
+      "text": "infrastructure so that an infrastructure vulnerability cannot be the single point of"
+    },
+    {
+      "start": 1733,
+      "end": 1740,
+      "text": "failure. And the number one the most important one according to me. Validate all inputs."
+    },
+    {
+      "start": 1740,
+      "end": 1747,
+      "text": "Check that all inputs are within range. So that unexpected inputs cannot cause problems."
+    },
+    {
+      "start": 1747,
+      "end": 1750,
+      "text": "Compartmentalize your assets"
+    },
+    {
+      "start": 1750,
+      "end": 1755,
+      "text": "Organize the system. So that assets are in separate areas and users only have"
+    },
+    {
+      "start": 1755,
+      "end": 1760,
+      "text": "access to the information that they need rather than all system information."
+    },
+    {
+      "start": 1760,
+      "end": 1763,
+      "text": "Designed for deployment"
+    },
+    {
+      "start": 1763,
+      "end": 1770,
+      "text": "design the system to avoid deployment problems designed for recoverability."
+    },
+    {
+      "start": 1770,
+      "end": 1781,
+      "text": "Designed the system to simplify recoverability after a successful attack designed for deployment."
+    },
+    {
+      "start": 1781,
+      "end": 1786,
+      "text": "Deployment involves configuring software to operate in its working environment"
+    },
+    {
+      "start": 1786,
+      "end": 1791,
+      "text": "installing the system and configuring it for the operational platform. Vulnerabilities may"
+    },
+    {
+      "start": 1791,
+      "end": 1797,
+      "text": "be introduced at this stage as a result of configuration mistakes. Designing deployment"
+    },
+    {
+      "start": 1797,
+      "end": 1804,
+      "text": "support into the system can reduce the probability that vulnerabilities will be introduced."
+    },
+    {
+      "start": 1804,
+      "end": 1807,
+      "text": "Okay, software deployment understand and Define the"
+    },
+    {
+      "start": 1807,
+      "end": 1813,
+      "text": "software is operating on operational environment configure software with the environment details"
+    },
+    {
+      "start": 1813,
+      "end": 1816,
+      "text": "install software on computers where it will operate"
+    },
+    {
+      "start": 1816,
+      "end": 1824,
+      "text": "configure software with computer details. So you design the deployments basically."
+    },
+    {
+      "start": 1824,
+      "end": 1828,
+      "text": "Configuration vulnerability, it's the most important one never will their ability of"
+    },
+    {
+      "start": 1828,
+      "end": 1837,
+      "text": "configuration is vulnerable default settings. I think we have shown you an article on"
+    },
+    {
+      "start": 1837,
+      "end": 1850,
+      "text": "arstechnica, which was showing the MR scan on devices were using default password."
+    },
+    {
+      "start": 1850,
+      "end": 1859,
+      "text": "Okay Radiology devices this you see how much they make the system vulnerable. If you use"
+    },
+    {
+      "start": 1859,
+      "end": 1866,
+      "text": "default password, then they can access all the devices that are connected to the internet."
+    },
+    {
+      "start": 1866,
+      "end": 1871,
+      "text": "It applies to everything basically, For example, if your refrigerator is"
+    },
+    {
+      "start": 1871,
+      "end": 1878,
+      "text": "let's say intelligence has IT capability."
+    },
+    {
+      "start": 1878,
+      "end": 1886,
+      "text": "Internet then if you use the default password, it becomes a victim or security cameras or"
+    },
+    {
+      "start": 1886,
+      "end": 1890,
+      "text": "intelligent TVs, whatever whatever connected to internet"
+    },
+    {
+      "start": 1890,
+      "end": 1897,
+      "text": "if you are using default password and you are in danger, okay?"
+    },
+    {
+      "start": 1897,
+      "end": 1901,
+      "text": "Attackers can find out the default settings for software."
+    },
+    {
+      "start": 1901,
+      "end": 1905,
+      "text": "If these are weak often to increase usability, then they can be exploited"
+    },
+    {
+      "start": 1905,
+      "end": 1911,
+      "text": "by users when attacking a system development rather than deployment."
+    },
+    {
+      "start": 1911,
+      "end": 1917,
+      "text": "Some configuration settings in systems are designed to support development and debugging."
+    },
+    {
+      "start": 1917,
+      "end": 1923,
+      "text": "if these are not turned off they can be a vulnerability that can be exploited by attackers."
+    },
+    {
+      "start": 1923,
+      "end": 1930,
+      "text": "This is also true for example of and developing a software. It displays all the errors in details."
+    },
+    {
+      "start": 1930,
+      "end": 1935,
+      "text": "So if we deploy your system within that configuration"
+    },
+    {
+      "start": 1935,
+      "end": 1943,
+      "text": "the attackers may cause unhandled exceptions to see"
+    },
+    {
+      "start": 1943,
+      "end": 1947,
+      "text": "let say to see important data"
+    },
+    {
+      "start": 1947,
+      "end": 1958,
+      "text": "related to your system and this is a vulnerability so deployment support one."
+    },
+    {
+      "start": 1958,
+      "end": 1963,
+      "text": "Includes support for viewing and analyzing configurations. Make sure that the system"
+    },
+    {
+      "start": 1963,
+      "end": 1969,
+      "text": "administrator responsible for deployment can easily view the entire configuration."
+    },
+    {
+      "start": 1969,
+      "end": 1974,
+      "text": "This makes it easier to spot omissions and errors that have been made."
+    },
+    {
+      "start": 1974,
+      "end": 1980,
+      "text": "Minimize default Privileges and thus limit the damage that might be caused. Design the system so"
+    },
+    {
+      "start": 1980,
+      "end": 1986,
+      "text": "that the default privileges for an administrator are minimized. This means that if someone gains"
+    },
+    {
+      "start": 1986,
+      "end": 1994,
+      "text": "admin access they do not have immediate access to the features of the system deployment support 2."
+    },
+    {
+      "start": 1994,
+      "end": 1999,
+      "text": "Localized configuration settings"
+    },
+    {
+      "start": 1999,
+      "end": 2003,
+      "text": "When setting up a system all information that is relevant to the same part or component of"
+    },
+    {
+      "start": 2003,
+      "end": 2008,
+      "text": "a system should be localized so that it is all set up at once."
+    },
+    {
+      "start": 2008,
+      "end": 2012,
+      "text": "Otherwise, it is easy to forget to set up related security features"
+    },
+    {
+      "start": 2012,
+      "end": 2019,
+      "text": "provide easy ways to fix security vulnerabilities When problems are detected provide easy ways"
+    },
+    {
+      "start": 2019,
+      "end": 2028,
+      "text": "such as auto updating to repair security vulnerabilities in the deployed systems."
+    },
+    {
+      "start": 2028,
+      "end": 2032,
+      "text": "system survivability"
+    },
+    {
+      "start": 2032,
+      "end": 2037,
+      "text": "Survivability as an emergent system property that reflects the system's ability to deliver"
+    },
+    {
+      "start": 2037,
+      "end": 2043,
+      "text": "essential Services whilst it is under attack or after part of the system has been damaged."
+    },
+    {
+      "start": 2043,
+      "end": 2054,
+      "text": "Survivability analysis and design should be part of the security engineering Process."
+    },
+    {
+      "start": 2054,
+      "end": 2059,
+      "text": "Importance of survivability"
+    },
+    {
+      "start": 2059,
+      "end": 2064,
+      "text": "Okay, our economic and social lives are dependent on computer systems"
+    },
+    {
+      "start": 2064,
+      "end": 2069,
+      "text": "critical infrastructure, electricity gas telecommunications transport."
+    },
+    {
+      "start": 2069,
+      "end": 2077,
+      "text": "These are all depended on electronic systems Healthcare government loss of business systems for"
+    },
+    {
+      "start": 2077,
+      "end": 2083,
+      "text": "even a short time can have very severe economic effects such as airline reservation systems"
+    },
+    {
+      "start": 2083,
+      "end": 2093,
+      "text": "e-commerce Systems payment systems and then service availability."
+    },
+    {
+      "start": 2093,
+      "end": 2098,
+      "text": "Which system services are the most critical for a business how might these Services be"
+    },
+    {
+      "start": 2098,
+      "end": 2102,
+      "text": "compromised? What is the minimal quality of service? That must be maintained."
+    },
+    {
+      "start": 2102,
+      "end": 2105,
+      "text": "How can these Services be protected? If a service becomes unavailable"
+    },
+    {
+      "start": 2105,
+      "end": 2113,
+      "text": "how quickly can it be recovered? So these are the questions that needs to answered"
+    },
+    {
+      "start": 2113,
+      "end": 2117,
+      "text": "Survivability strategies. Resistance"
+    },
+    {
+      "start": 2117,
+      "end": 2122,
+      "text": "Avoiding Problems by building capabilities into the system to resist attacks."
+    },
+    {
+      "start": 2122,
+      "end": 2130,
+      "text": "This is the number one rule that we want to achieve avoiding problems. Recognition."
+    },
+    {
+      "start": 2130,
+      "end": 2135,
+      "text": "Detecting Problems by building capabilities into the system to detect attacks and failures"
+    },
+    {
+      "start": 2135,
+      "end": 2142,
+      "text": "and assess the resultant damage. And finally Recovery Tolerating Problems by building"
+    },
+    {
+      "start": 2142,
+      "end": 2147,
+      "text": "capabilities into the system to deliver Services whilst under attack. you see the"
+    },
+    {
+      "start": 2147,
+      "end": 2153,
+      "text": "stages in survival analysis. Then we have system requirement and architecture identify critical"
+    },
+    {
+      "start": 2153,
+      "end": 2160,
+      "text": "services and components identify attacks and compromisable components identify softspots."
+    },
+    {
+      "start": 2160,
+      "end": 2166,
+      "text": "And survival ability strategies done again review system requirements and architectures."
+    },
+    {
+      "start": 2166,
+      "end": 2170,
+      "text": "So it is an iterative process and you analyze"
+    },
+    {
+      "start": 2170,
+      "end": 2178,
+      "text": "take action. They will again analyze take action review again and such. So the Key activities are"
+    },
+    {
+      "start": 2178,
+      "end": 2185,
+      "text": "System understanding review goals requirements and architecture critical service"
+    },
+    {
+      "start": 2185,
+      "end": 2190,
+      "text": "identification identify services that must be maintained. Attacks simulation device."
+    },
+    {
+      "start": 2190,
+      "end": 2197,
+      "text": "Devise attacks scenarios and identify components affected and this is also kind of"
+    },
+    {
+      "start": 2197,
+      "end": 2205,
+      "text": "white hat hackers are trying to penetrate systems and find vulnerabilities such as hackathon."
+    },
+    {
+      "start": 2205,
+      "end": 2212,
+      "text": "You can also join hackathons. Okay, it is written like this and survivability analysis"
+    },
+    {
+      "start": 2212,
+      "end": 2219,
+      "text": "identifies. Our ability studies to strategies to be applied."
+    },
+    {
+      "start": 2219,
+      "end": 2224,
+      "text": "Trading system survivability"
+    },
+    {
+      "start": 2224,
+      "end": 2230,
+      "text": "User accounts and Equity prices replicated across servers to some provision for survivability made."
+    },
+    {
+      "start": 2230,
+      "end": 2237,
+      "text": "So if they are replicated in one system fails and other one can continue operating"
+    },
+    {
+      "start": 2237,
+      "end": 2245,
+      "text": "this was the case. This is usually a case in healthcare system such as in hospitals."
+    },
+    {
+      "start": 2245,
+      "end": 2254,
+      "text": "They also keep redundant clone servers as the main server and therefore"
+    },
+    {
+      "start": 2254,
+      "end": 2267,
+      "text": "if the main server fails the Clone servers the gets in takes the control immediately. Therefore no"
+    },
+    {
+      "start": 2267,
+      "end": 2275,
+      "text": "process is interrupted. It is extremely important for hospitals to operate continuously and many"
+    },
+    {
+      "start": 2275,
+      "end": 2283,
+      "text": "other systems. So replicated servers are a great system survivability."
+    },
+    {
+      "start": 2283,
+      "end": 2288,
+      "text": "Key capability to be maintained is the ability to place orders for stock"
+    },
+    {
+      "start": 2288,
+      "end": 2296,
+      "text": "Orders must be accurate and reflect the actual sales purchases made by a Trader."
+    },
+    {
+      "start": 2296,
+      "end": 2299,
+      "text": "The critical service that must survive is the ability"
+    },
+    {
+      "start": 2299,
+      "end": 2303,
+      "text": "for authorized users to place orders for stock."
+    },
+    {
+      "start": 2303,
+      "end": 2307,
+      "text": "This requires three components of the system to be available and operating"
+    },
+    {
+      "start": 2307,
+      "end": 2312,
+      "text": "reliability: User authentication allowing authorized users to log on to the system"
+    },
+    {
+      "start": 2312,
+      "end": 2317,
+      "text": "Price quotation allowing buying and selling prices to be quoted"
+    },
+    {
+      "start": 2317,
+      "end": 2328,
+      "text": "order placement allowing buy and sell orders to be made. so possible attacks. What are they?"
+    },
+    {
+      "start": 2328,
+      "end": 2332,
+      "text": "Malicious user masquerades as a legitimate user and places"
+    },
+    {
+      "start": 2332,
+      "end": 2338,
+      "text": "malicious orders for stock with the aim of causing problems for the legitimate user."
+    },
+    {
+      "start": 2338,
+      "end": 2342,
+      "text": "An unauthorized user corrupts the database of transactions"
+    },
+    {
+      "start": 2342,
+      "end": 2348,
+      "text": "thus making reconciliation of sales and purchases impossible."
+    },
+    {
+      "start": 2348,
+      "end": 2354,
+      "text": "Survivability analysis in an equity trading system. Okay. So the attack"
+    },
+    {
+      "start": 2354,
+      "end": 2359,
+      "text": "Unauthorized user places is malicious orders. the resistance what could be the resistance against"
+    },
+    {
+      "start": 2359,
+      "end": 2365,
+      "text": "this attack require a dealing password that is different from login password to place orders."
+    },
+    {
+      "start": 2365,
+      "end": 2374,
+      "text": "So this is two different protection two-stage protection recognition send a copy of orders by"
+    },
+    {
+      "start": 2374,
+      "end": 2378,
+      "text": "email to authorize that users with contact phone numbers so that they can detect"
+    },
+    {
+      "start": 2378,
+      "end": 2384,
+      "text": "malicious orders you see that when you log in your for example Gmail account or"
+    },
+    {
+      "start": 2384,
+      "end": 2391,
+      "text": "your Twitter account from a different IP or a different device. You get a notification from your"
+    },
+    {
+      "start": 2391,
+      "end": 2398,
+      "text": "others logged in IP devices or to your email that you have logged from this"
+    },
+    {
+      "start": 2398,
+      "end": 2405,
+      "text": "location. Do you know that login and such so this is recognition."
+    },
+    {
+      "start": 2405,
+      "end": 2414,
+      "text": "Maintain users order history and check for unusual trading patterns. And what is the recovery?"
+    },
+    {
+      "start": 2414,
+      "end": 2420,
+      "text": "Provide mechanism to automatically undo trades and restore user accounts refund"
+    },
+    {
+      "start": 2420,
+      "end": 2424,
+      "text": "users for losses that are due to malicious trading ensure against"
+    },
+    {
+      "start": 2424,
+      "end": 2431,
+      "text": "consequential losses. Okay. So another attack type is corruption of transactions database."
+    },
+    {
+      "start": 2431,
+      "end": 2436,
+      "text": "So the protection the resistance for this attack require privileged users to be"
+    },
+    {
+      "start": 2436,
+      "end": 2442,
+      "text": "authorized using a stronger authentication mechanism such as digital certificates."
+    },
+    {
+      "start": 2442,
+      "end": 2447,
+      "text": "And recognition"
+    },
+    {
+      "start": 2447,
+      "end": 2452,
+      "text": "maintain read-only copies of transactions for an office on an international"
+    },
+    {
+      "start": 2452,
+      "end": 2457,
+      "text": "server periodically compare transactions to check for corruption"
+    },
+    {
+      "start": 2457,
+      "end": 2463,
+      "text": "maintain cryptographic checksum with all transaction records to detect corruption"
+    },
+    {
+      "start": 2463,
+      "end": 2469,
+      "text": "and Recovery recover database from backup copies provide a mechanism to replay trades"
+    },
+    {
+      "start": 2469,
+      "end": 2478,
+      "text": "from a specified time to recreate the transactions database. Okay, so the key points of the chapter 2"
+    },
+    {
+      "start": 2478,
+      "end": 2487,
+      "text": "General Security guidelines sensitize designers to security issues and serve as review checklists"
+    },
+    {
+      "start": 2487,
+      "end": 2492,
+      "text": "Configuration visualization setting localization and minimization of"
+    },
+    {
+      "start": 2492,
+      "end": 2497,
+      "text": "default privileges help reduce deployment errors."
+    },
+    {
+      "start": 2497,
+      "end": 2502,
+      "text": "System survivability reflects the ability of a system to deliver Services whilst under attack"
+    },
+    {
+      "start": 2502,
+      "end": 2509,
+      "text": "or after part of the system has been damaged. Okay. This is was the last lecture of our course"
+    },
+    {
+      "start": 2509,
+      "end": 2520,
+      "text": "and so let's recap or repeat our final project details."
+    },
+    {
+      "start": 2520,
+      "end": 2532,
+      "text": "Okay, okay."
+    },
+    {
+      "start": 2532,
+      "end": 2538,
+      "text": "a project details"
+    },
+    {
+      "start": 2538,
+      "end": 2544,
+      "text": "One first of all, you will determine a project to as soon as you determine your project. You"
+    },
+    {
+      "start": 2544,
+      "end": 2550,
+      "text": "can start working on it three the project can be a web application mobile application desktop"
+    },
+    {
+      "start": 2550,
+      "end": 2558,
+      "text": "application for the project has to be a project that would likely to be used on business Life 5"
+    },
+    {
+      "start": 2558,
+      "end": 2562,
+      "text": "the project scale is totally up to you, but it has to be complex enough to apply"
+    },
+    {
+      "start": 2562,
+      "end": 2568,
+      "text": "software engineering logic six. You can do the project either soul."
+    },
+    {
+      "start": 2568,
+      "end": 2574,
+      "text": "Or is it to developer team 7 if you decide to do the project with one of your friend as a to"
+    },
+    {
+      "start": 2574,
+      "end": 2579,
+      "text": "developers team both of you, please email me and let me know that you want to work together eight."
+    },
+    {
+      "start": 2579,
+      "end": 2586,
+      "text": "The project has to be developed by using GitHub or bitbucket code Management Systems 9."
+    },
+    {
+      "start": 2586,
+      "end": 2592,
+      "text": "You have to properly commit push merge pull request and such 10 you can find"
+    },
+    {
+      "start": 2592,
+      "end": 2598,
+      "text": "necessary related information about code Management on the internet. So this is the"
+    },
+    {
+      "start": 2598,
+      "end": 2606,
+      "text": "sent by checking your commit push merge pull request history. I will be able to see which part"
+    },
+    {
+      "start": 2606,
+      "end": 2617,
+      "text": "of the project you have the development if you are working as a two developers team moreover having"
+    },
+    {
+      "start": 2617,
+      "end": 2628,
+      "text": "experience on how to use a code management system is extremely crucial because nowadays all every"
+    },
+    {
+      "start": 2628,
+      "end": 2635,
+      "text": "Decent company uses code management to develop software and"
+    },
+    {
+      "start": 2635,
+      "end": 2645,
+      "text": "share the software development workflow workload between multiple Developers."
+    },
+    {
+      "start": 2645,
+      "end": 2652,
+      "text": "11 you can use git bash or any program for code management 12. You have to develop software"
+    },
+    {
+      "start": 2652,
+      "end": 2666,
+      "text": "with versioning such as version 1.0 2.0 and the one point 0.1 and then one point 0.2 Etc. Okay."
+    },
+    {
+      "start": 2666,
+      "end": 2672,
+      "text": "13 you have to make a layout and summary of your project and asked me before starting it."
+    },
+    {
+      "start": 2672,
+      "end": 2679,
+      "text": "So I will approve your project 14 send me your project layout and details by email for con dot"
+    },
+    {
+      "start": 2679,
+      "end": 2686,
+      "text": "goes acara at Toros dot edu dot t-- AR-15 you can do the project in any programming language"
+    },
+    {
+      "start": 2686,
+      "end": 2696,
+      "text": "with using any database management system such as using C sharp PHP ASP net python mssql MySQL"
+    },
+    {
+      "start": 2696,
+      "end": 2704,
+      "text": "Sqlite Etc 16 rather than the project itself how well you apply software engineering approaches and"
+    },
+    {
+      "start": 2704,
+      "end": 2710,
+      "text": "methodologies on your project matter more 17, you will prepare a detailed report about your project"
+    },
+    {
+      "start": 2710,
+      "end": 2718,
+      "text": "which will include below software engineering diagrams tables descriptions Etc 18, in addition"
+    },
+    {
+      "start": 2718,
+      "end": 2726,
+      "text": "to the project you will record a video which will be explained at the end of this document."
+    },
+    {
+      "start": 2726,
+      "end": 2731,
+      "text": "B which diagrams tables descriptions will be prepared for the project."
+    },
+    {
+      "start": 2731,
+      "end": 2739,
+      "text": "Okay, you're supposed to do as many as of them in your project and according to"
+    },
+    {
+      "start": 2739,
+      "end": 2747,
+      "text": "your efforts and what you have achieved. I will grade your score. Okay?"
+    },
+    {
+      "start": 2747,
+      "end": 2754,
+      "text": "A professional drawing software is a must like a Microsoft Visio or Microsoft Office."
+    },
+    {
+      "start": 2754,
+      "end": 2758,
+      "text": "I don't want you want you to use paint."
+    },
+    {
+      "start": 2758,
+      "end": 2764,
+      "text": "One which one will be your project model waterfall incremental or reuse oriented development lecture"
+    },
+    {
+      "start": 2764,
+      "end": 2772,
+      "text": "to explain in details and why to write full story of your project features for each feature example"
+    },
+    {
+      "start": 2772,
+      "end": 2781,
+      "text": "case at prescribing medication story in lecture 3 page 21 3 right detailed test case of your project"
+    },
+    {
+      "start": 2781,
+      "end": 2787,
+      "text": "features for each feature example case test case description for dos checking in lecture 3 page."
+    },
+    {
+      "start": 2787,
+      "end": 2794,
+      "text": "One, okay. It's continued you can read them. So."
+    },
+    {
+      "start": 2794,
+      "end": 2799,
+      "text": "See General things that needs to be considered."
+    },
+    {
+      "start": 2799,
+      "end": 2805,
+      "text": "Every project will be controlled one by one. So if you cheat or bring a ready code project,"
+    },
+    {
+      "start": 2805,
+      "end": 2812,
+      "text": "you will get f f there will not a final exam your grade will be based on this project thus"
+    },
+    {
+      "start": 2812,
+      "end": 2817,
+      "text": "take this project very seriously and start working on it immediately. Look the internet"
+    },
+    {
+      "start": 2817,
+      "end": 2823,
+      "text": "for the parts that you do not know write your code with as many as possible explanations."
+    },
+    {
+      "start": 2823,
+      "end": 2829,
+      "text": "What does do that code block? Of course put those explanations into your code with comment block."
+    },
+    {
+      "start": 2829,
+      "end": 2836,
+      "text": "Such as or asterisk asterisk create an account on HTTP colon slash slash stackoverflow.com"
+    },
+    {
+      "start": 2836,
+      "end": 2840,
+      "text": "and ask there or look for answers there."
+    },
+    {
+      "start": 2840,
+      "end": 2847,
+      "text": "Okay, you can also contact me by discord Channel latest project delivery date is end of finals,"
+    },
+    {
+      "start": 2847,
+      "end": 2854,
+      "text": "but you can use you can also tell every at the makeup exams. You know them."
+    },
+    {
+      "start": 2854,
+      "end": 2860,
+      "text": "Okay, let's see this part as well."
+    },
+    {
+      "start": 2860,
+      "end": 2866,
+      "text": "One lastly everyone will record a very detailed video to explain the project"
+    },
+    {
+      "start": 2866,
+      "end": 2870,
+      "text": "to video will be recorded with OBS studio in 1080P"
+    },
+    {
+      "start": 2870,
+      "end": 2877,
+      "text": "high quality so that I can read explained code easily resolution 3. It is mandatory to"
+    },
+    {
+      "start": 2877,
+      "end": 2883,
+      "text": "use microphone when recording and explaining the project verbally by speaking for Turkish"
+    },
+    {
+      "start": 2883,
+      "end": 2890,
+      "text": "students can record the video in Turkish five. The project has to be made in English six."
+    },
+    {
+      "start": 2890,
+      "end": 2895,
+      "text": "Non Turkish students can also record their video in Turkish if they're Turkish is better than"
+    },
+    {
+      "start": 2895,
+      "end": 2900,
+      "text": "their English. However, they should use English if their English is better than their Turkish"
+    },
+    {
+      "start": 2900,
+      "end": 2912,
+      "text": "seven when explaining your project you need to explain every piece of your written code."
+    },
+    {
+      "start": 2912,
+      "end": 2917,
+      "text": "Eight, what does that particular code piece or that particular class or that particular method"
+    },
+    {
+      "start": 2917,
+      "end": 2924,
+      "text": "Etc. And how did you write it nine moreover, you have to explain and show every feature of"
+    },
+    {
+      "start": 2924,
+      "end": 2929,
+      "text": "your application. So run your application and do example of every feature that your"
+    },
+    {
+      "start": 2929,
+      "end": 2934,
+      "text": "application have. Let's say you have made an e-commerce website application"
+    },
+    {
+      "start": 2934,
+      "end": 2942,
+      "text": "then show how to search ad to chart make purchase. This can be demo list categories Etc."
+    },
+    {
+      "start": 2942,
+      "end": 2948,
+      "text": "10 then after you have to upload your video to the YouTube and set visibility as public or unlisted."
+    },
+    {
+      "start": 2948,
+      "end": 2953,
+      "text": "Okay. So about YouTube you can also upload to"
+    },
+    {
+      "start": 2953,
+      "end": 2960,
+      "text": "Google Drive. Actually Google Drive is even better because YouTube radius is quality,"
+    },
+    {
+      "start": 2960,
+      "end": 2990,
+      "text": "even if it is not much there for you can upload to Youtube or Google Drive."
+    },
+    {
+      "start": 2990,
+      "end": 2995,
+      "text": "Okay."
+    },
+    {
+      "start": 2995,
+      "end": 3002,
+      "text": "Let's continue."
+    },
+    {
+      "start": 3002,
+      "end": 3008,
+      "text": "Eleven because it has to be accessible 12 furthermore. Add your YouTube video link to the"
+    },
+    {
+      "start": 3008,
+      "end": 3016,
+      "text": "project folder as text 13 finally zip or are your entire project and upload to your Google drive"
+    },
+    {
+      "start": 3016,
+      "end": 3020,
+      "text": "after you get your Google Drive upload link send me that link as email"
+    },
+    {
+      "start": 3020,
+      "end": 3027,
+      "text": "for con dot goes a car at Toros dot edu dot t-- are 14 when sharing your"
+    },
+    {
+      "start": 3027,
+      "end": 3031,
+      "text": "Google Drive upload link as email. Make sure that your uploads visibility is"
+    },
+    {
+      "start": 3031,
+      "end": 3038,
+      "text": "That correctly set it as who has link can view or download so that I can download it."
+    },
+    {
+      "start": 3038,
+      "end": 3044,
+      "text": "15 everyone will be sending a word or PDF document along with their final project"
+    },
+    {
+      "start": 3044,
+      "end": 3050,
+      "text": "files. This document will contain screenshots of your all comments to the lecture videos. All"
+    },
+    {
+      "start": 3050,
+      "end": 3057,
+      "text": "of the 14 lecture videos take screenshots with high-resolution. Your comment has to be clearly"
+    },
+    {
+      "start": 3057,
+      "end": 3063,
+      "text": "readable those who fails to send this document will be counted as not attended to the lectures."
+    },
+    {
+      "start": 3063,
+      "end": 3068,
+      "text": "Therefore they will get FF also if you can't see your comment sort"
+    },
+    {
+      "start": 3068,
+      "end": 3074,
+      "text": "comment newest date and check them from private window. If you still can't see them. You"
+    },
+    {
+      "start": 3074,
+      "end": 3083,
+      "text": "can repost your comments. Okay. This is the project details. So I think this is"
+    },
+    {
+      "start": 3083,
+      "end": 3090,
+      "text": "sufficient for this lecture. Hopefully see you at next semester or next year take care"
+    },
+    {
+      "start": 3090,
+      "end": 3094,
+      "text": "and of lectures and end of the course software engineering."
+    }
+  ],
+  "text": "Hello dear students. Welcome to the lecture 14 of software engineering course, so do today's topic is security engineering and we are going to cover this below topics. Security engineering and Security Management Security engineering concerned with applications; Security Management with infrastructure. Security risk assessment Designing a system based on the assessment of security risks designed for security How system architectures have to be designed for security. Okay. Security engineering Tools, techniques and methods to support the development and maintenance of systems that can resist malicious attacks that are intended to damage a computer-based system or its data. So what is security engineering? It is a composition of tools techniques and methods to support development and maintenance of systems that can resist. This is the important part. Malicious attacks that are intended to damage a computer-based system or its data. So this is what is being as what about security engineering. a subfield of the broader field of computer security. Assumes background knowledge of dependability and security Concepts (lecture 10) and security requirements specification (lecture 12) Application infrastructure security Application security is a software engineering problem where the system is designed to resist attacks. Infrastructure security as a systems management problem where the infrastructure is configured to resist attacks. The focus of this lecture is application security. So infrastructure security is another topic different than the application security. System layers where security may be compromised. Okay, so there are multiple system layers where security may be comprised such as application layer, reusable components and libraries. Middleware, database management, generate shared applications such as browsers emails and such and operating system. system Security Management User and permission management Adding and removing users from the system and setting up appropriate permissions for users. Software deployment and maintenance Installing application software and middleware and configuring these systems so that vulnerabilities are avoided. Attack monitoring, detection and Recovery monitoring the system for unauthorized access, design strategies for resisting attacks and develop backup and Recovery strategies. So you see there are three main layers of system Security Management user and permission management software deployment and maintenance attack monitoring detection and Recovery. Okay security risk management. Risk management is concerned with assessing the possible losses that might ensue from attacks on the system and balancing these losses against the costs of security procedures that may reduce these losses. Risk management should be driven by an organizational security policy. It's impossible to a hundred percent make the system secure. So you have to consider a balance between security and risk because having higher security means spending more on security. Therefore, You have to keep a balanced healthy balance between security and the cost of security Management. So the risk management involves preliminary at risk assessment, life cycle risk assessment and operational risk assessment. So the preliminary risk assessment is like below preliminary risk assessment. Asset Representation and organization and asset value assessment threat identification exposure assessment and threat identification is attack assessment and it takes taken into consideration technology choices. It is also being used in attack assessment then control identification available controls design and requirements changes. So you see This figure shows which are being used by which control and system. Misuse cases Miss use cases are instances of threats to a system. Interception threats, attacker gains access to an asset. So when an interception attack happens or that happens, attacker gains access to an asset, it can be anything such as your network card your graphic card your operating system access Interruption threats, attacker makes part of a system unavailable. So if an interruption attack happens part of your system becomes unavailable such as the attack disables your mouse and you can't use it anymore or other things. modification threats, a system asset if tampered with. Okay, so if attacker modifies an asset of a system that is modification attack such as they modify your sound card software and it still works but they can then listen your sounds and such fabrication threats, false information is added to a system. This is this can be such as They are adding an illegal content on your device. And then they report you to alter it authorities and this publication threat. So asset analysis, there are assets column here and value of an asset and the exposure what happens so the asset the information system itself as an asset the value. High required to support all clinical consultations potentially safety-critical. Okay. So this is asset an asset of Medical Health Care Mental Health Care system. Okay, so what happens but if the asset information system asset exposures get exposed High. Financial loss is clinics may have to be canceled costs of restoring system. Possible patient harm if treatment cannot be prescribed. Okay, so the patient database of the mental health care System value High. Required to support all clinical consultations potentially safety critical. High. Financial loss is clinics may have to be cancelled. Costs of restoring system possible patient harm if treatment cannot be prescribed and an individual patients record, okay? Normally low although maybe high for specific high-profile patients. So if their profile let's say the president of a country and exposure of that patient record can cause a lot of damage and harm your reputation and such so it depends on the profile that is building exposed. Low direct losses, but possible loss of reputation threat and control analysis. So the threat number one threat Unauthorized user gains access as system manager and makes system unavailable. So probability is low control. Only allow system management from specific locations that are physically secure. So if Allow system management to be possible from on the specific locations, it is very low for threat actor to gain unauthorized access. So the feasibility of control. Low cost of implementation, but care must be taken with key distribution and to ensure the keys are available in the event of an emergency. So it can be done. It is feasible. Unauthorized user gains access as system user and accesses confidential information. Okay. This is high why it is high because require all users to authenticate themselves using a biometric mechanism log all changes to patient information to track system usage. Because if users are logging in with their password and let's say there's national ID. And if they are using easy to guess passwords, the the hackers can gain access to their profile easily with guessing weak. First, okay, and for the property the prevention of such incident is let's say forces users to login with biometric mechanism, which cannot be obtained without physical interaction. However, it is extremely hard to achieve that. Technically feasible but high cost solution possible user resistance simple and transparent to implement and also supports recovery. So requiring biometric mechanism is very hard to achieve it is technically feasible, but high-cost logging all changes to patient information to track system usage which it is very easy simple and transparent to implement so you such incident happens you can then roll back patient information modification and it is done. You have solved the problem. Security requirements Patient information must be downloaded at the start of a clinic session to a secure area on the system client that is used by clinical staff. Patient information must not be maintained on system clients after a clinic session has finished. Log on a separate computer from the database server must be maintained of all changes made to the system database. Okay. So these are the security requirements of such system and lifecycle risk assessment. Life cycle risk assessment risk assessment while the system is being developed and after it has been deployed more information as available system platform middleware and the system architecture and data organization vulnerabilities that arise from design choices May therefore be identified. So what are the life cycle of the risks and how to assess them? So the risk assessment while the system is being developed and after it has been deployed more information is available after it is deployed system platform little bit of system architecture and data organization vulnerabilities that arise from design choices. Maybe therefore I therefore be identified after the system deployed, okay. So let's see, The life cycle is other asset representation and organization asset value assessment threat identification exposure assessment design and requirements changes and after we done attack assessment and control identification technology choices and available controls. Okay, let's continue. One moment. Okay, let's continue. Design decisions from use of COTS. Okay, so what was the COTS? Okay, so commercial off-the-shelf. Yeah. It means that you are buying a system readily available system. System users authenticated using a name password combination. The system architecture is client server with clients accessing the system through a standard web browser. Information is presented as an editable web form. Vulnerabilities associated with technology choices so the technology choice login password authentication. We could also choose biometric authentication, but we have preferred it login password authentication and what vulnerabilities that are user set guessable password as I mentioned a little bit ago. authorized users reveal their passports to the unauthorized users to another key case and another technology which has client-server architecture using web browser. We could also choose a specially developed application. However, we choose the readily available one web browsers several subject to the denial of service attack because because everything is exposed to the public. Confidential information may be left in browser cache. It's another possibility. Especially if client is looking from a public Area Public computer public device. Browser security loopholes lead to unauthorized access if the browser is not secure enough if the clients browser it may be outdated. It's varying be another popular secure one. It is another vulnerability and use the editable web forms. We could have used another way to modify. The system find green logging of changes is impossible authorization can't be varied according to users role. Okay. Security requirements. Okay. These are the security requirements of commercial off-the-shelf systems. A password Checker shall be made available and shall be run daily weak passwords shall be reported to system administrators access to the system shall only be allowed by approved client computers. All client computers shall have a single approved web browser installed by System administrators. By the way, the client here is being the employers using The mental health care management system not the patients themselves. operational risk assessment Continuation of life cycle risk assessment but with additional information about the environment where the system is used. Environment characteristics can lead to new system risks risk of interruption means that logged in computers are left unattended. okay design work for security architectural design How do architectural design decisions affect the security of a system? So good practice. What is accepted good practice when designing secure systems? Designed for deployment. What support should be designed into a system to avoid the introduction of vulnerabilities when a system is deployed for use? So, let's see the architectural design. Two fundamental issues have to be considered when designing an architecture for security. First fundamental issue is protection hospital system be organized. So that critical assets can be protected against external attack? And the other issue is distribution of the system how to put system assets be distributed so that the affects of a successful attack art minimized these are potentially conflicting. Why? If assets are distributed, then they are more expensive to protect if assets are protected then usability and performance requirements may be compromised. Okay, so the protection platform level protection. Top level controls on the platform on which a system runs. And application Level protection. Specific protection mechanisms built into the application itself e.g additional password protection. Record-level protection. Protection that is invoked when access to specific information is requested. Okay, this is for example, when you try to change your password on a logged in system such as your Gmail, it asks you to enter rewrite your password. Okay, and all maybe your age other specific information that you have provided previously. This could prevent such cases that for example, you have logged in your Gmail account on a public computer and you forgot to sign out and another person comes in and try to change your password or another information of your account. Then the password or other information would appear asked. So this is record level protection. These lead to a layered protection architecture. Okay, A layered protection architecture platform level our protection system authentication system authorization file Integrity management application Level protection database login database authorization transaction management database recovery record level protection record access authorization record encryption record Integrity management and patient records. So the distribution Distributing assets means that attacks on one system do not necessarily lead to complete loss of system service. Each platform has separate protection features and maybe different from other platforms so that they do not share a common vulnerability. Distribution is particularly important if the risk of denial of service attacks is high. So distributed assets in an equity trading system. You see there is authentication and authorization New York trading system and London trading system US User accounts International user accounts u.s. Trading history us Equity Data International Equity prices US Funds data. And another one UK user accounts international use records UK trading history UK Equity Data International Equity prices UK funds data. Then Frankfurt trading system European users accounts internet user accounts European trading history and such. You see the equity trading system is split in two main four main parts, and they are based on london trading system Hong Kong services in Frankfurt trading system New York trading system if London trading system get unavailable then they may use international user accounts of Hong Kong trading system and such or the other areas may still continue working. So the key points of the first chapter is like this. Let's read each of them. Security engineering is concerned with how to develop systems that can resist malicious attacks. Okay, even if you are not a security engineer, when you develop a system, you have to always consider there will be malicious attacks against your system. Okay, even if you are developing a system for a single user you have to consider that fact because it may happen and take necessary precautions. Security threats can be threats to confidentiality Integrity or availability of a system or its data. So that can multiple different threats such as confidential theology Integrity or availability of a system or its data. You have to consider all of these possibilities. Security risk management is concerned with assessing possible losses from attacks and deriving security requirements to minimize losses. Okay. So there is another area which is security risk management and the management team is concerned with the assessing possible losses. So they evaluate that if we take this security measure, what can we protect and if we don't take it what can happen and what is the cost of that? So with balance and cost of risk with cost of risk and security protection. They keep the balance. Okay, and finally Designed for security involves architectural design following good design practice and minimizing the introduction of system vulnerabilities. Okay. So now part I will take a pause. Okay, so the part in the part of the design guidelines for security guidelines that help you design a secure system design for deployment. Design so that deployment problems that may introduce vulnerabilities are many minimized. System survivablity System survivability allow the system to deliver essential Services when under attack, okay. Design guidelines for security engineering Okay. Design guidelines encapsulate good practice in Secure systems design Design guidelines serve two purposes design guidelines encapsulate good practice in Secure systems design. It has a multiple times read it design guidelines serve two purposes. They raise awareness of security issues in a software engineering team security is considered when design decisions are made. They can be used as the basis of a review checklist that is applied during the system validation process. Okay. So you see raising awareness is really important among developers because eventually the developer has to be careful when designing and developing a system and developer has to be aware could be used as a runner vulnerability of a system. Moreover They can be used as the basis of the review of checklist that is applied during the system validation. So having design guidelines are extremely useful Design guidelines here are applicable during software specification and design, okay. Design guidelines for secure systems engineering security guidelines, so let's read them. Base security decisions on an explicit security policy, avoid a single point of failure, fail securely, balance security and usability, log user actions, use redundancy and diversity to reduce risk, validate all inputs, compartmentalize your assets, design for deployment, design for recoverability. Okay so if we order them with the importance from my perspective from my point of view, I would say number one is we validate all inputs. This is number one rule never trust any input validated sanitize it okay, and then fail securely this is another important one third one is log user actions fourth one is I would say balance security and usability and then use redundancy and diversity to reduce risk. and basically the decisions on an explicit security policy for the same and Designed for deployment design for recoverability and comparatmentalize door assets. Okay. So design guidelines 1 to 3 let's read the definition base decisions on an explicit security policy. Define a security policy for the organization that sets out the fundamental security requirements that should apply to all organizational systems. Avoid a single point of failure. Ensure that a security failure can only result when there is more than one failure in security procedures for example have password and question-based Authentication. Fail securely When systems fail for whatever reason, ensure that sensitive information cannot be accessed by unauthorized users even although normal security procedures are unavailable. Balance security and usability Try to avoid security procedures that make the system difficult to use. Sometimes you have to accept weaker security to make the system more usable. Log user actions Maintain a log of user actions that can be analyzed to discover who did what. If users know about such a log they are less likely to behave in an irresponsible way. This is similar to have security cameras. Okay, when a person knows that there are security cameras. They are recording everything they tend to be obey and follow the rules much better and avoid illegal actions Use redundancy and diversity to reduce risk, keep multiple copies of data and use diverse infrastructure so that an infrastructure vulnerability cannot be the single point of failure. And the number one the most important one according to me. Validate all inputs. Check that all inputs are within range. So that unexpected inputs cannot cause problems. Compartmentalize your assets Organize the system. So that assets are in separate areas and users only have access to the information that they need rather than all system information. Designed for deployment design the system to avoid deployment problems designed for recoverability. Designed the system to simplify recoverability after a successful attack designed for deployment. Deployment involves configuring software to operate in its working environment installing the system and configuring it for the operational platform. Vulnerabilities may be introduced at this stage as a result of configuration mistakes. Designing deployment support into the system can reduce the probability that vulnerabilities will be introduced. Okay, software deployment understand and Define the software is operating on operational environment configure software with the environment details install software on computers where it will operate configure software with computer details. So you design the deployments basically. Configuration vulnerability, it's the most important one never will their ability of configuration is vulnerable default settings. I think we have shown you an article on arstechnica, which was showing the MR scan on devices were using default password. Okay Radiology devices this you see how much they make the system vulnerable. If you use default password, then they can access all the devices that are connected to the internet. It applies to everything basically, For example, if your refrigerator is let's say intelligence has IT capability. Internet then if you use the default password, it becomes a victim or security cameras or intelligent TVs, whatever whatever connected to internet if you are using default password and you are in danger, okay? Attackers can find out the default settings for software. If these are weak often to increase usability, then they can be exploited by users when attacking a system development rather than deployment. Some configuration settings in systems are designed to support development and debugging. if these are not turned off they can be a vulnerability that can be exploited by attackers. This is also true for example of and developing a software. It displays all the errors in details. So if we deploy your system within that configuration the attackers may cause unhandled exceptions to see let say to see important data related to your system and this is a vulnerability so deployment support one. Includes support for viewing and analyzing configurations. Make sure that the system administrator responsible for deployment can easily view the entire configuration. This makes it easier to spot omissions and errors that have been made. Minimize default Privileges and thus limit the damage that might be caused. Design the system so that the default privileges for an administrator are minimized. This means that if someone gains admin access they do not have immediate access to the features of the system deployment support 2. Localized configuration settings When setting up a system all information that is relevant to the same part or component of a system should be localized so that it is all set up at once. Otherwise, it is easy to forget to set up related security features provide easy ways to fix security vulnerabilities When problems are detected provide easy ways such as auto updating to repair security vulnerabilities in the deployed systems. system survivability Survivability as an emergent system property that reflects the system's ability to deliver essential Services whilst it is under attack or after part of the system has been damaged. Survivability analysis and design should be part of the security engineering Process. Importance of survivability Okay, our economic and social lives are dependent on computer systems critical infrastructure, electricity gas telecommunications transport. These are all depended on electronic systems Healthcare government loss of business systems for even a short time can have very severe economic effects such as airline reservation systems e-commerce Systems payment systems and then service availability. Which system services are the most critical for a business how might these Services be compromised? What is the minimal quality of service? That must be maintained. How can these Services be protected? If a service becomes unavailable how quickly can it be recovered? So these are the questions that needs to answered Survivability strategies. Resistance Avoiding Problems by building capabilities into the system to resist attacks. This is the number one rule that we want to achieve avoiding problems. Recognition. Detecting Problems by building capabilities into the system to detect attacks and failures and assess the resultant damage. And finally Recovery Tolerating Problems by building capabilities into the system to deliver Services whilst under attack. you see the stages in survival analysis. Then we have system requirement and architecture identify critical services and components identify attacks and compromisable components identify softspots. And survival ability strategies done again review system requirements and architectures. So it is an iterative process and you analyze take action. They will again analyze take action review again and such. So the Key activities are System understanding review goals requirements and architecture critical service identification identify services that must be maintained. Attacks simulation device. Devise attacks scenarios and identify components affected and this is also kind of white hat hackers are trying to penetrate systems and find vulnerabilities such as hackathon. You can also join hackathons. Okay, it is written like this and survivability analysis identifies. Our ability studies to strategies to be applied. Trading system survivability User accounts and Equity prices replicated across servers to some provision for survivability made. So if they are replicated in one system fails and other one can continue operating this was the case. This is usually a case in healthcare system such as in hospitals. They also keep redundant clone servers as the main server and therefore if the main server fails the Clone servers the gets in takes the control immediately. Therefore no process is interrupted. It is extremely important for hospitals to operate continuously and many other systems. So replicated servers are a great system survivability. Key capability to be maintained is the ability to place orders for stock Orders must be accurate and reflect the actual sales purchases made by a Trader. The critical service that must survive is the ability for authorized users to place orders for stock. This requires three components of the system to be available and operating reliability: User authentication allowing authorized users to log on to the system Price quotation allowing buying and selling prices to be quoted order placement allowing buy and sell orders to be made. so possible attacks. What are they? Malicious user masquerades as a legitimate user and places malicious orders for stock with the aim of causing problems for the legitimate user. An unauthorized user corrupts the database of transactions thus making reconciliation of sales and purchases impossible. Survivability analysis in an equity trading system. Okay. So the attack Unauthorized user places is malicious orders. the resistance what could be the resistance against this attack require a dealing password that is different from login password to place orders. So this is two different protection two-stage protection recognition send a copy of orders by email to authorize that users with contact phone numbers so that they can detect malicious orders you see that when you log in your for example Gmail account or your Twitter account from a different IP or a different device. You get a notification from your others logged in IP devices or to your email that you have logged from this location. Do you know that login and such so this is recognition. Maintain users order history and check for unusual trading patterns. And what is the recovery? Provide mechanism to automatically undo trades and restore user accounts refund users for losses that are due to malicious trading ensure against consequential losses. Okay. So another attack type is corruption of transactions database. So the protection the resistance for this attack require privileged users to be authorized using a stronger authentication mechanism such as digital certificates. And recognition maintain read-only copies of transactions for an office on an international server periodically compare transactions to check for corruption maintain cryptographic checksum with all transaction records to detect corruption and Recovery recover database from backup copies provide a mechanism to replay trades from a specified time to recreate the transactions database. Okay, so the key points of the chapter 2 General Security guidelines sensitize designers to security issues and serve as review checklists Configuration visualization setting localization and minimization of default privileges help reduce deployment errors. System survivability reflects the ability of a system to deliver Services whilst under attack or after part of the system has been damaged. Okay. This is was the last lecture of our course and so let's recap or repeat our final project details. Okay, okay. a project details One first of all, you will determine a project to as soon as you determine your project. You can start working on it three the project can be a web application mobile application desktop application for the project has to be a project that would likely to be used on business Life 5 the project scale is totally up to you, but it has to be complex enough to apply software engineering logic six. You can do the project either soul. Or is it to developer team 7 if you decide to do the project with one of your friend as a to developers team both of you, please email me and let me know that you want to work together eight. The project has to be developed by using GitHub or bitbucket code Management Systems 9. You have to properly commit push merge pull request and such 10 you can find necessary related information about code Management on the internet. So this is the sent by checking your commit push merge pull request history. I will be able to see which part of the project you have the development if you are working as a two developers team moreover having experience on how to use a code management system is extremely crucial because nowadays all every Decent company uses code management to develop software and share the software development workflow workload between multiple Developers. 11 you can use git bash or any program for code management 12. You have to develop software with versioning such as version 1.0 2.0 and the one point 0.1 and then one point 0.2 Etc. Okay. 13 you have to make a layout and summary of your project and asked me before starting it. So I will approve your project 14 send me your project layout and details by email for con dot goes acara at Toros dot edu dot t-- AR-15 you can do the project in any programming language with using any database management system such as using C sharp PHP ASP net python mssql MySQL Sqlite Etc 16 rather than the project itself how well you apply software engineering approaches and methodologies on your project matter more 17, you will prepare a detailed report about your project which will include below software engineering diagrams tables descriptions Etc 18, in addition to the project you will record a video which will be explained at the end of this document. B which diagrams tables descriptions will be prepared for the project. Okay, you're supposed to do as many as of them in your project and according to your efforts and what you have achieved. I will grade your score. Okay? A professional drawing software is a must like a Microsoft Visio or Microsoft Office. I don't want you want you to use paint. One which one will be your project model waterfall incremental or reuse oriented development lecture to explain in details and why to write full story of your project features for each feature example case at prescribing medication story in lecture 3 page 21 3 right detailed test case of your project features for each feature example case test case description for dos checking in lecture 3 page. One, okay. It's continued you can read them. So. See General things that needs to be considered. Every project will be controlled one by one. So if you cheat or bring a ready code project, you will get f f there will not a final exam your grade will be based on this project thus take this project very seriously and start working on it immediately. Look the internet for the parts that you do not know write your code with as many as possible explanations. What does do that code block? Of course put those explanations into your code with comment block. Such as or asterisk asterisk create an account on HTTP colon slash slash stackoverflow.com and ask there or look for answers there. Okay, you can also contact me by discord Channel latest project delivery date is end of finals, but you can use you can also tell every at the makeup exams. You know them. Okay, let's see this part as well. One lastly everyone will record a very detailed video to explain the project to video will be recorded with OBS studio in 1080P high quality so that I can read explained code easily resolution 3. It is mandatory to use microphone when recording and explaining the project verbally by speaking for Turkish students can record the video in Turkish five. The project has to be made in English six. Non Turkish students can also record their video in Turkish if they're Turkish is better than their English. However, they should use English if their English is better than their Turkish seven when explaining your project you need to explain every piece of your written code. Eight, what does that particular code piece or that particular class or that particular method Etc. And how did you write it nine moreover, you have to explain and show every feature of your application. So run your application and do example of every feature that your application have. Let's say you have made an e-commerce website application then show how to search ad to chart make purchase. This can be demo list categories Etc. 10 then after you have to upload your video to the YouTube and set visibility as public or unlisted. Okay. So about YouTube you can also upload to Google Drive. Actually Google Drive is even better because YouTube radius is quality, even if it is not much there for you can upload to Youtube or Google Drive. Okay. Let's continue. Eleven because it has to be accessible 12 furthermore. Add your YouTube video link to the project folder as text 13 finally zip or are your entire project and upload to your Google drive after you get your Google Drive upload link send me that link as email for con dot goes a car at Toros dot edu dot t-- are 14 when sharing your Google Drive upload link as email. Make sure that your uploads visibility is That correctly set it as who has link can view or download so that I can download it. 15 everyone will be sending a word or PDF document along with their final project files. This document will contain screenshots of your all comments to the lecture videos. All of the 14 lecture videos take screenshots with high-resolution. Your comment has to be clearly readable those who fails to send this document will be counted as not attended to the lectures. Therefore they will get FF also if you can't see your comment sort comment newest date and check them from private window. If you still can't see them. You can repost your comments. Okay. This is the project details. So I think this is sufficient for this lecture. Hopefully see you at next semester or next year take care and of lectures and end of the course software engineering."
+}

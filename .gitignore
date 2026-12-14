@@ -1,0 +1,34 @@
+.env*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+/.backups/
+
+# Local transcripts, writable indexes and exports. The website index lives in docs/data/.
+/RAG Application/json/
+/RAG Application/vector_db/
+/RAG Application/library.sqlite3
+/RAG Application/all_lecture_chunks.csv
+/RAG Application/embeddings.joblib
+/RAG Application/vector_database.parquet
+/RAG Application/vector_database_view.csv
+/RAG Application/prompt.txt
+/RAG Application/ans.txt
+/RAG Application/ingestion.log
+/RAG Application/.ingest.lock
+*.sqlite3-wal
+*.sqlite3-shm
+*.tmp
+
+# Local recordings, audio and model weights
+audios/
+vedios/
+videos/
+whisper/
+*.mp3
+*.mp4
+*.pt
+*.gguf

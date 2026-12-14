@@ -1,0 +1,2692 @@
+{
+  "lecture_number": null,
+  "source_filename": "Solid-Principles-Full-Tutorial-In-C-Interview-Answers-Design-Patterns-In-NET-Coding-Examples.md",
+  "title": "Solid Principles Full Tutorial In C# - Interview Answers - Design Patterns In .NET - Coding Examples",
+  "lecturer": "Furkan Gözükara",
+  "course": "Software Engineering Full Course",
+  "source_url": "https://www.youtube.com/watch?v=034zM9MQdkU&list=PL_pbwdIyffslgxMVyXhnHiSn_EWTvx1G-",
+  "license": "GPL-3.0 (publisher transcript)",
+  "duration_seconds": 4060,
+  "source_sha256": "324f06ac256533d3aa738ff438acb539252a08a12c3315601af7b8c76ce1af01",
+  "transcription": {
+    "model": null,
+    "device": null,
+    "language": "en",
+    "fp16": null
+  },
+  "chunks": [
+    {
+      "start": 0,
+      "end": 46,
+      "text": "Hello everyone. I am Dr. Furkan Gözükara. Today I am going to explain to you what are solid design principles. I will compose a .NET Core 7 WPF project to demonstrate each one of the principles of the solid design in C-Sharp programming language. I believe that the best methodology for learning something is doing an actual programming example. The code written in this lecture will be uploaded to our public GitHub repository so that you can download and use it yourself. I will put the link of the repository in the description of the video. So let's start with composing our WPF project. You see I have clicked create a new project in Visual Studio Community Edition and I have filtered the result with WPF."
+    },
+    {
+      "start": 46,
+      "end": 97,
+      "text": "There are two versions of WPF. The first one is WPF application which is .NET Core and there is also another version which is WPF of .NET Framework. .NET Framework is the older one and it is not updated anymore. So be careful with that. I am picking the WPF application with .NET Core and let's pick our folder name as solid design principles. I will pick the .NET 7 standard term support. Okay, so our application is starting. So let's quickly review and understand what are the solid design principles and why do we need them."
+    },
+    {
+      "start": 97,
+      "end": 143,
+      "text": "Okay. Why do we need solid design principles? As a developer, we start developing applications using our experience and knowledge. But over time, the applications might arise bugs. We need to alter the application design for every change request or for a new feature request. After some time we might need to put a lot of effort, even for simple tasks, it might require the full working knowledge of the entire system. But we can't blame change or new feature requests as they are part of the software development. We can't stop them and refuse them either. So who is the culprit here? Obviously, it is the design of the application."
+    },
+    {
+      "start": 143,
+      "end": 192,
+      "text": "Okay, this is so true. I have 13 years of software development experience and I assure you that you will have to fix and improve so many parts of your application after its initial release. You will encounter bugs and you will and you will get a new feature request. So if you design your application with following the state of art principles, then you will have less problems. Okay, this is why solid design principles is really important in application development. So let's continue reading. Advantages of solid design principles in C#."
+    },
+    {
+      "start": 192,
+      "end": 247,
+      "text": "As a developer, while you are designing and developing any software applications, then you need to consider the following points. Maintainability. Nowadays, maintaining the software is the biggest challenge for the industry. Day by day, the business grows for the organization and as the business grows, you need to enhance the software with new changes. So you need to design the software in such a way that it should accept future changes with minimum effort and without any problem. Okay, I am pretty sure that you have already noticed this in the applications that you use in your real life. You see that your applications always gets new updates and gets new features. So this is something that you can't avoid in your software development life."
+    },
+    {
+      "start": 247,
+      "end": 294,
+      "text": "Testability. Test-driven development TDD is one of the most important key aspects nowadays when you need to design and develop a large-scale application. We need to design the application in such a way that we should test each individual functionalities. Okay, this is another thing in the nowadays programming trends that your code has to be automatically testable. This is also mandatory in continuous development and continuous integration scheme following application development. Okay. Flexibility and Extensibility."
+    },
+    {
+      "start": 294,
+      "end": 342,
+      "text": "Nowadays, flexibility and extensibility both are very much required for enterprise applications. So we should design the application in such a way that it should be flexible so that it can be adapted to work in different ways and extensible so that we can add new features easily with minimum modifications. Okay, this is also another important thing and when we follow correct design principles, we won't have a hard time to achieve this. Parallel Development. The parallel development of an application is one of the most important key aspects. As we know, it is not possible to have the entire development team will work on the same module at the same time. So we need to design the software in such a"
+    },
+    {
+      "start": 342,
+      "end": 388,
+      "text": "way that different teams can work on different modules. The solid design principles and design patterns play an important role in achieving all of the above key points. All right. The solid design principles in C# are the design principles that basically used to manage most of the software design problems that generally we encountered in our day-to-day programming. These design principles are provided with some mechanism that will make the software designs more understandable, flexible and maintainable. What is the main reason behind most of the unsuccessful applications? The following are the main reasons for most of the software failures."
+    },
+    {
+      "start": 388,
+      "end": 437,
+      "text": "Putting more functionalities on classes. In the simple word a lot of functionalities we are putting into the class even though they are not related to the class. Implementing tight coupling between the classes. If the classes are dependent on each other, then a change in one class will affect the other classes also. How to overcome the unsuccessful application development problem? We need to use the correct architecture, (i.e. MVC, Layered, 3-tier, MVP, and so on) as per the project requirements. As a developer, we need to follow the design principles, i.e. solid principles. Again, we need to choose the correct design patterns as per the project requirements."
+    },
+    {
+      "start": 437,
+      "end": 485,
+      "text": "Introduction to solid design principles in C-sharp. The solid design principles are basically used to manage most of the software design problems that generally as a developer we face in our day-to-day programming. Solid principles represent five design principles that basically used to make the software designs more understandable, flexible, and maintainable. Solid acronym: Okay, this is important. Usually, nowadays, in the job interviews, they are asking you what does solid mean. They are asking you to explain each one of these design principles. I have been asked actually. And so let's try to memorize and understand them."
+    },
+    {
+      "start": 485,
+      "end": 534,
+      "text": "S stands for the single responsibility principle, which is also known as SRP. Okay, don't worry that I will explain each one of these principles with details. O stands for the open-closed principle, which is also known as OSP. L stands for the Liskov substitution principle, which is also known as LSP. I stand for the interface segregation principle, which is also known as ISP. D stands for dependency inversion principle, which is also known as DIP. What are the advantages of using solid design principles in C-sharp? We will get the following advantages of using solid design principles in C-sharp. Achieve the"
+    },
+    {
+      "start": 534,
+      "end": 579,
+      "text": "reduction in complexity of the code. Increase readability, extensibility, and maintenance. Reduce error and implement reusability. Achieve better testability. Reduce tight coupling. Okay, so actually we can say that each one of these is matching these ones. The first one achieves reduction in complexity of the code with single responsibility, because each class is responsible for only one thing. Okay, one job, and it reduces complexity. You see, open-closed principle increases readability, extensibility, and maintenance, because our"
+    },
+    {
+      "start": 579,
+      "end": 624,
+      "text": "code will be closed to modify, but it will be open to extend, and with Liskov substitution principle, we will reduce error and implement reusability. It will allow us to reuse our code as much as possible with easiness, and with interface segregation principle, we will achieve better testability, and with dependency inversion principle, we will reduce tight coupling. Okay, so let's start programming with single responsibility principle. Okay, so let's quickly read what does it do, what is the meaning of it."
+    },
+    {
+      "start": 624,
+      "end": 669,
+      "text": "What is the single responsibility principle in C#? The single responsibility principle in C# states that each software module or class should have only one reason to change. In other words, we can say that each module or class should have only one responsibility to do. So we need to design the software in such a way that everything in a class or module should be related to a single responsibility. That does not mean your class should contain only one method or property, you can have multiple members, methods, or properties, as long as they are related to a single responsibility or functionality. So with the help of SRP in C-sharp, the classes become"
+    },
+    {
+      "start": 669,
+      "end": 718,
+      "text": "smaller and cleaner and thus easier to maintain. Okay, so you see why it is becoming easier to maintain. So let's start with coding. The first example is the opposite of single responsibility. Assume that we have invoice class. Let's start implementing it. All right. Okay, so the first example will be an example that violates single responsibility principle. Okay. By the way, I have written this correctly, I think. Okay, let's"
+    },
+    {
+      "start": 718,
+      "end": 771,
+      "text": "make it like this. Okay, example that violates single responsibility. Okay. All right. So let's add a class. I'm going to add single responsibility violation class. And I will copy-paste the code here. All right. Okay, so what do we have? Let's analyze it. We have a class invoice. It has a"
+    },
+    {
+      "start": 771,
+      "end": 818,
+      "text": "long invoice amount. We have daytime invoice date. They are, as you can see, attributes. Okay, and we have add invoice method. You see it in add invoice method. We are also sending an email. Okay. And if if an error happens, we are also logging the error. So this method actually doing three separate things. With direct implementation, we have delete invoice method."
+    },
+    {
+      "start": 818,
+      "end": 865,
+      "text": "Which also logs, as you can see here, and we have send invoice email. All right. And okay. Okay, so with this way, we are violating our principle. Why? Because we are doing three separate things in a single class like this. Okay, let me show single responsibility violation. Okay. And"
+    },
+    {
+      "start": 865,
+      "end": 916,
+      "text": "here we are just calling. Okay, these are not public or. Okay. We need to generate. One second. Okay, we don't need actually this. Like this. Violated invoice or let's say incorrect invoice. And incorrect invoice. Add invoice. Okay, like this. So this usage is not the correct way. Okay."
+    },
+    {
+      "start": 916,
+      "end": 966,
+      "text": "How then if it is incorrect, then how can we fix this? To fix this, we need to separate the tasks that each the task here inside here into different classes. Okay, so first let's start adding with a logger system. That login logger class will handle the logging if an error happens. Okay. So to adding the logger system, I will just copy and paste this. You see, all of these can be inside the parent class, but they will have different subclasses names. So we are separating the concern. I mean, they can be inside this same CS file. Or you could"
+    },
+    {
+      "start": 966,
+      "end": 1011,
+      "text": "also do you could also insert different CS files as well. Maybe we should add different CS files so it will be easier to manage. So let's add a logger CS file. Okay, in parent class logger, so I will just change it. Like this. Okay, so we have an interface and with interface we define which methods this inheriting class or yes, inheriting class should have. So we have a logger class that uses interface iLogger"
+    },
+    {
+      "start": 1011,
+      "end": 1064,
+      "text": "and inside we are constructing the methods. We have constructor, we have info method, we have debug method and we have error method. You can fill anything inside here. The purpose of this lecture to demonstrate how to do proper solid design principles following programming. So we also need to now modify our code. Oh, we also need to add another class for mail messaging. Okay. So let's add a mail sender class. All right, let's name it as mail sender. And inside here, make it as"
+    },
+    {
+      "start": 1064,
+      "end": 1110,
+      "text": "public class mail sender. You see mail sender has only one purpose and it is send email. All right. Okay, now finally we can modify our invoice class properly to be following solid design principles. And for that, okay, let's add another button. You know, you can fill anything inside these methods. Okay, and let's call it as proper single responsibility. Okay."
+    },
+    {
+      "start": 1110,
+      "end": 1157,
+      "text": "All right, so I am going to add another class and I will say proper invoice. Okay, let's name it as proper invoice. Okay, we can leave it as internal as well for the demo and let's copy and paste code. Okay, so I also need to change the constructor name. All right. So what is the difference in this case? In this case, you see, we have a logger and mail sender as injection dependency injection."
+    },
+    {
+      "start": 1157,
+      "end": 1203,
+      "text": "Actually, not this. Okay. And then we use those initialized objects to add info or send email. Okay, you see, if an error occurs, then we are using the error method like here. All right. And why does it show error? Okay, because I need to send it like this. And in the other case, we also modify it like this. You see, instead of sending email directly inside in the first case."
+    },
+    {
+      "start": 1203,
+      "end": 1248,
+      "text": "In the violation method. In the violation method methodology, we were sending mail directly like this. The code was also written in the same class and we were also logging the errors like this. However, now we have separate classes for each task. We have mail sender class and we have file logger. Okay. And now we can use each one of them. So if we change anything in these separate classes that it won't affect anything in our application workflow runtime. This is a single"
+    },
+    {
+      "start": 1248,
+      "end": 1295,
+      "text": "responsibility principle. And let's see if the author of this article said anything. Okay. As you can see, the invoice class delegating the logging activity to the logger class. In the same way, delegate the email sending activity to the mail sender class. Now the invoice class now only concentrates on invoice related activities. All right, now we can move to the next principle, which is open-closed principle. What is the open-closed principle in C-sharp?"
+    },
+    {
+      "start": 1295,
+      "end": 1344,
+      "text": "The open-closed principle states that software entities such as modules, classes, functions, etc. should be open for extension, but closed for modification. Let us understand the above definition in simple words. Here we need to understand two things. The first thing is open for extension and the second thing is closed for modification. The open for extension means we need to design the software modules / classes in such a way that the new responsibilities or functionalities should be added easily when new requirements come. On the other hand, closed for modification means we should not modify the class / module until we find some bugs. The reason for this is we have already developed a class / module and it has"
+    },
+    {
+      "start": 1344,
+      "end": 1393,
+      "text": "gone through the unit testing phase. So we should not have to change this as it affects the existing functionalities. In simple words, we can say that we should develop one module / class in such a way that it should allow its behavior to be extended without altering its source code. Implementation guidelines for the open-closed principle, OCP, in C-sharp. The easiest way to implement the open-closed principle in C-sharp is to add the new functionalities by creating new derived classes which should be inherited from the original base class. Another way is to allow the client to access the original class with an abstract interface."
+    },
+    {
+      "start": 1393,
+      "end": 1440,
+      "text": "So, at any given point of time when there is a change in requirement or any new requirement comes then instead of touching the existing functionality, it's always better and suggested to create new derived classes and leave the original class implementation as it is. Okay, so this is the key issue, the key point. Whenever you need a new functionality, then you shouldn't change the existing implementation. You should extend it and then implement that new feature with that extension. Okay, this is really important, the key part of the open-closed principle. By the way, in an interview I was asked what is open-closed principle and I was asked to explain"
+    },
+    {
+      "start": 1440,
+      "end": 1487,
+      "text": "it, so this is really important. Problems of not following the open-closed principle in C-sharp. If you are not following the open-closed principle during the application development process, then you may end up your application development with the following problems. If you allow a class or function to add new logic then as a developer you need to test the entire functionalities which include the old functionalities as well as new functionalities of the application. As a developer, it is also your responsibility to tell the QA, quality assurance, team about the changes in advance so that they can prepare themselves in advance for regression testing along with the new feature testing. If you are not following the open-closed principle,"
+    },
+    {
+      "start": 1487,
+      "end": 1549,
+      "text": "then it also breaks the single responsibility principle as the class or module is going to perform multiple responsibilities. If you are implementing all the functionalities in a single class, then the maintenance of the class becomes very difficult. Because of the above key points, we need to follow the open-closed principle in C-sharp while developing the application. Okay, so let's start coding it. The first example will be an example that breaks the open-closed principle. Let's name it as example breaks open-closed principle. Alright,"
+    },
+    {
+      "start": 1549,
+      "end": 1598,
+      "text": "let's copy and paste the code. So I'm going to add another class breaks open-closed. Okay, so let's check it out. And what does that mean? We have invoice class and that invoice class has get invoice discount, which takes two parameters,"
+    },
+    {
+      "start": 1598,
+      "end": 1644,
+      "text": "which is amount and the invoice type. So according to the invoice type, we are returning the discount amount. And what is wrong here? You see that this method is doing different tasks based on the invoice type. Okay, so if I want to add another invoice type here, let's say extra invoice, then what do I need to do for implementation? For implementation, then I need to add more else if like this. And you see as I add more invoice types,"
+    },
+    {
+      "start": 1644,
+      "end": 1710,
+      "text": "then I need to modify this existing class further. And this totally breaks open-closed principle because I am modifying the existing class method for extending its functionality. Okay, and this breaks the open-closed principle. And as explained in the article, this forces us to retest all of the functionality and report to the quality assurance team and other things. So I need to modify this in a way that it won't break it anymore. Let's make example of this in our application. Okay,"
+    },
+    {
+      "start": 1710,
+      "end": 1765,
+      "text": "now let's fix it in a way that it won't break our functionality. I mean the open-closed principle. Okay, let's say proper open-closed principle. So what do we need to do is we need to generate a base class and extend it. In this case, it will be like this. Let's copy paste and analyze it. Let's add another class and name as proper open-closed."
+    },
+    {
+      "start": 1765,
+      "end": 1814,
+      "text": "Okay, so now we have a base class as invoice and this invoice class has a virtual method. Virtual methods can be overridden by the inheriting classes and it has a get invoice discount and double amount. Okay, and it's just deducts 10 point from the amount and return it. Then we have final invoice, which has a get invoice discount method and it overrides the base method with double amount. Then it gets the base. It calls the base get invoice and minus 50. This is the"
+    },
+    {
+      "start": 1814,
+      "end": 1878,
+      "text": "final invoice. You see, these are the actual invoice types that we have in. Let me show again. Okay, here we had final invoice, which was deducting 100 percent. And we had proposed it, which was deducting 50 and we had extra invoice, which was deducting 75. So for final invoice, we need to deduct 90 actually to make it equal and for proper proposed invoice, it is minus 50. Yeah, this is correct. And okay, by the way, when we provide amount. Okay. Yes, it's true. And there is a recurring invoice. Okay, let's fix this in this case."
+    },
+    {
+      "start": 1878,
+      "end": 1924,
+      "text": "Yeah, now fix it. It is minus 30. Let's make it minus 65. Okay. So you see, this is how we are extending the functionality of the class with inheritance. Okay. I can add so many other new invoice types here like super invoice. Okay. And I can say that just minus five. Okay. So it is totally up to you to extend it. Now it looks much better. It is easier to read. It is easier to manage and it won't break our existing code. It won't require retesting and"
+    },
+    {
+      "start": 1924,
+      "end": 1969,
+      "text": "validating our existing code because it is just extending the base class. Okay. And let's make an example call of that. By the way, this is not valid anymore. Yeah. In this case, proper. Okay. So you see, now I can define each one of them. Let's say recurring invoice, recurring invoice. And then just I can say get invoice discount with something like this. Okay."
+    },
+    {
+      "start": 1969,
+      "end": 2015,
+      "text": "All right. And yeah, they all made an example such that they. Now the invoice class is closed for modification, but it is open for the extension as it allows creating new classes deriving from the invoice class, which clearly follows the open closed principle in C sharp. In the next article. Okay. So let's move to Liskov substitution principle and let's just read its definition. All right. Okay. What is the Liskov substitution principle in C sharp? The Liskov substitution principle is"
+    },
+    {
+      "start": 2015,
+      "end": 2065,
+      "text": "a substitutability principle in object oriented programming language. This principle states that if S is a subtype of T, then objects of type T should be replaced with the objects of type S. In simple words we can say that, when we have a base class and child class relationships i.e., inheritance relationships, then, if we can successfully replace the object / instance of a parent class with an object / instance of the child class, without affecting the behavior of the base class instance, then it is said to be in Liskov substitution principle. If you are not getting this point properly, don't worry, we will see some real time examples to understand this concept. For example, a father is a teacher whereas his son is a doctor. So here,"
+    },
+    {
+      "start": 2065,
+      "end": 2120,
+      "text": "in this case, the son can't simply replace his father even though both belong to the same family. Okay, so let's make an example. First, we will make an example that violates Liskov's principle. Alright, so to demonstrate a violation of Liskov's principle, I will just add a class here."
+    },
+    {
+      "start": 2120,
+      "end": 2183,
+      "text": "Okay, and we have two classes. The first class is apple and the second class is orange. You know, apples and oranges are totally different things. So, we shouldn't be able to define apple as an orange and get its color. Okay, this is a violation. Let's see what does that mean. Okay, so let's define first, okay, Liskov violation, apple dot, okay, apple, and let's see, MessageBox.Show apple, and let's say, apple color. One second, sorry about that."
+    },
+    {
+      "start": 2183,
+      "end": 2235,
+      "text": "And let's define orange. Okay, this will be an orange. Let's say orange color. And now I am going to define an apple from orange type. Okay, what does that mean? It means that something like this. Let's say apple, and let's get its color. Okay, apple orange color. Okay, orange type apple color."
+    },
+    {
+      "start": 2235,
+      "end": 2282,
+      "text": "So, what we want in this case is to get the type of, get the color of orange, not the, I mean to get the type of apple, not the orange. Because this is apple type and orange can't replace it. However, in this case, we are going to get the color of orange instead of apple. Okay, so let's run our application to verify. We have apple color red, we have orange color red, and we have orange type color orange. Why do we have an error here? Let's fix it. Okay, now it will be, okay, apple color red, orange color orange, and we have orange type apple color orange. And"
+    },
+    {
+      "start": 2282,
+      "end": 2329,
+      "text": "this is the violation of Liskov principle. Why? Because, as you can see in the above example, apple is the base class and orange is the child class i.e. there is a parent-child relationship. So, we can store the child class object in the parent reference variable i.e. apple apple equals new orange, and when we call the get color i.e. apple dot get color, then we are getting the color of the orange not the color of apple. That means once the child object is replaced i.e. apple storing the orange object, the behavior is also changed. Okay, this is the key issue. The behavior is changed and this is violation of Liskov substitution"
+    },
+    {
+      "start": 2329,
+      "end": 2379,
+      "text": "principle. This is against the LSP principle. The Liskov substitution principle in C sharp states that even the child object is replaced with the parent, the behavior should not be changed. So, in this case, if we are getting the color of apple instead of orange, then it follows the Liskov substitution principle. So if we were seeing the color of apple then it would be following the Liskov substitution principle. That means there is some issue with our software design. Let us see how to overcome the design issue and makes the application follow Liskov substitution principle. Okay, so let us make the proper example."
+    },
+    {
+      "start": 2379,
+      "end": 2432,
+      "text": "Okay, I will name it as Liskov. All right, and let's add a new class as here proper Liskov. And let's copy and paste the code."
+    },
+    {
+      "start": 2432,
+      "end": 2486,
+      "text": "Okay, so let's check out the difference. So now we have an abstract class which is fruit. So in this abstract class, we have get color method and it is also abstract as you can see. So any class that inherits this abstract class has to define this method. So we have apple which has red and it is overriding the abstract class in the fruit abstract class abstract method in the in the abstract class of fruit and we have orange. You see, we didn't override the base class method. We overrided the abstract class method different than the first example. And now let's make our test"
+    },
+    {
+      "start": 2486,
+      "end": 2536,
+      "text": "in the same way. So this time it will be proper Liskov principle. Okay, and you see now I am not able to define apple with the type of orange. Okay, so let's call this as fruit orange. And it will be fruit orange and you see how it makes sense now. Okay, fruit orange and fruit apple. Okay, yes, and now it is much more sense making and it will work"
+    },
+    {
+      "start": 2536,
+      "end": 2583,
+      "text": "correctly. Okay, apple color red, orange color orange, fruit orange color orange and fruit apple color red. As expected, working perfectly fine and it's now follows the Liskov principle. Okay, now time to see interface segregation principle. What is the interface segregation principle in C sharp? The interface segregation principle states that clients should not be forced to implement any methods they don't use. Rather than one fat interface, numerous little interfaces are preferred based on groups of methods with"
+    },
+    {
+      "start": 2583,
+      "end": 2631,
+      "text": "each interface serving one sub module. Let us break down the above definition into two parts. First, no class should be forced to implement any methods of an interface they don't use. Secondly, instead of creating large or you can say fat interfaces, create multiple smaller interfaces with the aim that the clients should only think about the methods that are of interest to them. Sorry about that, it was my baby child, my daughter. Okay, as per the single responsibility principle of solid like classes, interfaces also should have a single responsibility. That means we shouldn't force any class to implement any methods which"
+    },
+    {
+      "start": 2631,
+      "end": 2682,
+      "text": "they don't require. Okay, so you see how these principles are, let's say, tightly coupled. So one principle requires another principle and when you follow all of them, they are working like as a team. Okay, so let's start with a violation of interface segregation principle. All right. Okay, let's call it as violation of interface segregation."
+    },
+    {
+      "start": 2682,
+      "end": 2735,
+      "text": "All right. And let's copy and paste our class. So let's add a new class first. Interface violation. And here, first, we have public interface, I printer tasks. Okay, and it defines four methods. We can define this abstract class method like this return. Okay, let's say \"white\". Okay, this will work. By the way, I need to. If I make it a method like this, I have to mark it as virtual so that it"
+    },
+    {
+      "start": 2735,
+      "end": 2794,
+      "text": "can it can be overridden. If I make it abstract like this, then I can't it can't have a body. Okay, so you can define body inside an abstract class with virtual methods that can be overridden. Or you can make it abstract and it won't have a body. It won't have a body in method. Okay. Okay, so for demonstration, let's also have another class here as abstract class with body having method. And let's say virtual get color."
+    },
+    {
+      "start": 2794,
+      "end": 2848,
+      "text": "Okay, so both methodology is fine. Okay, let's continue with our interface violation, interface principle violation. So we have I printer tasks and it has print, scan, fax and print duplex methods. Interfaces can have method implementation, but they can't have they can't have fields, data fields like public int. Okay, my property. Now it says that interfaces cannot contain instance fields. Okay, so this is also valid. Okay, let's return back to our topic. So we have I printer tasks. And not only that, we have. Okay, let's see."
+    },
+    {
+      "start": 2848,
+      "end": 2909,
+      "text": "HP laser jet printer, which inherits I printer task interface. So interfaces are like blueprints and we have to implement each of the methods defined in the interface. In the abstract class that we don't have to implement all of them. Actually, that was also another mistaken information that I have given. For example, let's say we have abstract get color. And these methods. Have to implement them, but. We can also define a body for that method and. Now."
+    },
+    {
+      "start": 2909,
+      "end": 2959,
+      "text": "Oh, it was true, so in both cases we have to implement both. Okay, so let's just ignore that too. Okay, so I printer tasks is inherited with HP laser jet printer and now we are defining each one of the methods and. You see, we have print, scan, fax and print duplex. Each one of them, each one of the defined methods is also used here. However, let's say I also have another class that inherits the I printer tasks. Interface and this is liquid inject printer and in liquid inject printer. We don't have fax method or print duplex."
+    },
+    {
+      "start": 2959,
+      "end": 3028,
+      "text": "Therefore, they are not implemented exception. They are throwing not implemented exception. And this is a violation of interface segregation principle. Why? Because we are inheriting an interface. But we are not using all of the methods that it requires. Okay, so how can we fix this problem? We can fix this problem by. Splitting this interface into multiple interfaces and implementing necessary multiple interfaces in each class. Okay, so let's first define this example. Then move to the proper interface design. Okay, for example."
+    },
+    {
+      "start": 3028,
+      "end": 3077,
+      "text": "Okay, now fix this interface violation problem. Okay, proper interface segregation. Let's fix the name segregation, yes."
+    },
+    {
+      "start": 3077,
+      "end": 3128,
+      "text": "Okay. All right, so let's add another class. And see the example proper interface segregation. All right, let's copy paste. The fixed interface class implementations."
+    },
+    {
+      "start": 3128,
+      "end": 3175,
+      "text": "Okay, so we did split the IPrinter tasks in the first case in the first example into three interfaces. The first one is IPrinter tasks. It has print and scan. What does this mean? This means that every class that inherits IPrinter tasks interface will have these two methods. Okay, so these are the basic methods that every printer will have print and scan. Then we have I fax tasks, which means that whichever the class in inherits I fax tasks interface will have fax method and whichever the class that inherits I printer duplex tasks will have print duplex."
+    },
+    {
+      "start": 3175,
+      "end": 3225,
+      "text": "So since these are interfaces, we can have multiple interfaces inheritance. However, for abstract classes that you can have only one implementation. Yes. Okay. For example, if we define two abstract classes, such as. Okay. And public abstract. class ab2. Then our class can inherit only one of them. For example, it can inherit ab1. And it has to come before any interfaces like this. However, if I also add ab2 here."
+    },
+    {
+      "start": 3225,
+      "end": 3270,
+      "text": "Then it will say that the base class cannot have multiple base classes. I mean, the child class cannot have multiple base classes. However, it can have as many as interfaces as necessary. Okay, so the HP laser jet printer will have both print, scan, fax and print duplex methods. All of them and the liquid inject printer will have only print and scan, which are the very basic functions of printers. Okay, so this is the corrected way, the proper way of interface segregation principle."
+    },
+    {
+      "start": 3270,
+      "end": 3322,
+      "text": "Okay, now time to move the last one. The last principle in the solid design principles is what dependency inversion principle. What is the dependency inversion principle in C sharp? The dependency inversion principle DIP states that high level modules / classes should not depend on low level modules / classes. Both should depend upon abstractions. Secondly, abstractions should not depend upon details. Details should depend upon abstractions. The most important point that you need to remember while developing real time applications, always to try to keep the high level module and low level module as loosely coupled as possible."
+    },
+    {
+      "start": 3322,
+      "end": 3383,
+      "text": "When a class knows about the design and implementation of another class, it raises the risk that if we do any changes to one class will break the other class. So we must keep these high level and low level modules / classes loosely coupled as much as possible. To do that, we need to make both of them dependent on abstractions instead of knowing each other. Okay, so let's start with an example to understand better. Okay. Okay, I'm adding a button. Violation of dependency inversion."
+    },
+    {
+      "start": 3383,
+      "end": 3435,
+      "text": "Let's click and oh, we also need to fix this as proper Interface separation. Okay. And then I can call. Okay, so let's add a new class for dependency inversion violation. All right. And in here, let's copy and paste the code. Okay, we have a public class employee and it has four attributes, which are ID, name, department and salary."
+    },
+    {
+      "start": 3435,
+      "end": 3481,
+      "text": "And we have public class employee business logic. Okay. And we have public class data access factory. Let's paste it in above the employee data access and. Okay. We also have. Okay, one second. Here. Yes. Now all is fixed. Okay."
+    },
+    {
+      "start": 3481,
+      "end": 3535,
+      "text": "So we have employee class, which holds the data of each employee. We have employee data access class, which implements the logic of accessing employee data. You see, it has a public method that returns employee data. It is named as get employee details. It takes ID of the employee. Then it generates an employee, an example employee and returns it. Okay. And we have two other classes, which are data access factory. It has a public static method that returns a new instance of employee data access class. Okay. We have employee business logic class, which implements employee data access."
+    },
+    {
+      "start": 3535,
+      "end": 3583,
+      "text": "Which uses employee data access and generates an instance of employee data access class in the constructor. And it returns the details. Okay. So how is this violating the dependency inversion? Okay. Let's read it to find out. Let us compare the above example with the dependency inversion principle in C sharp. As per the dependency inversion principle definition, a high level module should not depend on low level modules. Both should depend on the abstraction."
+    },
+    {
+      "start": 3583,
+      "end": 3629,
+      "text": "So first we need to figure out which one is the high level module class and which one is the low level module class. In our example, a high level module is a module that always depends on other modules. So in our example, the employee business logic class depends on employee data access class. So here the employee business logic class is the high level module and the employee data access class is the low level module. So as per the first rule of the dependency inversion principle in C sharp, the employee business logic class / module should not depend on the concrete employee data access class / module. Instead, both the classes should depend on abstraction."
+    },
+    {
+      "start": 3629,
+      "end": 3676,
+      "text": "The second rule of the dependency inversion principle state that abstractions should not depend on details. Details should depend on abstractions. Before understanding this, let us first understand what is an abstraction. What is abstraction? In simple words, we can say that abstraction means something which is non concrete. So abstraction in programming means we need to create either an interface or abstract class which is non concrete so that we cannot create an instance of it. In our example, the employee business logic and employee data access are concrete classes that mean we can create objects of it. As per the dependency inversion principle in C sharp, the employee business logic high"
+    },
+    {
+      "start": 3676,
+      "end": 3725,
+      "text": "level module should not depend on the concrete employee data access low level module class. Both classes should depend on abstractions, meaning both classes should depend on either an interface or an abstract class. OK, so let's see how employee business logic is depending on concrete employee data access in our application. And we are right away seeing it. So you see, OK. OK, as you can see, it is dependent on the concrete instance of employee data access class with here. And that is a violation of dependency inversion principle. So we need to modify our"
+    },
+    {
+      "start": 3725,
+      "end": 3789,
+      "text": "logic with abstraction abstract classes or interfaces. Instead of depending on concrete instance of a class. OK, so let's make an example of this with violation. Actually, that's the point is yes. Yes,"
+    },
+    {
+      "start": 3789,
+      "end": 3839,
+      "text": "OK, so let's also see the proper fixed version of the dependency inversion. Right, it will be proper dependency inversion. OK, and let's add another class and name it as proper dependent version. OK, so how are we going to separate? We are going to separate it as"
+    },
+    {
+      "start": 3839,
+      "end": 3890,
+      "text": "an interface IEmployeeDataAccess which has employee get employee details method. And we are going to have. OK, employee data access class which inherits IEmployeeDataAccess interface. We have data access factory which still has the same method and we have employee business logic. You see, in this case, it has a field of IEmployeeDataAccess. OK, and"
+    },
+    {
+      "start": 3890,
+      "end": 3935,
+      "text": "IEmployeeDataAccess is an interface. Therefore, it is using the interface instead of concrete instance of a class. So employee data access was a class. Therefore, this was a concrete instance. However, in here we are just using the interface instead of a concrete instance of a class. And this is the proper way of doing dependency inversion. OK,"
+    },
+    {
+      "start": 3935,
+      "end": 3985,
+      "text": "that's it. We have implemented the dependency inversion principle in our example where the high level module employee business logic and low level module employee data access depend on abstraction IEmployeeDataAccess. Also abstraction IEmployeeDataAccess does not depend on details employee data access, but details depend on abstraction. Advantages of implementing the dependency inversion principle in C sharp. Now the employee business logic and employee data access classes are loosely coupled classes because employee business logic does not depend on concrete employee data access class. Instead, it includes a reference of IEmployeeDataAccess interface. So now we can easily use another"
+    },
+    {
+      "start": 3985,
+      "end": 4039,
+      "text": "class that implements IEmployeeDataAccess with a different implementation. OK, this is it. And let's also make an example of this. Proper dependency inversion. And we have IEmployee logic. And now when we run our application, it will compile. OK, if you have any questions, you can join our Discord channel. Also,"
+    },
+    {
+      "start": 4039,
+      "end": 4060,
+      "text": "I will upload this into a GitHub repository and I will put the link of the repository in the description of the video. So make sure that you check it out. Thank you for watching. I hope you have enjoyed. Please make a comment and let me know what you think. Hopefully see you later."
+    }
+  ],
+  "segments": [
+    {
+      "start": 0,
+      "end": 6,
+      "text": "Hello everyone. I am Dr. Furkan Gözükara. Today I am going to explain to you what are"
+    },
+    {
+      "start": 6,
+      "end": 12,
+      "text": "solid design principles. I will compose a .NET Core 7 WPF project to demonstrate each one of"
+    },
+    {
+      "start": 12,
+      "end": 18,
+      "text": "the principles of the solid design in C-Sharp programming language. I believe that the best"
+    },
+    {
+      "start": 18,
+      "end": 22,
+      "text": "methodology for learning something is doing an actual programming example. The code written"
+    },
+    {
+      "start": 22,
+      "end": 27,
+      "text": "in this lecture will be uploaded to our public GitHub repository so that you can download and"
+    },
+    {
+      "start": 27,
+      "end": 33,
+      "text": "use it yourself. I will put the link of the repository in the description of the video."
+    },
+    {
+      "start": 33,
+      "end": 40,
+      "text": "So let's start with composing our WPF project. You see I have clicked create a new project in"
+    },
+    {
+      "start": 40,
+      "end": 46,
+      "text": "Visual Studio Community Edition and I have filtered the result with WPF."
+    },
+    {
+      "start": 46,
+      "end": 53,
+      "text": "There are two versions of WPF. The first one is WPF application which is .NET Core and"
+    },
+    {
+      "start": 53,
+      "end": 59,
+      "text": "there is also another version which is WPF of .NET Framework. .NET Framework is the older one and it"
+    },
+    {
+      "start": 59,
+      "end": 69,
+      "text": "is not updated anymore. So be careful with that. I am picking the WPF application with .NET Core"
+    },
+    {
+      "start": 69,
+      "end": 79,
+      "text": "and let's pick our folder name as solid design principles."
+    },
+    {
+      "start": 79,
+      "end": 86,
+      "text": "I will pick the .NET 7 standard term support. Okay, so our application is starting. So"
+    },
+    {
+      "start": 86,
+      "end": 97,
+      "text": "let's quickly review and understand what are the solid design principles and why do we need them."
+    },
+    {
+      "start": 97,
+      "end": 106,
+      "text": "Okay. Why do we need solid design principles? As a developer, we start developing applications"
+    },
+    {
+      "start": 106,
+      "end": 113,
+      "text": "using our experience and knowledge. But over time, the applications might arise bugs."
+    },
+    {
+      "start": 113,
+      "end": 119,
+      "text": "We need to alter the application design for every change request or for a new feature request."
+    },
+    {
+      "start": 119,
+      "end": 124,
+      "text": "After some time we might need to put a lot of effort, even for simple tasks, it might require"
+    },
+    {
+      "start": 124,
+      "end": 131,
+      "text": "the full working knowledge of the entire system. But we can't blame change or new feature requests"
+    },
+    {
+      "start": 131,
+      "end": 137,
+      "text": "as they are part of the software development. We can't stop them and refuse them either."
+    },
+    {
+      "start": 137,
+      "end": 143,
+      "text": "So who is the culprit here? Obviously, it is the design of the application."
+    },
+    {
+      "start": 143,
+      "end": 150,
+      "text": "Okay, this is so true. I have 13 years of software development experience and I assure you that you"
+    },
+    {
+      "start": 150,
+      "end": 159,
+      "text": "will have to fix and improve so many parts of your application after its initial release."
+    },
+    {
+      "start": 159,
+      "end": 164,
+      "text": "You will encounter bugs and you will and you will get a new feature request."
+    },
+    {
+      "start": 164,
+      "end": 175,
+      "text": "So if you design your application with following the state of art principles, then you will have"
+    },
+    {
+      "start": 175,
+      "end": 183,
+      "text": "less problems. Okay, this is why solid design principles is really important in application"
+    },
+    {
+      "start": 183,
+      "end": 192,
+      "text": "development. So let's continue reading. Advantages of solid design principles in C#."
+    },
+    {
+      "start": 192,
+      "end": 197,
+      "text": "As a developer, while you are designing and developing any software applications,"
+    },
+    {
+      "start": 197,
+      "end": 203,
+      "text": "then you need to consider the following points. Maintainability. Nowadays,"
+    },
+    {
+      "start": 203,
+      "end": 209,
+      "text": "maintaining the software is the biggest challenge for the industry. Day by day, the business grows"
+    },
+    {
+      "start": 209,
+      "end": 215,
+      "text": "for the organization and as the business grows, you need to enhance the software with new changes."
+    },
+    {
+      "start": 215,
+      "end": 220,
+      "text": "So you need to design the software in such a way that it should accept future changes with minimum"
+    },
+    {
+      "start": 220,
+      "end": 228,
+      "text": "effort and without any problem. Okay, I am pretty sure that you have already noticed this in the"
+    },
+    {
+      "start": 228,
+      "end": 235,
+      "text": "applications that you use in your real life. You see that your applications always gets new updates"
+    },
+    {
+      "start": 235,
+      "end": 247,
+      "text": "and gets new features. So this is something that you can't avoid in your software development life."
+    },
+    {
+      "start": 247,
+      "end": 254,
+      "text": "Testability. Test-driven development TDD is one of the most important key aspects"
+    },
+    {
+      "start": 254,
+      "end": 260,
+      "text": "nowadays when you need to design and develop a large-scale application. We need to design the"
+    },
+    {
+      "start": 260,
+      "end": 265,
+      "text": "application in such a way that we should test each individual functionalities. Okay, this is"
+    },
+    {
+      "start": 265,
+      "end": 275,
+      "text": "another thing in the nowadays programming trends that your code has to be automatically testable."
+    },
+    {
+      "start": 275,
+      "end": 282,
+      "text": "This is also mandatory in continuous development and continuous integration scheme"
+    },
+    {
+      "start": 282,
+      "end": 290,
+      "text": "following application development. Okay."
+    },
+    {
+      "start": 290,
+      "end": 294,
+      "text": "Flexibility and Extensibility."
+    },
+    {
+      "start": 294,
+      "end": 301,
+      "text": "Nowadays, flexibility and extensibility both are very much required for enterprise applications."
+    },
+    {
+      "start": 301,
+      "end": 305,
+      "text": "So we should design the application in such a way that it should be flexible so that it"
+    },
+    {
+      "start": 305,
+      "end": 310,
+      "text": "can be adapted to work in different ways and extensible so that we can add new features"
+    },
+    {
+      "start": 310,
+      "end": 315,
+      "text": "easily with minimum modifications. Okay, this is also another important thing and"
+    },
+    {
+      "start": 315,
+      "end": 324,
+      "text": "when we follow correct design principles, we won't have a hard time to achieve this."
+    },
+    {
+      "start": 324,
+      "end": 331,
+      "text": "Parallel Development. The parallel development of an application is one of the most important"
+    },
+    {
+      "start": 331,
+      "end": 336,
+      "text": "key aspects. As we know, it is not possible to have the entire development team will work"
+    },
+    {
+      "start": 336,
+      "end": 342,
+      "text": "on the same module at the same time. So we need to design the software in such a"
+    },
+    {
+      "start": 342,
+      "end": 348,
+      "text": "way that different teams can work on different modules. The solid design principles and design"
+    },
+    {
+      "start": 348,
+      "end": 358,
+      "text": "patterns play an important role in achieving all of the above key points. All right."
+    },
+    {
+      "start": 358,
+      "end": 364,
+      "text": "The solid design principles in C# are the design principles that basically used to manage most of"
+    },
+    {
+      "start": 364,
+      "end": 369,
+      "text": "the software design problems that generally we encountered in our day-to-day programming."
+    },
+    {
+      "start": 369,
+      "end": 374,
+      "text": "These design principles are provided with some mechanism that will make the software designs"
+    },
+    {
+      "start": 374,
+      "end": 381,
+      "text": "more understandable, flexible and maintainable. What is the main reason behind most of the"
+    },
+    {
+      "start": 381,
+      "end": 388,
+      "text": "unsuccessful applications? The following are the main reasons for most of the software failures."
+    },
+    {
+      "start": 388,
+      "end": 394,
+      "text": "Putting more functionalities on classes. In the simple word a lot of functionalities we"
+    },
+    {
+      "start": 394,
+      "end": 399,
+      "text": "are putting into the class even though they are not related to the class."
+    },
+    {
+      "start": 399,
+      "end": 405,
+      "text": "Implementing tight coupling between the classes. If the classes are dependent on each other,"
+    },
+    {
+      "start": 405,
+      "end": 409,
+      "text": "then a change in one class will affect the other classes also."
+    },
+    {
+      "start": 409,
+      "end": 416,
+      "text": "How to overcome the unsuccessful application development problem? We need to use the correct"
+    },
+    {
+      "start": 416,
+      "end": 425,
+      "text": "architecture, (i.e. MVC, Layered, 3-tier, MVP, and so on) as per the project requirements."
+    },
+    {
+      "start": 425,
+      "end": 431,
+      "text": "As a developer, we need to follow the design principles, i.e. solid principles."
+    },
+    {
+      "start": 431,
+      "end": 437,
+      "text": "Again, we need to choose the correct design patterns as per the project requirements."
+    },
+    {
+      "start": 437,
+      "end": 444,
+      "text": "Introduction to solid design principles in C-sharp. The solid design principles are"
+    },
+    {
+      "start": 444,
+      "end": 448,
+      "text": "basically used to manage most of the software design problems that generally as a developer"
+    },
+    {
+      "start": 448,
+      "end": 454,
+      "text": "we face in our day-to-day programming. Solid principles represent five design principles"
+    },
+    {
+      "start": 454,
+      "end": 461,
+      "text": "that basically used to make the software designs more understandable, flexible, and maintainable."
+    },
+    {
+      "start": 461,
+      "end": 468,
+      "text": "Solid acronym: Okay, this is important. Usually, nowadays, in the job interviews,"
+    },
+    {
+      "start": 468,
+      "end": 475,
+      "text": "they are asking you what does solid mean. They are asking you to explain each one of these"
+    },
+    {
+      "start": 475,
+      "end": 485,
+      "text": "design principles. I have been asked actually. And so let's try to memorize and understand them."
+    },
+    {
+      "start": 485,
+      "end": 490,
+      "text": "S stands for the single responsibility principle, which is also known as SRP. Okay,"
+    },
+    {
+      "start": 490,
+      "end": 498,
+      "text": "don't worry that I will explain each one of these principles with details."
+    },
+    {
+      "start": 498,
+      "end": 504,
+      "text": "O stands for the open-closed principle, which is also known as OSP."
+    },
+    {
+      "start": 504,
+      "end": 510,
+      "text": "L stands for the Liskov substitution principle, which is also known as LSP."
+    },
+    {
+      "start": 510,
+      "end": 516,
+      "text": "I stand for the interface segregation principle, which is also known as ISP."
+    },
+    {
+      "start": 516,
+      "end": 522,
+      "text": "D stands for dependency inversion principle, which is also known as DIP."
+    },
+    {
+      "start": 522,
+      "end": 527,
+      "text": "What are the advantages of using solid design principles in C-sharp?"
+    },
+    {
+      "start": 527,
+      "end": 534,
+      "text": "We will get the following advantages of using solid design principles in C-sharp. Achieve the"
+    },
+    {
+      "start": 534,
+      "end": 542,
+      "text": "reduction in complexity of the code. Increase readability, extensibility, and maintenance."
+    },
+    {
+      "start": 542,
+      "end": 551,
+      "text": "Reduce error and implement reusability. Achieve better testability. Reduce tight coupling. Okay,"
+    },
+    {
+      "start": 551,
+      "end": 558,
+      "text": "so actually we can say that each one of these is matching these ones. The first"
+    },
+    {
+      "start": 558,
+      "end": 563,
+      "text": "one achieves reduction in complexity of the code with single responsibility, because each"
+    },
+    {
+      "start": 563,
+      "end": 571,
+      "text": "class is responsible for only one thing. Okay, one job, and it reduces complexity. You see,"
+    },
+    {
+      "start": 571,
+      "end": 579,
+      "text": "open-closed principle increases readability, extensibility, and maintenance, because our"
+    },
+    {
+      "start": 579,
+      "end": 589,
+      "text": "code will be closed to modify, but it will be open to extend, and with Liskov substitution"
+    },
+    {
+      "start": 589,
+      "end": 595,
+      "text": "principle, we will reduce error and implement reusability. It will allow us to reuse our code"
+    },
+    {
+      "start": 595,
+      "end": 601,
+      "text": "as much as possible with easiness, and with interface segregation principle, we will achieve"
+    },
+    {
+      "start": 601,
+      "end": 609,
+      "text": "better testability, and with dependency inversion principle, we will reduce tight coupling. Okay,"
+    },
+    {
+      "start": 609,
+      "end": 615,
+      "text": "so let's start programming with single responsibility principle."
+    },
+    {
+      "start": 615,
+      "end": 624,
+      "text": "Okay, so let's quickly read what does it do, what is the meaning of it."
+    },
+    {
+      "start": 624,
+      "end": 631,
+      "text": "What is the single responsibility principle in C#? The single responsibility principle"
+    },
+    {
+      "start": 631,
+      "end": 637,
+      "text": "in C# states that each software module or class should have only one reason to change."
+    },
+    {
+      "start": 637,
+      "end": 644,
+      "text": "In other words, we can say that each module or class should have only one responsibility to do."
+    },
+    {
+      "start": 644,
+      "end": 649,
+      "text": "So we need to design the software in such a way that everything in a class or module should be"
+    },
+    {
+      "start": 649,
+      "end": 656,
+      "text": "related to a single responsibility. That does not mean your class should contain only one method or"
+    },
+    {
+      "start": 656,
+      "end": 661,
+      "text": "property, you can have multiple members, methods, or properties, as long as they are related to a"
+    },
+    {
+      "start": 661,
+      "end": 669,
+      "text": "single responsibility or functionality. So with the help of SRP in C-sharp, the classes become"
+    },
+    {
+      "start": 669,
+      "end": 675,
+      "text": "smaller and cleaner and thus easier to maintain. Okay, so you see why it is becoming easier to"
+    },
+    {
+      "start": 675,
+      "end": 682,
+      "text": "maintain. So let's start with coding. The first example is the opposite of single responsibility."
+    },
+    {
+      "start": 682,
+      "end": 692,
+      "text": "Assume that we have invoice class. Let's start implementing it. All right. Okay,"
+    },
+    {
+      "start": 692,
+      "end": 708,
+      "text": "so the first example will be an example that violates single responsibility principle."
+    },
+    {
+      "start": 708,
+      "end": 718,
+      "text": "Okay. By the way, I have written this correctly, I think. Okay, let's"
+    },
+    {
+      "start": 718,
+      "end": 733,
+      "text": "make it like this. Okay, example that violates single responsibility. Okay."
+    },
+    {
+      "start": 733,
+      "end": 751,
+      "text": "All right. So let's add a class. I'm going to add single responsibility violation class."
+    },
+    {
+      "start": 751,
+      "end": 762,
+      "text": "And I will copy-paste the code here. All right."
+    },
+    {
+      "start": 762,
+      "end": 771,
+      "text": "Okay, so what do we have? Let's analyze it. We have a class invoice. It has a"
+    },
+    {
+      "start": 771,
+      "end": 783,
+      "text": "long invoice amount. We have daytime invoice date. They are, as you can see, attributes."
+    },
+    {
+      "start": 783,
+      "end": 791,
+      "text": "Okay, and we have add invoice method. You see it in add invoice method. We are also sending"
+    },
+    {
+      "start": 791,
+      "end": 799,
+      "text": "an email. Okay. And if if an error happens, we are also logging the error. So this method"
+    },
+    {
+      "start": 799,
+      "end": 818,
+      "text": "actually doing three separate things. With direct implementation, we have delete invoice method."
+    },
+    {
+      "start": 818,
+      "end": 831,
+      "text": "Which also logs, as you can see here, and we have send invoice email. All right."
+    },
+    {
+      "start": 831,
+      "end": 847,
+      "text": "And okay. Okay, so with this way, we are violating our principle. Why? Because we are doing three"
+    },
+    {
+      "start": 847,
+      "end": 857,
+      "text": "separate things in a single class like this. Okay, let me show single responsibility violation. Okay."
+    },
+    {
+      "start": 857,
+      "end": 865,
+      "text": "And"
+    },
+    {
+      "start": 865,
+      "end": 884,
+      "text": "here we are just calling. Okay, these are not public or. Okay. We need to generate."
+    },
+    {
+      "start": 884,
+      "end": 893,
+      "text": "One second. Okay, we don't need actually this."
+    },
+    {
+      "start": 893,
+      "end": 906,
+      "text": "Like this. Violated invoice or let's say incorrect invoice."
+    },
+    {
+      "start": 906,
+      "end": 916,
+      "text": "And incorrect invoice. Add invoice. Okay, like this. So this usage is not the correct way. Okay."
+    },
+    {
+      "start": 916,
+      "end": 926,
+      "text": "How then if it is incorrect, then how can we fix this? To fix this, we need to separate the tasks"
+    },
+    {
+      "start": 926,
+      "end": 938,
+      "text": "that each the task here inside here into different classes. Okay, so first let's start adding with"
+    },
+    {
+      "start": 938,
+      "end": 946,
+      "text": "a logger system. That login logger class will handle the logging if an error happens. Okay."
+    },
+    {
+      "start": 946,
+      "end": 952,
+      "text": "So to adding the logger system, I will just copy and paste this. You see,"
+    },
+    {
+      "start": 952,
+      "end": 959,
+      "text": "all of these can be inside the parent class, but they will have different subclasses names."
+    },
+    {
+      "start": 959,
+      "end": 966,
+      "text": "So we are separating the concern. I mean, they can be inside this same CS file. Or you could"
+    },
+    {
+      "start": 966,
+      "end": 975,
+      "text": "also do you could also insert different CS files as well. Maybe we should add"
+    },
+    {
+      "start": 975,
+      "end": 985,
+      "text": "different CS files so it will be easier to manage. So let's add a logger CS file. Okay,"
+    },
+    {
+      "start": 985,
+      "end": 993,
+      "text": "in parent class logger, so I will just change it."
+    },
+    {
+      "start": 993,
+      "end": 1003,
+      "text": "Like this. Okay, so we have an interface and with interface we define which methods this inheriting"
+    },
+    {
+      "start": 1003,
+      "end": 1011,
+      "text": "class or yes, inheriting class should have. So we have a logger class that uses interface iLogger"
+    },
+    {
+      "start": 1011,
+      "end": 1018,
+      "text": "and inside we are constructing the methods. We have constructor, we have info method,"
+    },
+    {
+      "start": 1018,
+      "end": 1025,
+      "text": "we have debug method and we have error method. You can fill anything inside here. The purpose of this"
+    },
+    {
+      "start": 1025,
+      "end": 1034,
+      "text": "lecture to demonstrate how to do proper solid design principles following programming. So we"
+    },
+    {
+      "start": 1034,
+      "end": 1046,
+      "text": "also need to now modify our code. Oh, we also need to add another class for mail messaging. Okay."
+    },
+    {
+      "start": 1046,
+      "end": 1054,
+      "text": "So let's add a mail sender class."
+    },
+    {
+      "start": 1054,
+      "end": 1064,
+      "text": "All right, let's name it as mail sender. And inside here, make it as"
+    },
+    {
+      "start": 1064,
+      "end": 1070,
+      "text": "public class mail sender. You see mail sender has only one purpose and it is send email."
+    },
+    {
+      "start": 1070,
+      "end": 1080,
+      "text": "All right. Okay, now finally we can modify our invoice class properly to be following solid"
+    },
+    {
+      "start": 1080,
+      "end": 1089,
+      "text": "design principles. And for that, okay, let's add another button. You know, you can fill"
+    },
+    {
+      "start": 1089,
+      "end": 1110,
+      "text": "anything inside these methods. Okay, and let's call it as proper single responsibility. Okay."
+    },
+    {
+      "start": 1110,
+      "end": 1117,
+      "text": "All right, so I am going to add another class and I will say proper invoice."
+    },
+    {
+      "start": 1117,
+      "end": 1123,
+      "text": "Okay, let's name it as proper invoice."
+    },
+    {
+      "start": 1123,
+      "end": 1132,
+      "text": "Okay, we can leave it as internal as well for the demo and let's copy and paste code."
+    },
+    {
+      "start": 1132,
+      "end": 1143,
+      "text": "Okay, so I also need to change the constructor name. All right. So what is the difference in"
+    },
+    {
+      "start": 1143,
+      "end": 1157,
+      "text": "this case? In this case, you see, we have a logger and mail sender as injection dependency injection."
+    },
+    {
+      "start": 1157,
+      "end": 1165,
+      "text": "Actually, not this. Okay. And then we use those initialized objects"
+    },
+    {
+      "start": 1165,
+      "end": 1177,
+      "text": "to add info or send email. Okay, you see, if an error occurs, then we are"
+    },
+    {
+      "start": 1177,
+      "end": 1187,
+      "text": "using the error method like here. All right. And why does it show error?"
+    },
+    {
+      "start": 1187,
+      "end": 1197,
+      "text": "Okay, because I need to send it like this. And in the other case, we also modify it like this."
+    },
+    {
+      "start": 1197,
+      "end": 1203,
+      "text": "You see, instead of sending email directly inside in the first case."
+    },
+    {
+      "start": 1203,
+      "end": 1211,
+      "text": "In the violation method. In the violation method methodology, we were sending mail directly like"
+    },
+    {
+      "start": 1211,
+      "end": 1217,
+      "text": "this. The code was also written in the same class and we were also logging the errors like"
+    },
+    {
+      "start": 1217,
+      "end": 1225,
+      "text": "this. However, now we have separate classes for each task. We have mail sender class and we have"
+    },
+    {
+      "start": 1225,
+      "end": 1236,
+      "text": "file logger. Okay. And now we can use each one of them. So if we change anything in these separate"
+    },
+    {
+      "start": 1236,
+      "end": 1248,
+      "text": "classes that it won't affect anything in our application workflow runtime. This is a single"
+    },
+    {
+      "start": 1248,
+      "end": 1258,
+      "text": "responsibility principle. And let's see if the author of this article said anything."
+    },
+    {
+      "start": 1258,
+      "end": 1267,
+      "text": "Okay. As you can see, the invoice class delegating the logging activity to the logger class."
+    },
+    {
+      "start": 1267,
+      "end": 1273,
+      "text": "In the same way, delegate the email sending activity to the mail sender class."
+    },
+    {
+      "start": 1273,
+      "end": 1278,
+      "text": "Now the invoice class now only concentrates on invoice related activities."
+    },
+    {
+      "start": 1278,
+      "end": 1290,
+      "text": "All right, now we can move to the next principle, which is open-closed principle."
+    },
+    {
+      "start": 1290,
+      "end": 1295,
+      "text": "What is the open-closed principle in C-sharp?"
+    },
+    {
+      "start": 1295,
+      "end": 1301,
+      "text": "The open-closed principle states that software entities such as modules, classes, functions,"
+    },
+    {
+      "start": 1301,
+      "end": 1306,
+      "text": "etc. should be open for extension, but closed for modification."
+    },
+    {
+      "start": 1306,
+      "end": 1313,
+      "text": "Let us understand the above definition in simple words. Here we need to understand two things."
+    },
+    {
+      "start": 1313,
+      "end": 1319,
+      "text": "The first thing is open for extension and the second thing is closed for modification."
+    },
+    {
+      "start": 1319,
+      "end": 1325,
+      "text": "The open for extension means we need to design the software modules / classes in such a way"
+    },
+    {
+      "start": 1325,
+      "end": 1331,
+      "text": "that the new responsibilities or functionalities should be added easily when new requirements come."
+    },
+    {
+      "start": 1331,
+      "end": 1337,
+      "text": "On the other hand, closed for modification means we should not modify the class / module until we"
+    },
+    {
+      "start": 1337,
+      "end": 1344,
+      "text": "find some bugs. The reason for this is we have already developed a class / module and it has"
+    },
+    {
+      "start": 1344,
+      "end": 1349,
+      "text": "gone through the unit testing phase. So we should not have to change this as it affects"
+    },
+    {
+      "start": 1349,
+      "end": 1356,
+      "text": "the existing functionalities. In simple words, we can say that we should develop one module / class"
+    },
+    {
+      "start": 1356,
+      "end": 1366,
+      "text": "in such a way that it should allow its behavior to be extended without altering its source code."
+    },
+    {
+      "start": 1366,
+      "end": 1374,
+      "text": "Implementation guidelines for the open-closed principle, OCP, in C-sharp. The easiest way"
+    },
+    {
+      "start": 1374,
+      "end": 1379,
+      "text": "to implement the open-closed principle in C-sharp is to add the new functionalities"
+    },
+    {
+      "start": 1379,
+      "end": 1385,
+      "text": "by creating new derived classes which should be inherited from the original base class."
+    },
+    {
+      "start": 1385,
+      "end": 1393,
+      "text": "Another way is to allow the client to access the original class with an abstract interface."
+    },
+    {
+      "start": 1393,
+      "end": 1398,
+      "text": "So, at any given point of time when there is a change in requirement or any new requirement"
+    },
+    {
+      "start": 1398,
+      "end": 1402,
+      "text": "comes then instead of touching the existing functionality, it's always better and suggested"
+    },
+    {
+      "start": 1402,
+      "end": 1408,
+      "text": "to create new derived classes and leave the original class implementation as it is. Okay,"
+    },
+    {
+      "start": 1408,
+      "end": 1416,
+      "text": "so this is the key issue, the key point. Whenever you need a new functionality, then you shouldn't"
+    },
+    {
+      "start": 1416,
+      "end": 1425,
+      "text": "change the existing implementation. You should extend it and then implement that new feature with"
+    },
+    {
+      "start": 1425,
+      "end": 1433,
+      "text": "that extension. Okay, this is really important, the key part of the open-closed principle."
+    },
+    {
+      "start": 1433,
+      "end": 1440,
+      "text": "By the way, in an interview I was asked what is open-closed principle and I was asked to explain"
+    },
+    {
+      "start": 1440,
+      "end": 1448,
+      "text": "it, so this is really important. Problems of not following the open-closed principle in C-sharp."
+    },
+    {
+      "start": 1448,
+      "end": 1453,
+      "text": "If you are not following the open-closed principle during the application development process,"
+    },
+    {
+      "start": 1453,
+      "end": 1460,
+      "text": "then you may end up your application development with the following problems. If you allow a class"
+    },
+    {
+      "start": 1460,
+      "end": 1465,
+      "text": "or function to add new logic then as a developer you need to test the entire functionalities which"
+    },
+    {
+      "start": 1465,
+      "end": 1471,
+      "text": "include the old functionalities as well as new functionalities of the application."
+    },
+    {
+      "start": 1471,
+      "end": 1477,
+      "text": "As a developer, it is also your responsibility to tell the QA, quality assurance, team about"
+    },
+    {
+      "start": 1477,
+      "end": 1481,
+      "text": "the changes in advance so that they can prepare themselves in advance for regression testing"
+    },
+    {
+      "start": 1481,
+      "end": 1487,
+      "text": "along with the new feature testing. If you are not following the open-closed principle,"
+    },
+    {
+      "start": 1487,
+      "end": 1492,
+      "text": "then it also breaks the single responsibility principle as the class or module is going to"
+    },
+    {
+      "start": 1492,
+      "end": 1498,
+      "text": "perform multiple responsibilities. If you are implementing all the functionalities in"
+    },
+    {
+      "start": 1498,
+      "end": 1506,
+      "text": "a single class, then the maintenance of the class becomes very difficult."
+    },
+    {
+      "start": 1506,
+      "end": 1512,
+      "text": "Because of the above key points, we need to follow the open-closed principle in C-sharp"
+    },
+    {
+      "start": 1512,
+      "end": 1518,
+      "text": "while developing the application. Okay, so let's start coding it."
+    },
+    {
+      "start": 1518,
+      "end": 1523,
+      "text": "The first example will be an example that"
+    },
+    {
+      "start": 1523,
+      "end": 1549,
+      "text": "breaks the open-closed principle. Let's name it as example breaks open-closed principle. Alright,"
+    },
+    {
+      "start": 1549,
+      "end": 1572,
+      "text": "let's copy and paste the code."
+    },
+    {
+      "start": 1572,
+      "end": 1585,
+      "text": "So I'm going to add another class breaks open-closed."
+    },
+    {
+      "start": 1585,
+      "end": 1592,
+      "text": "Okay, so let's check it out. And what does that mean? We have invoice class"
+    },
+    {
+      "start": 1592,
+      "end": 1598,
+      "text": "and that invoice class has get invoice discount, which takes two parameters,"
+    },
+    {
+      "start": 1598,
+      "end": 1603,
+      "text": "which is amount and the invoice type. So according to the invoice type,"
+    },
+    {
+      "start": 1603,
+      "end": 1616,
+      "text": "we are returning the discount amount. And what is wrong here? You see that this method"
+    },
+    {
+      "start": 1616,
+      "end": 1626,
+      "text": "is doing different tasks based on the invoice type. Okay, so if I want to add another invoice"
+    },
+    {
+      "start": 1626,
+      "end": 1634,
+      "text": "type here, let's say extra invoice, then what do I need to do for implementation? For implementation,"
+    },
+    {
+      "start": 1634,
+      "end": 1644,
+      "text": "then I need to add more else if like this. And you see as I add more invoice types,"
+    },
+    {
+      "start": 1644,
+      "end": 1653,
+      "text": "then I need to modify this existing class further. And this totally breaks open-closed"
+    },
+    {
+      "start": 1653,
+      "end": 1661,
+      "text": "principle because I am modifying the existing class method for extending its functionality."
+    },
+    {
+      "start": 1661,
+      "end": 1670,
+      "text": "Okay, and this breaks the open-closed principle. And as explained in the article,"
+    },
+    {
+      "start": 1670,
+      "end": 1679,
+      "text": "this forces us to retest all of the functionality and report to the quality assurance team and"
+    },
+    {
+      "start": 1679,
+      "end": 1686,
+      "text": "other things. So I need to modify this in a way that it won't break it anymore."
+    },
+    {
+      "start": 1686,
+      "end": 1710,
+      "text": "Let's make example of this in our application. Okay,"
+    },
+    {
+      "start": 1710,
+      "end": 1721,
+      "text": "now let's fix it in a way that it won't break our functionality. I mean the open-closed principle."
+    },
+    {
+      "start": 1721,
+      "end": 1745,
+      "text": "Okay, let's say proper open-closed principle."
+    },
+    {
+      "start": 1745,
+      "end": 1752,
+      "text": "So what do we need to do is we need to generate a base class and extend it. In this case, it will be"
+    },
+    {
+      "start": 1752,
+      "end": 1765,
+      "text": "like this. Let's copy paste and analyze it. Let's add another class and name as proper open-closed."
+    },
+    {
+      "start": 1765,
+      "end": 1776,
+      "text": "Okay, so now we have a base class as invoice and this invoice class has a virtual method. Virtual"
+    },
+    {
+      "start": 1776,
+      "end": 1787,
+      "text": "methods can be overridden by the inheriting classes and it has a get invoice discount"
+    },
+    {
+      "start": 1787,
+      "end": 1797,
+      "text": "and double amount. Okay, and it's just deducts 10 point from the amount and return it. Then we have"
+    },
+    {
+      "start": 1797,
+      "end": 1805,
+      "text": "final invoice, which has a get invoice discount method and it overrides the base method with"
+    },
+    {
+      "start": 1805,
+      "end": 1814,
+      "text": "double amount. Then it gets the base. It calls the base get invoice and minus 50. This is the"
+    },
+    {
+      "start": 1814,
+      "end": 1823,
+      "text": "final invoice. You see, these are the actual invoice types that we have in. Let me show again."
+    },
+    {
+      "start": 1823,
+      "end": 1830,
+      "text": "Okay, here we had final invoice, which was deducting 100 percent."
+    },
+    {
+      "start": 1830,
+      "end": 1838,
+      "text": "And we had proposed it, which was deducting 50 and we had extra invoice, which was deducting 75. So"
+    },
+    {
+      "start": 1838,
+      "end": 1847,
+      "text": "for final invoice, we need to deduct 90 actually to make it equal and for proper proposed invoice,"
+    },
+    {
+      "start": 1847,
+      "end": 1857,
+      "text": "it is minus 50. Yeah, this is correct. And okay, by the way, when we provide amount. Okay."
+    },
+    {
+      "start": 1857,
+      "end": 1878,
+      "text": "Yes, it's true. And there is a recurring invoice. Okay, let's fix this in this case."
+    },
+    {
+      "start": 1878,
+      "end": 1888,
+      "text": "Yeah, now fix it. It is minus 30. Let's make it minus 65. Okay. So you see, this is how"
+    },
+    {
+      "start": 1888,
+      "end": 1899,
+      "text": "we are extending the functionality of the class with inheritance. Okay. I can add so many other"
+    },
+    {
+      "start": 1899,
+      "end": 1909,
+      "text": "new invoice types here like super invoice. Okay. And I can say that just minus five."
+    },
+    {
+      "start": 1909,
+      "end": 1915,
+      "text": "Okay. So it is totally up to you to extend it. Now it looks much better. It is easier to read."
+    },
+    {
+      "start": 1915,
+      "end": 1924,
+      "text": "It is easier to manage and it won't break our existing code. It won't require retesting and"
+    },
+    {
+      "start": 1924,
+      "end": 1933,
+      "text": "validating our existing code because it is just extending the base class. Okay. And let's make"
+    },
+    {
+      "start": 1933,
+      "end": 1948,
+      "text": "an example call of that. By the way, this is not valid anymore. Yeah. In this case, proper. Okay."
+    },
+    {
+      "start": 1948,
+      "end": 1960,
+      "text": "So you see, now I can define each one of them. Let's say recurring invoice, recurring invoice."
+    },
+    {
+      "start": 1960,
+      "end": 1969,
+      "text": "And then just I can say get invoice discount with something like this. Okay."
+    },
+    {
+      "start": 1969,
+      "end": 1979,
+      "text": "All right. And yeah, they all made an example such that they."
+    },
+    {
+      "start": 1979,
+      "end": 1983,
+      "text": "Now the invoice class is closed for modification,"
+    },
+    {
+      "start": 1983,
+      "end": 1988,
+      "text": "but it is open for the extension as it allows creating new classes deriving from the invoice"
+    },
+    {
+      "start": 1988,
+      "end": 1995,
+      "text": "class, which clearly follows the open closed principle in C sharp. In the next article. Okay."
+    },
+    {
+      "start": 1995,
+      "end": 2007,
+      "text": "So let's move to Liskov substitution principle and let's just read its definition. All right. Okay."
+    },
+    {
+      "start": 2007,
+      "end": 2015,
+      "text": "What is the Liskov substitution principle in C sharp? The Liskov substitution principle is"
+    },
+    {
+      "start": 2015,
+      "end": 2021,
+      "text": "a substitutability principle in object oriented programming language. This principle states that"
+    },
+    {
+      "start": 2021,
+      "end": 2029,
+      "text": "if S is a subtype of T, then objects of type T should be replaced with the objects of type S."
+    },
+    {
+      "start": 2029,
+      "end": 2035,
+      "text": "In simple words we can say that, when we have a base class and child class relationships i.e.,"
+    },
+    {
+      "start": 2035,
+      "end": 2040,
+      "text": "inheritance relationships, then, if we can successfully replace the object / instance"
+    },
+    {
+      "start": 2040,
+      "end": 2045,
+      "text": "of a parent class with an object / instance of the child class, without affecting the"
+    },
+    {
+      "start": 2045,
+      "end": 2051,
+      "text": "behavior of the base class instance, then it is said to be in Liskov substitution principle."
+    },
+    {
+      "start": 2051,
+      "end": 2056,
+      "text": "If you are not getting this point properly, don't worry, we will see some real time examples to"
+    },
+    {
+      "start": 2056,
+      "end": 2065,
+      "text": "understand this concept. For example, a father is a teacher whereas his son is a doctor. So here,"
+    },
+    {
+      "start": 2065,
+      "end": 2071,
+      "text": "in this case, the son can't simply replace his father even though both belong to the same family."
+    },
+    {
+      "start": 2071,
+      "end": 2098,
+      "text": "Okay, so let's make an example. First, we will make an example that violates Liskov's principle."
+    },
+    {
+      "start": 2098,
+      "end": 2120,
+      "text": "Alright, so to demonstrate a violation of Liskov's principle, I will just add a class here."
+    },
+    {
+      "start": 2120,
+      "end": 2128,
+      "text": "Okay, and we have two classes. The first class is apple and the second class is orange. You know,"
+    },
+    {
+      "start": 2128,
+      "end": 2140,
+      "text": "apples and oranges are totally different things. So, we shouldn't be able to define apple"
+    },
+    {
+      "start": 2140,
+      "end": 2152,
+      "text": "as an orange and get its color. Okay, this is a violation. Let's see what does that mean."
+    },
+    {
+      "start": 2152,
+      "end": 2163,
+      "text": "Okay, so let's define first, okay, Liskov violation, apple dot, okay, apple,"
+    },
+    {
+      "start": 2163,
+      "end": 2183,
+      "text": "and let's see, MessageBox.Show apple, and let's say, apple color. One second, sorry about that."
+    },
+    {
+      "start": 2183,
+      "end": 2204,
+      "text": "And let's define orange. Okay, this will be an orange. Let's say orange color."
+    },
+    {
+      "start": 2204,
+      "end": 2208,
+      "text": "And now I am going to define"
+    },
+    {
+      "start": 2208,
+      "end": 2216,
+      "text": "an apple from orange type. Okay, what does that mean? It means that something like this."
+    },
+    {
+      "start": 2216,
+      "end": 2235,
+      "text": "Let's say apple, and let's get its color. Okay, apple orange color. Okay, orange type apple color."
+    },
+    {
+      "start": 2235,
+      "end": 2243,
+      "text": "So, what we want in this case is to get the type of, get the color of orange, not the,"
+    },
+    {
+      "start": 2243,
+      "end": 2250,
+      "text": "I mean to get the type of apple, not the orange. Because this is apple type and orange can't"
+    },
+    {
+      "start": 2250,
+      "end": 2258,
+      "text": "replace it. However, in this case, we are going to get the color of orange instead of apple. Okay,"
+    },
+    {
+      "start": 2258,
+      "end": 2266,
+      "text": "so let's run our application to verify. We have apple color red, we have orange color red, and"
+    },
+    {
+      "start": 2266,
+      "end": 2275,
+      "text": "we have orange type color orange. Why do we have an error here? Let's fix it. Okay, now it will be,"
+    },
+    {
+      "start": 2275,
+      "end": 2282,
+      "text": "okay, apple color red, orange color orange, and we have orange type apple color orange. And"
+    },
+    {
+      "start": 2282,
+      "end": 2291,
+      "text": "this is the violation of Liskov principle. Why? Because, as you can see in the above example,"
+    },
+    {
+      "start": 2291,
+      "end": 2298,
+      "text": "apple is the base class and orange is the child class i.e. there is a parent-child relationship."
+    },
+    {
+      "start": 2298,
+      "end": 2303,
+      "text": "So, we can store the child class object in the parent reference variable i.e. apple"
+    },
+    {
+      "start": 2303,
+      "end": 2308,
+      "text": "apple equals new orange, and when we call the get color i.e. apple dot get color,"
+    },
+    {
+      "start": 2308,
+      "end": 2313,
+      "text": "then we are getting the color of the orange not the color of apple. That means once the"
+    },
+    {
+      "start": 2313,
+      "end": 2320,
+      "text": "child object is replaced i.e. apple storing the orange object, the behavior is also changed. Okay,"
+    },
+    {
+      "start": 2320,
+      "end": 2329,
+      "text": "this is the key issue. The behavior is changed and this is violation of Liskov substitution"
+    },
+    {
+      "start": 2329,
+      "end": 2337,
+      "text": "principle. This is against the LSP principle. The Liskov substitution principle in C sharp states"
+    },
+    {
+      "start": 2337,
+      "end": 2343,
+      "text": "that even the child object is replaced with the parent, the behavior should not be changed. So,"
+    },
+    {
+      "start": 2343,
+      "end": 2349,
+      "text": "in this case, if we are getting the color of apple instead of orange, then it follows the Liskov"
+    },
+    {
+      "start": 2349,
+      "end": 2354,
+      "text": "substitution principle. So if we were seeing the color of apple then it would be following"
+    },
+    {
+      "start": 2354,
+      "end": 2361,
+      "text": "the Liskov substitution principle. That means there is some issue with our software design."
+    },
+    {
+      "start": 2361,
+      "end": 2365,
+      "text": "Let us see how to overcome the design issue and makes the application follow"
+    },
+    {
+      "start": 2365,
+      "end": 2379,
+      "text": "Liskov substitution principle. Okay, so let us make the proper example."
+    },
+    {
+      "start": 2379,
+      "end": 2395,
+      "text": "Okay, I will name it as Liskov."
+    },
+    {
+      "start": 2395,
+      "end": 2432,
+      "text": "All right, and let's add a new class as here proper Liskov. And let's copy and paste the code."
+    },
+    {
+      "start": 2432,
+      "end": 2440,
+      "text": "Okay, so let's check out the difference. So now we have an abstract class which is fruit. So in"
+    },
+    {
+      "start": 2440,
+      "end": 2448,
+      "text": "this abstract class, we have get color method and it is also abstract as you can see. So any"
+    },
+    {
+      "start": 2448,
+      "end": 2456,
+      "text": "class that inherits this abstract class has to define this method. So we have apple which has"
+    },
+    {
+      "start": 2456,
+      "end": 2466,
+      "text": "red and it is overriding the abstract class in the fruit abstract class abstract method in the in the"
+    },
+    {
+      "start": 2466,
+      "end": 2474,
+      "text": "abstract class of fruit and we have orange. You see, we didn't override the base class method. We"
+    },
+    {
+      "start": 2474,
+      "end": 2486,
+      "text": "overrided the abstract class method different than the first example. And now let's make our test"
+    },
+    {
+      "start": 2486,
+      "end": 2499,
+      "text": "in the same way. So this time it will be proper Liskov principle."
+    },
+    {
+      "start": 2499,
+      "end": 2504,
+      "text": "Okay, and you see now I am not able to define"
+    },
+    {
+      "start": 2504,
+      "end": 2513,
+      "text": "apple with the type of orange. Okay, so let's call this as fruit orange."
+    },
+    {
+      "start": 2513,
+      "end": 2521,
+      "text": "And it will be fruit orange and you see how it makes sense now."
+    },
+    {
+      "start": 2521,
+      "end": 2536,
+      "text": "Okay, fruit orange and fruit apple. Okay, yes, and now it is much more sense making and it will work"
+    },
+    {
+      "start": 2536,
+      "end": 2543,
+      "text": "correctly. Okay, apple color red, orange color orange, fruit orange color orange and fruit"
+    },
+    {
+      "start": 2543,
+      "end": 2553,
+      "text": "apple color red. As expected, working perfectly fine and it's now follows the Liskov principle."
+    },
+    {
+      "start": 2553,
+      "end": 2565,
+      "text": "Okay, now time to see interface segregation principle."
+    },
+    {
+      "start": 2565,
+      "end": 2572,
+      "text": "What is the interface segregation principle in C sharp? The interface segregation principle states"
+    },
+    {
+      "start": 2572,
+      "end": 2578,
+      "text": "that clients should not be forced to implement any methods they don't use. Rather than one fat"
+    },
+    {
+      "start": 2578,
+      "end": 2583,
+      "text": "interface, numerous little interfaces are preferred based on groups of methods with"
+    },
+    {
+      "start": 2583,
+      "end": 2591,
+      "text": "each interface serving one sub module. Let us break down the above definition into two parts."
+    },
+    {
+      "start": 2591,
+      "end": 2598,
+      "text": "First, no class should be forced to implement any methods of an interface they don't use."
+    },
+    {
+      "start": 2598,
+      "end": 2604,
+      "text": "Secondly, instead of creating large or you can say fat interfaces, create multiple smaller interfaces"
+    },
+    {
+      "start": 2604,
+      "end": 2609,
+      "text": "with the aim that the clients should only think about the methods that are of interest to them."
+    },
+    {
+      "start": 2609,
+      "end": 2617,
+      "text": "Sorry about that, it was my baby child, my daughter."
+    },
+    {
+      "start": 2617,
+      "end": 2625,
+      "text": "Okay, as per the single responsibility principle of solid like classes, interfaces also should have"
+    },
+    {
+      "start": 2625,
+      "end": 2631,
+      "text": "a single responsibility. That means we shouldn't force any class to implement any methods which"
+    },
+    {
+      "start": 2631,
+      "end": 2639,
+      "text": "they don't require. Okay, so you see how these principles are, let's say, tightly coupled. So"
+    },
+    {
+      "start": 2639,
+      "end": 2646,
+      "text": "one principle requires another principle and when you follow all of them, they are working like as"
+    },
+    {
+      "start": 2646,
+      "end": 2661,
+      "text": "a team. Okay, so let's start with a violation of interface segregation principle. All right."
+    },
+    {
+      "start": 2661,
+      "end": 2682,
+      "text": "Okay, let's call it as violation of interface segregation."
+    },
+    {
+      "start": 2682,
+      "end": 2703,
+      "text": "All right. And let's copy and paste our class. So let's add a new class first. Interface violation."
+    },
+    {
+      "start": 2703,
+      "end": 2714,
+      "text": "And here, first, we have public interface, I printer tasks. Okay, and it defines four methods."
+    },
+    {
+      "start": 2714,
+      "end": 2726,
+      "text": "We can define this abstract class method like this return. Okay, let's say \"white\". Okay, this will"
+    },
+    {
+      "start": 2726,
+      "end": 2735,
+      "text": "work. By the way, I need to. If I make it a method like this, I have to mark it as virtual so that it"
+    },
+    {
+      "start": 2735,
+      "end": 2745,
+      "text": "can it can be overridden. If I make it abstract like this, then I can't it can't have a body."
+    },
+    {
+      "start": 2745,
+      "end": 2754,
+      "text": "Okay, so you can define body inside an abstract class with virtual methods that can be overridden."
+    },
+    {
+      "start": 2754,
+      "end": 2762,
+      "text": "Or you can make it abstract and it won't have a body. It won't have a body in method. Okay."
+    },
+    {
+      "start": 2762,
+      "end": 2772,
+      "text": "Okay, so for demonstration, let's also have another class here as"
+    },
+    {
+      "start": 2772,
+      "end": 2794,
+      "text": "abstract class with body having method. And let's say virtual get color."
+    },
+    {
+      "start": 2794,
+      "end": 2801,
+      "text": "Okay, so both methodology is fine. Okay, let's continue with our interface violation,"
+    },
+    {
+      "start": 2801,
+      "end": 2807,
+      "text": "interface principle violation. So we have I printer tasks and it has print, scan,"
+    },
+    {
+      "start": 2807,
+      "end": 2817,
+      "text": "fax and print duplex methods. Interfaces can have method implementation, but they can't have they"
+    },
+    {
+      "start": 2817,
+      "end": 2827,
+      "text": "can't have fields, data fields like public int. Okay, my property. Now it says that interfaces"
+    },
+    {
+      "start": 2827,
+      "end": 2837,
+      "text": "cannot contain instance fields. Okay, so this is also valid. Okay, let's return back to our topic."
+    },
+    {
+      "start": 2837,
+      "end": 2848,
+      "text": "So we have I printer tasks. And not only that, we have. Okay, let's see."
+    },
+    {
+      "start": 2848,
+      "end": 2856,
+      "text": "HP laser jet printer, which inherits I printer task interface. So interfaces"
+    },
+    {
+      "start": 2856,
+      "end": 2866,
+      "text": "are like blueprints and we have to implement each of the methods defined in the interface."
+    },
+    {
+      "start": 2866,
+      "end": 2872,
+      "text": "In the abstract class that we don't have to implement all of them. Actually, that was also"
+    },
+    {
+      "start": 2872,
+      "end": 2886,
+      "text": "another mistaken information that I have given. For example, let's say we have abstract get color."
+    },
+    {
+      "start": 2886,
+      "end": 2909,
+      "text": "And these methods. Have to implement them, but. We can also define a body for that method and. Now."
+    },
+    {
+      "start": 2909,
+      "end": 2915,
+      "text": "Oh, it was true, so in both cases we have to implement both. Okay,"
+    },
+    {
+      "start": 2915,
+      "end": 2925,
+      "text": "so let's just ignore that too. Okay, so I printer tasks is inherited with HP laser"
+    },
+    {
+      "start": 2925,
+      "end": 2934,
+      "text": "jet printer and now we are defining each one of the methods and. You see, we have print, scan,"
+    },
+    {
+      "start": 2934,
+      "end": 2941,
+      "text": "fax and print duplex. Each one of them, each one of the defined methods is also used here."
+    },
+    {
+      "start": 2941,
+      "end": 2952,
+      "text": "However, let's say I also have another class that inherits the I printer tasks. Interface and"
+    },
+    {
+      "start": 2952,
+      "end": 2959,
+      "text": "this is liquid inject printer and in liquid inject printer. We don't have fax method or print duplex."
+    },
+    {
+      "start": 2959,
+      "end": 2967,
+      "text": "Therefore, they are not implemented exception. They are throwing not implemented exception."
+    },
+    {
+      "start": 2967,
+      "end": 2973,
+      "text": "And this is a violation of interface segregation principle. Why? Because"
+    },
+    {
+      "start": 2973,
+      "end": 2985,
+      "text": "we are inheriting an interface. But we are not using all of the methods that it requires. Okay,"
+    },
+    {
+      "start": 2985,
+      "end": 2994,
+      "text": "so how can we fix this problem? We can fix this problem by. Splitting this interface into multiple"
+    },
+    {
+      "start": 2994,
+      "end": 3001,
+      "text": "interfaces and implementing necessary multiple interfaces in each class. Okay,"
+    },
+    {
+      "start": 3001,
+      "end": 3028,
+      "text": "so let's first define this example. Then move to the proper interface design. Okay, for example."
+    },
+    {
+      "start": 3028,
+      "end": 3041,
+      "text": "Okay, now fix this interface violation problem."
+    },
+    {
+      "start": 3041,
+      "end": 3063,
+      "text": "Okay, proper interface segregation."
+    },
+    {
+      "start": 3063,
+      "end": 3077,
+      "text": "Let's fix the name segregation, yes."
+    },
+    {
+      "start": 3077,
+      "end": 3106,
+      "text": "Okay. All right, so let's add another class. And see the example proper interface"
+    },
+    {
+      "start": 3106,
+      "end": 3128,
+      "text": "segregation. All right, let's copy paste. The fixed interface class implementations."
+    },
+    {
+      "start": 3128,
+      "end": 3137,
+      "text": "Okay, so we did split the IPrinter tasks in the first case in the first example into three"
+    },
+    {
+      "start": 3137,
+      "end": 3144,
+      "text": "interfaces. The first one is IPrinter tasks. It has print and scan. What does this mean?"
+    },
+    {
+      "start": 3144,
+      "end": 3153,
+      "text": "This means that every class that inherits IPrinter tasks interface will have these two methods. Okay,"
+    },
+    {
+      "start": 3153,
+      "end": 3160,
+      "text": "so these are the basic methods that every printer will have print and scan. Then we"
+    },
+    {
+      "start": 3160,
+      "end": 3168,
+      "text": "have I fax tasks, which means that whichever the class in inherits I fax tasks interface will have"
+    },
+    {
+      "start": 3168,
+      "end": 3175,
+      "text": "fax method and whichever the class that inherits I printer duplex tasks will have print duplex."
+    },
+    {
+      "start": 3175,
+      "end": 3181,
+      "text": "So since these are interfaces, we can have multiple interfaces inheritance. However,"
+    },
+    {
+      "start": 3181,
+      "end": 3189,
+      "text": "for abstract classes that you can have only one implementation."
+    },
+    {
+      "start": 3189,
+      "end": 3203,
+      "text": "Yes. Okay. For example, if we define two abstract classes, such as. Okay. And public abstract."
+    },
+    {
+      "start": 3203,
+      "end": 3216,
+      "text": "class ab2. Then our class can inherit only one of them. For example, it can inherit ab1. And"
+    },
+    {
+      "start": 3216,
+      "end": 3225,
+      "text": "it has to come before any interfaces like this. However, if I also add ab2 here."
+    },
+    {
+      "start": 3225,
+      "end": 3233,
+      "text": "Then it will say that the base class cannot have multiple base classes. I mean, the child class"
+    },
+    {
+      "start": 3233,
+      "end": 3241,
+      "text": "cannot have multiple base classes. However, it can have as many as interfaces as necessary."
+    },
+    {
+      "start": 3241,
+      "end": 3251,
+      "text": "Okay, so the HP laser jet printer will have both print, scan, fax and print duplex methods. All of"
+    },
+    {
+      "start": 3251,
+      "end": 3257,
+      "text": "them and the liquid inject printer will have only print and scan, which are the very basic functions"
+    },
+    {
+      "start": 3257,
+      "end": 3270,
+      "text": "of printers. Okay, so this is the corrected way, the proper way of interface segregation principle."
+    },
+    {
+      "start": 3270,
+      "end": 3274,
+      "text": "Okay, now time to move the last one."
+    },
+    {
+      "start": 3274,
+      "end": 3285,
+      "text": "The last principle in the solid design principles is what dependency inversion principle."
+    },
+    {
+      "start": 3285,
+      "end": 3289,
+      "text": "What is the dependency inversion principle in C sharp?"
+    },
+    {
+      "start": 3289,
+      "end": 3295,
+      "text": "The dependency inversion principle DIP states that high level modules / classes should not"
+    },
+    {
+      "start": 3295,
+      "end": 3301,
+      "text": "depend on low level modules / classes. Both should depend upon abstractions."
+    },
+    {
+      "start": 3301,
+      "end": 3310,
+      "text": "Secondly, abstractions should not depend upon details. Details should depend upon abstractions."
+    },
+    {
+      "start": 3310,
+      "end": 3314,
+      "text": "The most important point that you need to remember while developing real time applications,"
+    },
+    {
+      "start": 3314,
+      "end": 3322,
+      "text": "always to try to keep the high level module and low level module as loosely coupled as possible."
+    },
+    {
+      "start": 3322,
+      "end": 3326,
+      "text": "When a class knows about the design and implementation of another class,"
+    },
+    {
+      "start": 3326,
+      "end": 3332,
+      "text": "it raises the risk that if we do any changes to one class will break the other class. So we must"
+    },
+    {
+      "start": 3332,
+      "end": 3338,
+      "text": "keep these high level and low level modules / classes loosely coupled as much as possible."
+    },
+    {
+      "start": 3338,
+      "end": 3345,
+      "text": "To do that, we need to make both of them dependent on abstractions instead of knowing each other."
+    },
+    {
+      "start": 3345,
+      "end": 3355,
+      "text": "Okay, so let's start with an example to understand better. Okay. Okay,"
+    },
+    {
+      "start": 3355,
+      "end": 3361,
+      "text": "I'm adding a button."
+    },
+    {
+      "start": 3361,
+      "end": 3383,
+      "text": "Violation of dependency inversion."
+    },
+    {
+      "start": 3383,
+      "end": 3396,
+      "text": "Let's click and oh, we also need to fix this as proper Interface separation."
+    },
+    {
+      "start": 3396,
+      "end": 3415,
+      "text": "Okay. And then I can call. Okay, so let's add a new class for dependency inversion violation."
+    },
+    {
+      "start": 3415,
+      "end": 3423,
+      "text": "All right. And in here, let's copy and paste the code. Okay, we have a public"
+    },
+    {
+      "start": 3423,
+      "end": 3435,
+      "text": "class employee and it has four attributes, which are ID, name, department and salary."
+    },
+    {
+      "start": 3435,
+      "end": 3446,
+      "text": "And we have public class employee business logic. Okay. And we have public class data"
+    },
+    {
+      "start": 3446,
+      "end": 3465,
+      "text": "access factory. Let's paste it in above the employee data access and. Okay. We also have."
+    },
+    {
+      "start": 3465,
+      "end": 3481,
+      "text": "Okay, one second. Here. Yes. Now all is fixed. Okay."
+    },
+    {
+      "start": 3481,
+      "end": 3488,
+      "text": "So we have employee class, which holds the data of each employee. We have employee data access class,"
+    },
+    {
+      "start": 3488,
+      "end": 3495,
+      "text": "which implements the logic of accessing employee data. You see, it has a public"
+    },
+    {
+      "start": 3495,
+      "end": 3504,
+      "text": "method that returns employee data. It is named as get employee details. It takes ID of the employee."
+    },
+    {
+      "start": 3504,
+      "end": 3509,
+      "text": "Then it generates an employee, an example employee and returns it."
+    },
+    {
+      "start": 3509,
+      "end": 3515,
+      "text": "Okay. And we have two other classes, which are data access factory."
+    },
+    {
+      "start": 3515,
+      "end": 3525,
+      "text": "It has a public static method that returns a new instance of employee data access class."
+    },
+    {
+      "start": 3525,
+      "end": 3535,
+      "text": "Okay. We have employee business logic class, which implements employee data access."
+    },
+    {
+      "start": 3535,
+      "end": 3544,
+      "text": "Which uses employee data access and generates an instance of employee data access class in"
+    },
+    {
+      "start": 3544,
+      "end": 3559,
+      "text": "the constructor. And it returns the details. Okay. So how is this violating the dependency inversion?"
+    },
+    {
+      "start": 3559,
+      "end": 3569,
+      "text": "Okay. Let's read it to find out. Let us compare the above example with the dependency"
+    },
+    {
+      "start": 3569,
+      "end": 3575,
+      "text": "inversion principle in C sharp. As per the dependency inversion principle definition,"
+    },
+    {
+      "start": 3575,
+      "end": 3583,
+      "text": "a high level module should not depend on low level modules. Both should depend on the abstraction."
+    },
+    {
+      "start": 3583,
+      "end": 3589,
+      "text": "So first we need to figure out which one is the high level module class and which one is the"
+    },
+    {
+      "start": 3589,
+      "end": 3596,
+      "text": "low level module class. In our example, a high level module is a module that always depends on"
+    },
+    {
+      "start": 3596,
+      "end": 3603,
+      "text": "other modules. So in our example, the employee business logic class depends on employee data"
+    },
+    {
+      "start": 3603,
+      "end": 3609,
+      "text": "access class. So here the employee business logic class is the high level module and the employee"
+    },
+    {
+      "start": 3609,
+      "end": 3616,
+      "text": "data access class is the low level module. So as per the first rule of the dependency inversion"
+    },
+    {
+      "start": 3616,
+      "end": 3622,
+      "text": "principle in C sharp, the employee business logic class / module should not depend on the concrete"
+    },
+    {
+      "start": 3622,
+      "end": 3629,
+      "text": "employee data access class / module. Instead, both the classes should depend on abstraction."
+    },
+    {
+      "start": 3629,
+      "end": 3634,
+      "text": "The second rule of the dependency inversion principle state that abstractions should"
+    },
+    {
+      "start": 3634,
+      "end": 3639,
+      "text": "not depend on details. Details should depend on abstractions."
+    },
+    {
+      "start": 3639,
+      "end": 3647,
+      "text": "Before understanding this, let us first understand what is an abstraction. What is abstraction? In"
+    },
+    {
+      "start": 3647,
+      "end": 3654,
+      "text": "simple words, we can say that abstraction means something which is non concrete. So abstraction"
+    },
+    {
+      "start": 3654,
+      "end": 3659,
+      "text": "in programming means we need to create either an interface or abstract class which is non"
+    },
+    {
+      "start": 3659,
+      "end": 3664,
+      "text": "concrete so that we cannot create an instance of it. In our example, the employee business"
+    },
+    {
+      "start": 3664,
+      "end": 3671,
+      "text": "logic and employee data access are concrete classes that mean we can create objects of it."
+    },
+    {
+      "start": 3671,
+      "end": 3676,
+      "text": "As per the dependency inversion principle in C sharp, the employee business logic high"
+    },
+    {
+      "start": 3676,
+      "end": 3683,
+      "text": "level module should not depend on the concrete employee data access low level module class."
+    },
+    {
+      "start": 3683,
+      "end": 3688,
+      "text": "Both classes should depend on abstractions, meaning both classes should depend on either"
+    },
+    {
+      "start": 3688,
+      "end": 3695,
+      "text": "an interface or an abstract class. OK, so let's see how employee business logic is depending on"
+    },
+    {
+      "start": 3695,
+      "end": 3703,
+      "text": "concrete employee data access in our application. And we are right away seeing it. So you see,"
+    },
+    {
+      "start": 3703,
+      "end": 3713,
+      "text": "OK. OK, as you can see, it is dependent on the concrete instance of employee data access class"
+    },
+    {
+      "start": 3713,
+      "end": 3725,
+      "text": "with here. And that is a violation of dependency inversion principle. So we need to modify our"
+    },
+    {
+      "start": 3725,
+      "end": 3735,
+      "text": "logic with abstraction abstract classes or interfaces. Instead of depending on concrete"
+    },
+    {
+      "start": 3735,
+      "end": 3761,
+      "text": "instance of a class. OK, so let's make an example of this with violation. Actually,"
+    },
+    {
+      "start": 3761,
+      "end": 3769,
+      "text": "that's the point is yes."
+    },
+    {
+      "start": 3769,
+      "end": 3789,
+      "text": "Yes,"
+    },
+    {
+      "start": 3789,
+      "end": 3803,
+      "text": "OK, so let's also see the proper fixed version of the dependency inversion. Right,"
+    },
+    {
+      "start": 3803,
+      "end": 3815,
+      "text": "it will be proper dependency inversion."
+    },
+    {
+      "start": 3815,
+      "end": 3827,
+      "text": "OK, and let's add another class and name it as"
+    },
+    {
+      "start": 3827,
+      "end": 3839,
+      "text": "proper dependent version. OK, so how are we going to separate? We are going to separate it as"
+    },
+    {
+      "start": 3839,
+      "end": 3846,
+      "text": "an interface IEmployeeDataAccess which has employee get employee details method."
+    },
+    {
+      "start": 3846,
+      "end": 3854,
+      "text": "And we are going to have. OK, employee data access class which inherits IEmployeeDataAccess"
+    },
+    {
+      "start": 3854,
+      "end": 3873,
+      "text": "interface. We have data access factory which still has the same method and we have"
+    },
+    {
+      "start": 3873,
+      "end": 3890,
+      "text": "employee business logic. You see, in this case, it has a field of IEmployeeDataAccess. OK, and"
+    },
+    {
+      "start": 3890,
+      "end": 3904,
+      "text": "IEmployeeDataAccess is an interface. Therefore, it is using the interface instead of concrete"
+    },
+    {
+      "start": 3904,
+      "end": 3913,
+      "text": "instance of a class. So employee data access was a class. Therefore, this was a concrete instance."
+    },
+    {
+      "start": 3913,
+      "end": 3922,
+      "text": "However, in here we are just using the interface instead of a concrete instance of a class."
+    },
+    {
+      "start": 3922,
+      "end": 3935,
+      "text": "And this is the proper way of doing dependency inversion. OK,"
+    },
+    {
+      "start": 3935,
+      "end": 3941,
+      "text": "that's it. We have implemented the dependency inversion principle in our example where the"
+    },
+    {
+      "start": 3941,
+      "end": 3947,
+      "text": "high level module employee business logic and low level module employee data access depend"
+    },
+    {
+      "start": 3947,
+      "end": 3954,
+      "text": "on abstraction IEmployeeDataAccess. Also abstraction IEmployeeDataAccess"
+    },
+    {
+      "start": 3954,
+      "end": 3961,
+      "text": "does not depend on details employee data access, but details depend on abstraction."
+    },
+    {
+      "start": 3961,
+      "end": 3967,
+      "text": "Advantages of implementing the dependency inversion principle in C sharp."
+    },
+    {
+      "start": 3967,
+      "end": 3972,
+      "text": "Now the employee business logic and employee data access classes are loosely coupled classes"
+    },
+    {
+      "start": 3972,
+      "end": 3978,
+      "text": "because employee business logic does not depend on concrete employee data access class. Instead,"
+    },
+    {
+      "start": 3978,
+      "end": 3985,
+      "text": "it includes a reference of IEmployeeDataAccess interface. So now we can easily use another"
+    },
+    {
+      "start": 3985,
+      "end": 3994,
+      "text": "class that implements IEmployeeDataAccess with a different implementation. OK, this is it. And"
+    },
+    {
+      "start": 3994,
+      "end": 4022,
+      "text": "let's also make an example of this. Proper dependency inversion. And we have IEmployee logic."
+    },
+    {
+      "start": 4022,
+      "end": 4029,
+      "text": "And now when we run our application, it will compile."
+    },
+    {
+      "start": 4029,
+      "end": 4039,
+      "text": "OK, if you have any questions, you can join our Discord channel. Also,"
+    },
+    {
+      "start": 4039,
+      "end": 4045,
+      "text": "I will upload this into a GitHub repository and I will put the link of the repository in"
+    },
+    {
+      "start": 4045,
+      "end": 4052,
+      "text": "the description of the video. So make sure that you check it out. Thank you for watching. I hope"
+    },
+    {
+      "start": 4052,
+      "end": 4060,
+      "text": "you have enjoyed. Please make a comment and let me know what you think. Hopefully see you later."
+    }
+  ],
+  "text": "Hello everyone. I am Dr. Furkan Gözükara. Today I am going to explain to you what are solid design principles. I will compose a .NET Core 7 WPF project to demonstrate each one of the principles of the solid design in C-Sharp programming language. I believe that the best methodology for learning something is doing an actual programming example. The code written in this lecture will be uploaded to our public GitHub repository so that you can download and use it yourself. I will put the link of the repository in the description of the video. So let's start with composing our WPF project. You see I have clicked create a new project in Visual Studio Community Edition and I have filtered the result with WPF. There are two versions of WPF. The first one is WPF application which is .NET Core and there is also another version which is WPF of .NET Framework. .NET Framework is the older one and it is not updated anymore. So be careful with that. I am picking the WPF application with .NET Core and let's pick our folder name as solid design principles. I will pick the .NET 7 standard term support. Okay, so our application is starting. So let's quickly review and understand what are the solid design principles and why do we need them. Okay. Why do we need solid design principles? As a developer, we start developing applications using our experience and knowledge. But over time, the applications might arise bugs. We need to alter the application design for every change request or for a new feature request. After some time we might need to put a lot of effort, even for simple tasks, it might require the full working knowledge of the entire system. But we can't blame change or new feature requests as they are part of the software development. We can't stop them and refuse them either. So who is the culprit here? Obviously, it is the design of the application. Okay, this is so true. I have 13 years of software development experience and I assure you that you will have to fix and improve so many parts of your application after its initial release. You will encounter bugs and you will and you will get a new feature request. So if you design your application with following the state of art principles, then you will have less problems. Okay, this is why solid design principles is really important in application development. So let's continue reading. Advantages of solid design principles in C#. As a developer, while you are designing and developing any software applications, then you need to consider the following points. Maintainability. Nowadays, maintaining the software is the biggest challenge for the industry. Day by day, the business grows for the organization and as the business grows, you need to enhance the software with new changes. So you need to design the software in such a way that it should accept future changes with minimum effort and without any problem. Okay, I am pretty sure that you have already noticed this in the applications that you use in your real life. You see that your applications always gets new updates and gets new features. So this is something that you can't avoid in your software development life. Testability. Test-driven development TDD is one of the most important key aspects nowadays when you need to design and develop a large-scale application. We need to design the application in such a way that we should test each individual functionalities. Okay, this is another thing in the nowadays programming trends that your code has to be automatically testable. This is also mandatory in continuous development and continuous integration scheme following application development. Okay. Flexibility and Extensibility. Nowadays, flexibility and extensibility both are very much required for enterprise applications. So we should design the application in such a way that it should be flexible so that it can be adapted to work in different ways and extensible so that we can add new features easily with minimum modifications. Okay, this is also another important thing and when we follow correct design principles, we won't have a hard time to achieve this. Parallel Development. The parallel development of an application is one of the most important key aspects. As we know, it is not possible to have the entire development team will work on the same module at the same time. So we need to design the software in such a way that different teams can work on different modules. The solid design principles and design patterns play an important role in achieving all of the above key points. All right. The solid design principles in C# are the design principles that basically used to manage most of the software design problems that generally we encountered in our day-to-day programming. These design principles are provided with some mechanism that will make the software designs more understandable, flexible and maintainable. What is the main reason behind most of the unsuccessful applications? The following are the main reasons for most of the software failures. Putting more functionalities on classes. In the simple word a lot of functionalities we are putting into the class even though they are not related to the class. Implementing tight coupling between the classes. If the classes are dependent on each other, then a change in one class will affect the other classes also. How to overcome the unsuccessful application development problem? We need to use the correct architecture, (i.e. MVC, Layered, 3-tier, MVP, and so on) as per the project requirements. As a developer, we need to follow the design principles, i.e. solid principles. Again, we need to choose the correct design patterns as per the project requirements. Introduction to solid design principles in C-sharp. The solid design principles are basically used to manage most of the software design problems that generally as a developer we face in our day-to-day programming. Solid principles represent five design principles that basically used to make the software designs more understandable, flexible, and maintainable. Solid acronym: Okay, this is important. Usually, nowadays, in the job interviews, they are asking you what does solid mean. They are asking you to explain each one of these design principles. I have been asked actually. And so let's try to memorize and understand them. S stands for the single responsibility principle, which is also known as SRP. Okay, don't worry that I will explain each one of these principles with details. O stands for the open-closed principle, which is also known as OSP. L stands for the Liskov substitution principle, which is also known as LSP. I stand for the interface segregation principle, which is also known as ISP. D stands for dependency inversion principle, which is also known as DIP. What are the advantages of using solid design principles in C-sharp? We will get the following advantages of using solid design principles in C-sharp. Achieve the reduction in complexity of the code. Increase readability, extensibility, and maintenance. Reduce error and implement reusability. Achieve better testability. Reduce tight coupling. Okay, so actually we can say that each one of these is matching these ones. The first one achieves reduction in complexity of the code with single responsibility, because each class is responsible for only one thing. Okay, one job, and it reduces complexity. You see, open-closed principle increases readability, extensibility, and maintenance, because our code will be closed to modify, but it will be open to extend, and with Liskov substitution principle, we will reduce error and implement reusability. It will allow us to reuse our code as much as possible with easiness, and with interface segregation principle, we will achieve better testability, and with dependency inversion principle, we will reduce tight coupling. Okay, so let's start programming with single responsibility principle. Okay, so let's quickly read what does it do, what is the meaning of it. What is the single responsibility principle in C#? The single responsibility principle in C# states that each software module or class should have only one reason to change. In other words, we can say that each module or class should have only one responsibility to do. So we need to design the software in such a way that everything in a class or module should be related to a single responsibility. That does not mean your class should contain only one method or property, you can have multiple members, methods, or properties, as long as they are related to a single responsibility or functionality. So with the help of SRP in C-sharp, the classes become smaller and cleaner and thus easier to maintain. Okay, so you see why it is becoming easier to maintain. So let's start with coding. The first example is the opposite of single responsibility. Assume that we have invoice class. Let's start implementing it. All right. Okay, so the first example will be an example that violates single responsibility principle. Okay. By the way, I have written this correctly, I think. Okay, let's make it like this. Okay, example that violates single responsibility. Okay. All right. So let's add a class. I'm going to add single responsibility violation class. And I will copy-paste the code here. All right. Okay, so what do we have? Let's analyze it. We have a class invoice. It has a long invoice amount. We have daytime invoice date. They are, as you can see, attributes. Okay, and we have add invoice method. You see it in add invoice method. We are also sending an email. Okay. And if if an error happens, we are also logging the error. So this method actually doing three separate things. With direct implementation, we have delete invoice method. Which also logs, as you can see here, and we have send invoice email. All right. And okay. Okay, so with this way, we are violating our principle. Why? Because we are doing three separate things in a single class like this. Okay, let me show single responsibility violation. Okay. And here we are just calling. Okay, these are not public or. Okay. We need to generate. One second. Okay, we don't need actually this. Like this. Violated invoice or let's say incorrect invoice. And incorrect invoice. Add invoice. Okay, like this. So this usage is not the correct way. Okay. How then if it is incorrect, then how can we fix this? To fix this, we need to separate the tasks that each the task here inside here into different classes. Okay, so first let's start adding with a logger system. That login logger class will handle the logging if an error happens. Okay. So to adding the logger system, I will just copy and paste this. You see, all of these can be inside the parent class, but they will have different subclasses names. So we are separating the concern. I mean, they can be inside this same CS file. Or you could also do you could also insert different CS files as well. Maybe we should add different CS files so it will be easier to manage. So let's add a logger CS file. Okay, in parent class logger, so I will just change it. Like this. Okay, so we have an interface and with interface we define which methods this inheriting class or yes, inheriting class should have. So we have a logger class that uses interface iLogger and inside we are constructing the methods. We have constructor, we have info method, we have debug method and we have error method. You can fill anything inside here. The purpose of this lecture to demonstrate how to do proper solid design principles following programming. So we also need to now modify our code. Oh, we also need to add another class for mail messaging. Okay. So let's add a mail sender class. All right, let's name it as mail sender. And inside here, make it as public class mail sender. You see mail sender has only one purpose and it is send email. All right. Okay, now finally we can modify our invoice class properly to be following solid design principles. And for that, okay, let's add another button. You know, you can fill anything inside these methods. Okay, and let's call it as proper single responsibility. Okay. All right, so I am going to add another class and I will say proper invoice. Okay, let's name it as proper invoice. Okay, we can leave it as internal as well for the demo and let's copy and paste code. Okay, so I also need to change the constructor name. All right. So what is the difference in this case? In this case, you see, we have a logger and mail sender as injection dependency injection. Actually, not this. Okay. And then we use those initialized objects to add info or send email. Okay, you see, if an error occurs, then we are using the error method like here. All right. And why does it show error? Okay, because I need to send it like this. And in the other case, we also modify it like this. You see, instead of sending email directly inside in the first case. In the violation method. In the violation method methodology, we were sending mail directly like this. The code was also written in the same class and we were also logging the errors like this. However, now we have separate classes for each task. We have mail sender class and we have file logger. Okay. And now we can use each one of them. So if we change anything in these separate classes that it won't affect anything in our application workflow runtime. This is a single responsibility principle. And let's see if the author of this article said anything. Okay. As you can see, the invoice class delegating the logging activity to the logger class. In the same way, delegate the email sending activity to the mail sender class. Now the invoice class now only concentrates on invoice related activities. All right, now we can move to the next principle, which is open-closed principle. What is the open-closed principle in C-sharp? The open-closed principle states that software entities such as modules, classes, functions, etc. should be open for extension, but closed for modification. Let us understand the above definition in simple words. Here we need to understand two things. The first thing is open for extension and the second thing is closed for modification. The open for extension means we need to design the software modules / classes in such a way that the new responsibilities or functionalities should be added easily when new requirements come. On the other hand, closed for modification means we should not modify the class / module until we find some bugs. The reason for this is we have already developed a class / module and it has gone through the unit testing phase. So we should not have to change this as it affects the existing functionalities. In simple words, we can say that we should develop one module / class in such a way that it should allow its behavior to be extended without altering its source code. Implementation guidelines for the open-closed principle, OCP, in C-sharp. The easiest way to implement the open-closed principle in C-sharp is to add the new functionalities by creating new derived classes which should be inherited from the original base class. Another way is to allow the client to access the original class with an abstract interface. So, at any given point of time when there is a change in requirement or any new requirement comes then instead of touching the existing functionality, it's always better and suggested to create new derived classes and leave the original class implementation as it is. Okay, so this is the key issue, the key point. Whenever you need a new functionality, then you shouldn't change the existing implementation. You should extend it and then implement that new feature with that extension. Okay, this is really important, the key part of the open-closed principle. By the way, in an interview I was asked what is open-closed principle and I was asked to explain it, so this is really important. Problems of not following the open-closed principle in C-sharp. If you are not following the open-closed principle during the application development process, then you may end up your application development with the following problems. If you allow a class or function to add new logic then as a developer you need to test the entire functionalities which include the old functionalities as well as new functionalities of the application. As a developer, it is also your responsibility to tell the QA, quality assurance, team about the changes in advance so that they can prepare themselves in advance for regression testing along with the new feature testing. If you are not following the open-closed principle, then it also breaks the single responsibility principle as the class or module is going to perform multiple responsibilities. If you are implementing all the functionalities in a single class, then the maintenance of the class becomes very difficult. Because of the above key points, we need to follow the open-closed principle in C-sharp while developing the application. Okay, so let's start coding it. The first example will be an example that breaks the open-closed principle. Let's name it as example breaks open-closed principle. Alright, let's copy and paste the code. So I'm going to add another class breaks open-closed. Okay, so let's check it out. And what does that mean? We have invoice class and that invoice class has get invoice discount, which takes two parameters, which is amount and the invoice type. So according to the invoice type, we are returning the discount amount. And what is wrong here? You see that this method is doing different tasks based on the invoice type. Okay, so if I want to add another invoice type here, let's say extra invoice, then what do I need to do for implementation? For implementation, then I need to add more else if like this. And you see as I add more invoice types, then I need to modify this existing class further. And this totally breaks open-closed principle because I am modifying the existing class method for extending its functionality. Okay, and this breaks the open-closed principle. And as explained in the article, this forces us to retest all of the functionality and report to the quality assurance team and other things. So I need to modify this in a way that it won't break it anymore. Let's make example of this in our application. Okay, now let's fix it in a way that it won't break our functionality. I mean the open-closed principle. Okay, let's say proper open-closed principle. So what do we need to do is we need to generate a base class and extend it. In this case, it will be like this. Let's copy paste and analyze it. Let's add another class and name as proper open-closed. Okay, so now we have a base class as invoice and this invoice class has a virtual method. Virtual methods can be overridden by the inheriting classes and it has a get invoice discount and double amount. Okay, and it's just deducts 10 point from the amount and return it. Then we have final invoice, which has a get invoice discount method and it overrides the base method with double amount. Then it gets the base. It calls the base get invoice and minus 50. This is the final invoice. You see, these are the actual invoice types that we have in. Let me show again. Okay, here we had final invoice, which was deducting 100 percent. And we had proposed it, which was deducting 50 and we had extra invoice, which was deducting 75. So for final invoice, we need to deduct 90 actually to make it equal and for proper proposed invoice, it is minus 50. Yeah, this is correct. And okay, by the way, when we provide amount. Okay. Yes, it's true. And there is a recurring invoice. Okay, let's fix this in this case. Yeah, now fix it. It is minus 30. Let's make it minus 65. Okay. So you see, this is how we are extending the functionality of the class with inheritance. Okay. I can add so many other new invoice types here like super invoice. Okay. And I can say that just minus five. Okay. So it is totally up to you to extend it. Now it looks much better. It is easier to read. It is easier to manage and it won't break our existing code. It won't require retesting and validating our existing code because it is just extending the base class. Okay. And let's make an example call of that. By the way, this is not valid anymore. Yeah. In this case, proper. Okay. So you see, now I can define each one of them. Let's say recurring invoice, recurring invoice. And then just I can say get invoice discount with something like this. Okay. All right. And yeah, they all made an example such that they. Now the invoice class is closed for modification, but it is open for the extension as it allows creating new classes deriving from the invoice class, which clearly follows the open closed principle in C sharp. In the next article. Okay. So let's move to Liskov substitution principle and let's just read its definition. All right. Okay. What is the Liskov substitution principle in C sharp? The Liskov substitution principle is a substitutability principle in object oriented programming language. This principle states that if S is a subtype of T, then objects of type T should be replaced with the objects of type S. In simple words we can say that, when we have a base class and child class relationships i.e., inheritance relationships, then, if we can successfully replace the object / instance of a parent class with an object / instance of the child class, without affecting the behavior of the base class instance, then it is said to be in Liskov substitution principle. If you are not getting this point properly, don't worry, we will see some real time examples to understand this concept. For example, a father is a teacher whereas his son is a doctor. So here, in this case, the son can't simply replace his father even though both belong to the same family. Okay, so let's make an example. First, we will make an example that violates Liskov's principle. Alright, so to demonstrate a violation of Liskov's principle, I will just add a class here. Okay, and we have two classes. The first class is apple and the second class is orange. You know, apples and oranges are totally different things. So, we shouldn't be able to define apple as an orange and get its color. Okay, this is a violation. Let's see what does that mean. Okay, so let's define first, okay, Liskov violation, apple dot, okay, apple, and let's see, MessageBox.Show apple, and let's say, apple color. One second, sorry about that. And let's define orange. Okay, this will be an orange. Let's say orange color. And now I am going to define an apple from orange type. Okay, what does that mean? It means that something like this. Let's say apple, and let's get its color. Okay, apple orange color. Okay, orange type apple color. So, what we want in this case is to get the type of, get the color of orange, not the, I mean to get the type of apple, not the orange. Because this is apple type and orange can't replace it. However, in this case, we are going to get the color of orange instead of apple. Okay, so let's run our application to verify. We have apple color red, we have orange color red, and we have orange type color orange. Why do we have an error here? Let's fix it. Okay, now it will be, okay, apple color red, orange color orange, and we have orange type apple color orange. And this is the violation of Liskov principle. Why? Because, as you can see in the above example, apple is the base class and orange is the child class i.e. there is a parent-child relationship. So, we can store the child class object in the parent reference variable i.e. apple apple equals new orange, and when we call the get color i.e. apple dot get color, then we are getting the color of the orange not the color of apple. That means once the child object is replaced i.e. apple storing the orange object, the behavior is also changed. Okay, this is the key issue. The behavior is changed and this is violation of Liskov substitution principle. This is against the LSP principle. The Liskov substitution principle in C sharp states that even the child object is replaced with the parent, the behavior should not be changed. So, in this case, if we are getting the color of apple instead of orange, then it follows the Liskov substitution principle. So if we were seeing the color of apple then it would be following the Liskov substitution principle. That means there is some issue with our software design. Let us see how to overcome the design issue and makes the application follow Liskov substitution principle. Okay, so let us make the proper example. Okay, I will name it as Liskov. All right, and let's add a new class as here proper Liskov. And let's copy and paste the code. Okay, so let's check out the difference. So now we have an abstract class which is fruit. So in this abstract class, we have get color method and it is also abstract as you can see. So any class that inherits this abstract class has to define this method. So we have apple which has red and it is overriding the abstract class in the fruit abstract class abstract method in the in the abstract class of fruit and we have orange. You see, we didn't override the base class method. We overrided the abstract class method different than the first example. And now let's make our test in the same way. So this time it will be proper Liskov principle. Okay, and you see now I am not able to define apple with the type of orange. Okay, so let's call this as fruit orange. And it will be fruit orange and you see how it makes sense now. Okay, fruit orange and fruit apple. Okay, yes, and now it is much more sense making and it will work correctly. Okay, apple color red, orange color orange, fruit orange color orange and fruit apple color red. As expected, working perfectly fine and it's now follows the Liskov principle. Okay, now time to see interface segregation principle. What is the interface segregation principle in C sharp? The interface segregation principle states that clients should not be forced to implement any methods they don't use. Rather than one fat interface, numerous little interfaces are preferred based on groups of methods with each interface serving one sub module. Let us break down the above definition into two parts. First, no class should be forced to implement any methods of an interface they don't use. Secondly, instead of creating large or you can say fat interfaces, create multiple smaller interfaces with the aim that the clients should only think about the methods that are of interest to them. Sorry about that, it was my baby child, my daughter. Okay, as per the single responsibility principle of solid like classes, interfaces also should have a single responsibility. That means we shouldn't force any class to implement any methods which they don't require. Okay, so you see how these principles are, let's say, tightly coupled. So one principle requires another principle and when you follow all of them, they are working like as a team. Okay, so let's start with a violation of interface segregation principle. All right. Okay, let's call it as violation of interface segregation. All right. And let's copy and paste our class. So let's add a new class first. Interface violation. And here, first, we have public interface, I printer tasks. Okay, and it defines four methods. We can define this abstract class method like this return. Okay, let's say \"white\". Okay, this will work. By the way, I need to. If I make it a method like this, I have to mark it as virtual so that it can it can be overridden. If I make it abstract like this, then I can't it can't have a body. Okay, so you can define body inside an abstract class with virtual methods that can be overridden. Or you can make it abstract and it won't have a body. It won't have a body in method. Okay. Okay, so for demonstration, let's also have another class here as abstract class with body having method. And let's say virtual get color. Okay, so both methodology is fine. Okay, let's continue with our interface violation, interface principle violation. So we have I printer tasks and it has print, scan, fax and print duplex methods. Interfaces can have method implementation, but they can't have they can't have fields, data fields like public int. Okay, my property. Now it says that interfaces cannot contain instance fields. Okay, so this is also valid. Okay, let's return back to our topic. So we have I printer tasks. And not only that, we have. Okay, let's see. HP laser jet printer, which inherits I printer task interface. So interfaces are like blueprints and we have to implement each of the methods defined in the interface. In the abstract class that we don't have to implement all of them. Actually, that was also another mistaken information that I have given. For example, let's say we have abstract get color. And these methods. Have to implement them, but. We can also define a body for that method and. Now. Oh, it was true, so in both cases we have to implement both. Okay, so let's just ignore that too. Okay, so I printer tasks is inherited with HP laser jet printer and now we are defining each one of the methods and. You see, we have print, scan, fax and print duplex. Each one of them, each one of the defined methods is also used here. However, let's say I also have another class that inherits the I printer tasks. Interface and this is liquid inject printer and in liquid inject printer. We don't have fax method or print duplex. Therefore, they are not implemented exception. They are throwing not implemented exception. And this is a violation of interface segregation principle. Why? Because we are inheriting an interface. But we are not using all of the methods that it requires. Okay, so how can we fix this problem? We can fix this problem by. Splitting this interface into multiple interfaces and implementing necessary multiple interfaces in each class. Okay, so let's first define this example. Then move to the proper interface design. Okay, for example. Okay, now fix this interface violation problem. Okay, proper interface segregation. Let's fix the name segregation, yes. Okay. All right, so let's add another class. And see the example proper interface segregation. All right, let's copy paste. The fixed interface class implementations. Okay, so we did split the IPrinter tasks in the first case in the first example into three interfaces. The first one is IPrinter tasks. It has print and scan. What does this mean? This means that every class that inherits IPrinter tasks interface will have these two methods. Okay, so these are the basic methods that every printer will have print and scan. Then we have I fax tasks, which means that whichever the class in inherits I fax tasks interface will have fax method and whichever the class that inherits I printer duplex tasks will have print duplex. So since these are interfaces, we can have multiple interfaces inheritance. However, for abstract classes that you can have only one implementation. Yes. Okay. For example, if we define two abstract classes, such as. Okay. And public abstract. class ab2. Then our class can inherit only one of them. For example, it can inherit ab1. And it has to come before any interfaces like this. However, if I also add ab2 here. Then it will say that the base class cannot have multiple base classes. I mean, the child class cannot have multiple base classes. However, it can have as many as interfaces as necessary. Okay, so the HP laser jet printer will have both print, scan, fax and print duplex methods. All of them and the liquid inject printer will have only print and scan, which are the very basic functions of printers. Okay, so this is the corrected way, the proper way of interface segregation principle. Okay, now time to move the last one. The last principle in the solid design principles is what dependency inversion principle. What is the dependency inversion principle in C sharp? The dependency inversion principle DIP states that high level modules / classes should not depend on low level modules / classes. Both should depend upon abstractions. Secondly, abstractions should not depend upon details. Details should depend upon abstractions. The most important point that you need to remember while developing real time applications, always to try to keep the high level module and low level module as loosely coupled as possible. When a class knows about the design and implementation of another class, it raises the risk that if we do any changes to one class will break the other class. So we must keep these high level and low level modules / classes loosely coupled as much as possible. To do that, we need to make both of them dependent on abstractions instead of knowing each other. Okay, so let's start with an example to understand better. Okay. Okay, I'm adding a button. Violation of dependency inversion. Let's click and oh, we also need to fix this as proper Interface separation. Okay. And then I can call. Okay, so let's add a new class for dependency inversion violation. All right. And in here, let's copy and paste the code. Okay, we have a public class employee and it has four attributes, which are ID, name, department and salary. And we have public class employee business logic. Okay. And we have public class data access factory. Let's paste it in above the employee data access and. Okay. We also have. Okay, one second. Here. Yes. Now all is fixed. Okay. So we have employee class, which holds the data of each employee. We have employee data access class, which implements the logic of accessing employee data. You see, it has a public method that returns employee data. It is named as get employee details. It takes ID of the employee. Then it generates an employee, an example employee and returns it. Okay. And we have two other classes, which are data access factory. It has a public static method that returns a new instance of employee data access class. Okay. We have employee business logic class, which implements employee data access. Which uses employee data access and generates an instance of employee data access class in the constructor. And it returns the details. Okay. So how is this violating the dependency inversion? Okay. Let's read it to find out. Let us compare the above example with the dependency inversion principle in C sharp. As per the dependency inversion principle definition, a high level module should not depend on low level modules. Both should depend on the abstraction. So first we need to figure out which one is the high level module class and which one is the low level module class. In our example, a high level module is a module that always depends on other modules. So in our example, the employee business logic class depends on employee data access class. So here the employee business logic class is the high level module and the employee data access class is the low level module. So as per the first rule of the dependency inversion principle in C sharp, the employee business logic class / module should not depend on the concrete employee data access class / module. Instead, both the classes should depend on abstraction. The second rule of the dependency inversion principle state that abstractions should not depend on details. Details should depend on abstractions. Before understanding this, let us first understand what is an abstraction. What is abstraction? In simple words, we can say that abstraction means something which is non concrete. So abstraction in programming means we need to create either an interface or abstract class which is non concrete so that we cannot create an instance of it. In our example, the employee business logic and employee data access are concrete classes that mean we can create objects of it. As per the dependency inversion principle in C sharp, the employee business logic high level module should not depend on the concrete employee data access low level module class. Both classes should depend on abstractions, meaning both classes should depend on either an interface or an abstract class. OK, so let's see how employee business logic is depending on concrete employee data access in our application. And we are right away seeing it. So you see, OK. OK, as you can see, it is dependent on the concrete instance of employee data access class with here. And that is a violation of dependency inversion principle. So we need to modify our logic with abstraction abstract classes or interfaces. Instead of depending on concrete instance of a class. OK, so let's make an example of this with violation. Actually, that's the point is yes. Yes, OK, so let's also see the proper fixed version of the dependency inversion. Right, it will be proper dependency inversion. OK, and let's add another class and name it as proper dependent version. OK, so how are we going to separate? We are going to separate it as an interface IEmployeeDataAccess which has employee get employee details method. And we are going to have. OK, employee data access class which inherits IEmployeeDataAccess interface. We have data access factory which still has the same method and we have employee business logic. You see, in this case, it has a field of IEmployeeDataAccess. OK, and IEmployeeDataAccess is an interface. Therefore, it is using the interface instead of concrete instance of a class. So employee data access was a class. Therefore, this was a concrete instance. However, in here we are just using the interface instead of a concrete instance of a class. And this is the proper way of doing dependency inversion. OK, that's it. We have implemented the dependency inversion principle in our example where the high level module employee business logic and low level module employee data access depend on abstraction IEmployeeDataAccess. Also abstraction IEmployeeDataAccess does not depend on details employee data access, but details depend on abstraction. Advantages of implementing the dependency inversion principle in C sharp. Now the employee business logic and employee data access classes are loosely coupled classes because employee business logic does not depend on concrete employee data access class. Instead, it includes a reference of IEmployeeDataAccess interface. So now we can easily use another class that implements IEmployeeDataAccess with a different implementation. OK, this is it. And let's also make an example of this. Proper dependency inversion. And we have IEmployee logic. And now when we run our application, it will compile. OK, if you have any questions, you can join our Discord channel. Also, I will upload this into a GitHub repository and I will put the link of the repository in the description of the video. So make sure that you check it out. Thank you for watching. I hope you have enjoyed. Please make a comment and let me know what you think. Hopefully see you later."
+}

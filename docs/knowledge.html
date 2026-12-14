@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F3EA">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:11434; object-src 'none'; base-uri 'none'">
+  <title>Knowledge Base · Vedantix AI</title>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site-pages.js"></script>
+</head>
+<body class="site-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="site-brand" href="./index.html">
+      <span class="site-brand-mark" aria-hidden="true">V</span>
+      <span><strong>VEDANTIX AI</strong><small>By Vedant Argade</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./assistant.html">AI Assistant</a>
+      <a href="./library.html">Lecture Library</a>
+      <a href="./knowledge.html" aria-current="page">Knowledge Base</a>
+      <a href="./how-it-works.html">How It Works</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="site-header-cta" href="./assistant.html">Ask a question <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="site-main" id="main-content" tabindex="-1">
+    <div class="page-intro">
+      <h1 class="display-title">Knowledge <em>base.</em></h1>
+      <p>See what the assistant can search. These figures come from the lecture catalogue and transcript index served by this website.</p>
+    </div>
+    <div id="knowledge-stats" class="data-grid" data-catalog-stats aria-label="Knowledge base statistics">
+      <p class="note">Loading catalogue metrics…</p>
+    </div>
+
+    <section class="page-section" aria-labelledby="models-title">
+      <h2 id="models-title">Ollama on this device</h2>
+      <p>Ollama reports which models are installed and which are currently loaded in memory. A model may unload after use.</p>
+      <div id="model-status-list" class="data-grid">
+        <p class="note">Checking Ollama…</p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="snapshot-title">
+      <h2 id="snapshot-title">What the website serves</h2>
+      <p>The site reads a versioned lecture snapshot under <code>docs/data/</code>. Each indexed transcript passage has one embedding. The site uses a separate index for recommended videos and chapters.</p>
+    </section>
+
+    <footer class="site-footer">
+      <span>Source: current public catalogue snapshot</span>
+      <a href="./how-it-works.html">Understand the retrieval pipeline <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

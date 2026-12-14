@@ -1,0 +1,15 @@
+{
+  "Data Science": ["data science", "डेटा सायन्स", "डेटा सायंस", "डेटा साइंस", "डेटा विज्ञान", "डाटा साइंस"],
+  "Data Analysis": ["data analysis", "data analytics", "डेटा विश्लेषण"],
+  "Statistics": ["statistics", "statistical analysis", "सांख्यिकी"],
+  "Python": ["python", "पायथन", "पाइथन"],
+  "SQL": ["sql", "एसक्यूएल"],
+  "Machine Learning": ["machine learning", "मशीन लर्निंग", "ml"],
+  "Generative AI": ["generative ai", "gen ai", "genai", "जनरेटिव एआई", "जनरेटिव एआय"],
+  "AI Agents": ["ai agents", "ai agent", "agentic ai", "एआई एजेंट", "एआय एजंट"],
+  "RAG": ["rag", "retrieval augmented generation", "retrieval-augmented generation"],
+  "MCP": ["mcp", "model context protocol"],
+  "LLMs": ["large language model", "large language models", "llm", "llms"],
+  "Software Development": ["software engineering", "software development", "सॉफ्टवेअर इंजिनिअरिंग"],
+  "Embeddings": ["embeddings", "embedding", "एम्बेडिंग", "एम्बेडिंग्स"]
+}
